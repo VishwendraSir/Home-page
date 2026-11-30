@@ -58,6 +58,7 @@
 <!-- SCLH shared Firebase display lock (automatically managed) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="../firebase-config.js"></script>
 <script src="../site-lock.js?v=2"></script>
 </head>
@@ -1306,9 +1307,123 @@
       }
     }
 
+    let wwCloudAuth = null;
+    let wwCloudDb = null;
+    let wwCloudUser = null;
+    let wwCloudAutoSync = false;
+    let wwCloudSaveTimer = null;
+
+    function wwCloudSetStatus(message, isError = false) {
+      const el = document.getElementById("wwCloudStatus");
+      if (el) {
+        el.textContent = message;
+        el.className = isError ? "text-xs font-semibold text-rose-600 dark:text-rose-300" : "text-xs font-semibold text-emerald-700 dark:text-emerald-300";
+      }
+    }
+
+    async function wwCloudWriteState() {
+      if (!wwCloudDb || !wwCloudUser) throw new Error("Please sign in first.");
+      await wwCloudDb.collection("users").doc(wwCloudUser.uid).collection("platform").doc("wonderworld").set({
+        state: appState,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        schemaVersion: 1
+      }, { merge: true });
+      wwCloudSetStatus("Cloud backup saved • Auto Sync is ON");
+    }
+
+    function wwCloudScheduleSave() {
+      if (!wwCloudAutoSync || !wwCloudUser || !wwCloudDb) return;
+      clearTimeout(wwCloudSaveTimer);
+      wwCloudSaveTimer = setTimeout(() => {
+        wwCloudWriteState().catch(err => wwCloudSetStatus("Cloud sync failed: " + err.message, true));
+      }, 1200);
+    }
+
+    async function wwCloudUploadLocal() {
+      try {
+        await wwCloudWriteState();
+        wwCloudAutoSync = true;
+        wwCloudSetStatus("This device uploaded • Auto Sync is ON");
+      } catch (err) {
+        wwCloudSetStatus("Upload failed: " + err.message, true);
+      }
+    }
+
+    async function wwCloudLoadRemote() {
+      try {
+        if (!wwCloudDb || !wwCloudUser) throw new Error("Please sign in first.");
+        const ref = wwCloudDb.collection("users").doc(wwCloudUser.uid).collection("platform").doc("wonderworld");
+        const snap = await ref.get();
+        if (!snap.exists || !snap.data().state) throw new Error("No cloud backup exists for this account yet.");
+        const backupKey = STORAGE_KEY + "_PRE_CLOUD_" + Date.now();
+        localStorage.setItem(backupKey, JSON.stringify(appState));
+        appState = { ...getDefaultState(), ...snap.data().state };
+        if (!appState.profiles || !appState.profiles[appState.activeProfileId]) appState.activeProfileId = Object.keys(appState.profiles || {})[0] || "guest";
+        saveState();
+        applyThemeAndFont();
+        updateNavHighlight();
+        renderActiveView();
+        wwCloudAutoSync = true;
+        wwCloudSetStatus("Cloud data restored • Local pre-restore backup kept • Auto Sync is ON");
+      } catch (err) {
+        wwCloudSetStatus("Cloud restore failed: " + err.message, true);
+      }
+    }
+
+    function initWonderWorldCloudSync() {
+      const panel = document.createElement("section");
+      panel.id = "wwCloudSyncPanel";
+      panel.className = "max-w-7xl mx-auto px-3 sm:px-4 pt-3";
+      panel.innerHTML = '<div class="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 p-3 sm:p-4 shadow-sm"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="font-extrabold text-sm text-indigo-900 dark:text-indigo-200">☁️ Student Cloud Sync</div><div id="wwCloudStatus" class="text-xs text-slate-600 dark:text-slate-300">Checking Firebase setup…</div></div><div id="wwCloudAccount" class="text-xs text-slate-500 dark:text-slate-400">Not signed in</div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-3"><input id="wwCloudEmail" type="email" autocomplete="username" placeholder="Student / Parent email" class="min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"><input id="wwCloudPassword" type="password" autocomplete="current-password" placeholder="Password (min. 6 characters)" class="min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm"><button id="wwCloudSignIn" type="button" class="rounded-xl bg-indigo-700 text-white px-3 py-2 text-sm font-bold">Sign in</button><button id="wwCloudRegister" type="button" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-3 py-2 text-sm font-bold">Create account</button><button id="wwCloudUpload" type="button" class="rounded-xl bg-emerald-700 text-white px-3 py-2 text-sm font-bold" disabled>Upload this device</button><button id="wwCloudDownload" type="button" class="rounded-xl bg-blue-700 text-white px-3 py-2 text-sm font-bold" disabled>Load cloud backup</button><button id="wwCloudSignOut" type="button" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-3 py-2 text-sm font-bold" disabled>Sign out</button></div><p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Cloud sync is opt-in. After signing in, choose Upload or Load. Auto Sync starts only after one of those actions. Your local data is backed up before a cloud restore.</p></div>';
+      const viewport = document.getElementById("appViewport");
+      if (viewport && viewport.parentNode) viewport.parentNode.insertBefore(panel, viewport);
+      if (!window.firebase || !window.SCIENCE_FIREBASE_CONFIG || !firebase.auth || !firebase.firestore) {
+        wwCloudSetStatus("Firebase Auth/Firestore SDK or configuration unavailable.", true);
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(window.SCIENCE_FIREBASE_CONFIG);
+        wwCloudAuth = firebase.auth();
+        wwCloudDb = firebase.firestore();
+        document.getElementById("wwCloudSignIn").onclick = async () => {
+          try { await wwCloudAuth.signInWithEmailAndPassword(document.getElementById("wwCloudEmail").value.trim(), document.getElementById("wwCloudPassword").value); }
+          catch (err) { wwCloudSetStatus("Sign-in failed: " + err.message, true); }
+        };
+        document.getElementById("wwCloudRegister").onclick = async () => {
+          try { await wwCloudAuth.createUserWithEmailAndPassword(document.getElementById("wwCloudEmail").value.trim(), document.getElementById("wwCloudPassword").value); wwCloudSetStatus("Account created. Upload this device to start cloud backup."); }
+          catch (err) { wwCloudSetStatus("Account creation failed: " + err.message, true); }
+        };
+        document.getElementById("wwCloudUpload").onclick = wwCloudUploadLocal;
+        document.getElementById("wwCloudDownload").onclick = wwCloudLoadRemote;
+        document.getElementById("wwCloudSignOut").onclick = async () => {
+          await wwCloudAuth.signOut();
+          wwCloudAutoSync = false;
+          wwCloudSetStatus("Signed out. Local learning data remains on this device.");
+        };
+        wwCloudAuth.onAuthStateChanged(async user => {
+          wwCloudUser = user || null;
+          const account = document.getElementById("wwCloudAccount");
+          const upload = document.getElementById("wwCloudUpload");
+          const download = document.getElementById("wwCloudDownload");
+          const signOut = document.getElementById("wwCloudSignOut");
+          if (account) account.textContent = user ? (user.email || user.uid) : "Not signed in";
+          [upload, download, signOut].forEach(button => { if (button) button.disabled = !user; });
+          wwCloudAutoSync = false;
+          if (!user) { wwCloudSetStatus("Sign in to back up progress across devices. Local mode remains available."); return; }
+          try {
+            const snap = await wwCloudDb.collection("users").doc(user.uid).collection("platform").doc("wonderworld").get();
+            wwCloudSetStatus(snap.exists ? "Account connected. Choose Load cloud backup or Upload this device." : "Account connected. No cloud backup yet; upload this device to begin.");
+          } catch (err) { wwCloudSetStatus("Cloud access blocked. Check Firestore Rules: " + err.message, true); }
+        });
+      } catch (err) {
+        wwCloudSetStatus("Firebase initialization failed: " + err.message, true);
+      }
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        wwCloudScheduleSave();
       } catch (e) {
         showToast("Storage warning: Unable to persist to browser storage.", "warning");
       }
@@ -5127,20 +5242,10 @@ ${coursesToBundle.map(c => `
      *************************************************************************/
     function initPWAAndOfflineEngine() {
       try {
-        const manifest = {
-          name: "WONDER WORLD – BHARAT LEARNING NETWORK",
-          short_name: "Wonder World",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#4C1D95",
-          theme_color: "#4C1D95",
-          description: "One Platform – Every Class – Every Exam – Every Career. Guided by Vishwendra Sir."
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const manifestLink = document.createElement("link");
+        const manifestLink = document.querySelector('link[rel="manifest"]') || document.createElement("link");
         manifestLink.rel = "manifest";
-        manifestLink.href = URL.createObjectURL(manifestBlob);
-        document.head.appendChild(manifestLink);
+        manifestLink.href = "./manifest.webmanifest";
+        if (!manifestLink.parentNode) document.head.appendChild(manifestLink);
       } catch (e) {
         console.warn("Manifest init skipped:", e);
       }
@@ -5149,18 +5254,24 @@ ${coursesToBundle.map(c => `
         const badge = document.getElementById("pwaStatusBadge");
         if (!badge) return;
         if (navigator.onLine) {
-          badge.textContent = "● Online • Local Data Saved";
-          badge.title = "Internet is connected. Learning progress is stored in this browser; this version does not cache the full site for offline use.";
+          badge.textContent = "● Online • Offline Cache Ready";
+          badge.title = "The app shell and previously requested assets are cached. Some first-time external resources still require internet.";
           badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] font-bold border border-emerald-400/30";
         } else {
-          badge.textContent = "● Offline • Saved Data Only";
-          badge.title = "You are offline. Previously saved browser data may be available, but the full site is not cached for offline use.";
+          badge.textContent = "● Offline • Cached App Shell";
+          badge.title = "The app shell and previously cached assets are available. First-time external resources may need internet.";
           badge.className = "px-2.5 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[11px] font-bold border border-amber-400/40";
         }
       };
       window.addEventListener("online", updateNetBadge);
       window.addEventListener("offline", updateNetBadge);
       updateNetBadge();
+      initWonderWorldCloudSync();
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+          .then(registration => registration.update())
+          .catch(err => console.warn("Wonder World offline cache registration failed:", err));
+      }
     }
 
     function exportPlatformData() {
