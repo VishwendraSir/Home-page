@@ -1,24 +1,26 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function signedIn() {
       return request.auth != null;
     }
 
+    // Admins are provisioned manually in /admins/{uid}.
+    // Client-side users cannot grant themselves admin access.
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == "admin";
     }
 
-    // Admin role records are provisioned manually in Firebase Console.
-    // Users may read their own role document; clients cannot create or edit roles.
     match /admins/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow write: if false;
     }
 
-    // Public read is required by site-lock.js; only verified admins may change switches.
+    // Public site configuration; only verified admins can edit it.
     match /siteControl/{controlId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -34,17 +36,75 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Private per-user learning data, including Wonder World cloud progress.
-    match /users/{uid}/{document=**} {
+    // Student profile document: retain the existing field-level restrictions.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'class', 'language', 'createdAt'
+        ]);
+
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'class', 'language'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    // Private nested learning data, including /users/{uid}/platform/wonderworld.
+    // This deliberately starts below the profile document so it cannot bypass
+    // the field restrictions on /users/{uid}.
+    match /users/{uid}/{collection}/{document=**} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // Manushree Wonder World admin-created course / announcement records.
+    // Educational materials and question banks.
+    match /materials/{materialId} {
+      allow read: if signedIn() && resource.data.published == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if signedIn() && resource.data.published == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Student test results.
+    match /results/{resultId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+
+      allow read: if signedIn()
+        && resource.data.uid == request.auth.uid;
+
+      allow update, delete: if isAdmin();
+    }
+
+    // Student progress. Validate both existing and incoming ownership on update.
+    match /progress/{progressId} {
+      allow read: if signedIn()
+        && resource.data.uid == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+
+      allow delete: if isAdmin();
+    }
+
+    // Manushree Wonder World admin-created records.
     match /manushreeAdminItems/{itemId} {
       allow read, write: if isAdmin();
     }
 
-    // Deny every collection not explicitly listed above.
+    // Default deny for all other documents.
     match /{document=**} {
       allow read, write: if false;
     }
