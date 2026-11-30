@@ -128,6 +128,7 @@
 <!-- SCLH shared Firebase display lock (automatically managed) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="../firebase-config.js"></script>
 <script src="../site-lock.js?v=2"></script>
 </head>
@@ -321,11 +322,13 @@
   <section class="panel" id="tab-admin-panel">
     <div class="card">
       <h3>Admin Workspace (Backend Authentication Required for Production)</h3>
-      <p style="color:var(--muted); font-size:0.88rem;">Important: Admin access is disabled in this static build. A browser-side password check is not secure. Connect Firebase Authentication and enforce server-side/Firestore Security Rules before enabling public admin operations.</p>
+      <p style="color:var(--muted); font-size:0.88rem;">Secure owner sign-in uses Firebase Authentication and the Firestore /admins/{uid} role record. Browser-stored passcodes are not accepted.</p>
       <div id="adminAuthBox" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.65rem 0;">
-        <input type="password" id="adminPassInput" placeholder="Demo passcode (not secure for production)">
-        <button class="primary" onclick="authenticateAdmin()">🔐 Unlock Admin Panel</button>
-        <button onclick="lockAdmin()">🔒 Lock</button>
+        <input type="email" id="adminEmail" autocomplete="username" placeholder="Owner email">
+        <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Firebase password">
+        <button class="primary" id="adminSignInBtn" onclick="authenticateAdmin()">🔐 Secure Owner Sign In</button>
+        <button id="adminLockBtn" onclick="lockAdmin()" style="display:none;">🔒 Sign Out</button>
+        <span id="adminAuthStatus" role="status" style="flex-basis:100%;font-size:.82rem;color:var(--muted);">Enable Email/Password in Firebase Authentication and provision an admin role.</span>
       </div>
       <div id="adminControlsArea" style="display:none; margin-top:0.75rem; border-top:1px solid var(--border); padding-top:0.75rem;">
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
@@ -395,8 +398,9 @@
 
 <script>
 const APP_STORAGE_KEY = "MANUSHREE_WONDER_WORLD_V2_0_STATE";
-// SHA-256 hash of default owner passcode "WonderAdmin#2026" (no plain-text password stored)
-const ADMIN_PASS_SHA256 = "7c8e5890089496e4f286e86c57183c8d4d446750298807860273230f332c75a8";
+let adminFirebaseUser = null;
+let adminAuthInstance = null;
+let adminFirestore = null;
 
 const CURRICULUM_ITEMS = [
   { track: "School", code: "SCH-01", title: "Nursery to Class 5 Foundational & Phonics", desc: "Hindi, English Phonics, Number Sense, Environmental Awareness & Activity Sheets." },
@@ -447,6 +451,8 @@ function loadAppState() {
       || localStorage.getItem("MANUSHREE_WONDER_WORLD_V1_STATE");
     if (raw) appState = { ...appState, ...JSON.parse(raw) };
   } catch (e) {}
+  // Never restore an authenticated admin session from browser storage.
+  appState.adminUnlocked = false;
   const today = new Date().toISOString().slice(0, 10);
   if (appState.aiQuotaDate !== today) {
     appState.aiQuotaDate = today;
@@ -459,7 +465,10 @@ function loadAppState() {
 }
 
 function saveAppState() {
-  try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+  try {
+    const safeState = { ...appState, adminUnlocked: false };
+    localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeState));
+  } catch (e) {}
 }
 
 function setLanguageMode(mode) {
@@ -688,39 +697,131 @@ async function sha256Hex(str) {
 }
 
 async function authenticateAdmin() {
-  const pass = document.getElementById("adminPassInput")?.value || "";
-  const hash = await sha256Hex(pass);
-  if (ADMIN_PASS_SHA256 && hash === ADMIN_PASS_SHA256) {
+  const email = document.getElementById("adminEmail")?.value.trim() || "";
+  const password = document.getElementById("adminPassword")?.value || "";
+  const status = document.getElementById("adminAuthStatus");
+  try {
+    if (!window.firebase || !window.SCIENCE_FIREBASE_CONFIG || !firebase.auth || !firebase.firestore) {
+      throw new Error("Firebase Auth/Firestore SDK or public web config is unavailable.");
+    }
+    if (!firebase.apps.length) firebase.initializeApp(window.SCIENCE_FIREBASE_CONFIG);
+    adminAuthInstance = firebase.auth();
+    adminFirestore = firebase.firestore();
+    if (!email || !password) throw new Error("Enter the authorized owner email and password.");
+    if (status) status.textContent = "Signing in and checking admin role…";
+    await adminAuthInstance.signInWithEmailAndPassword(email, password);
+    const user = adminAuthInstance.currentUser;
+    const roleDoc = await adminFirestore.collection("admins").doc(user.uid).get();
+    if (!roleDoc.exists || roleDoc.data().role !== "admin") {
+      await adminAuthInstance.signOut();
+      throw new Error("This Firebase account is not registered as an admin. Add /admins/{uid} with role: admin in Firestore Console.");
+    }
+    adminFirebaseUser = user;
     appState.adminUnlocked = true;
     saveAppState();
+    await loadAdminItemsFromCloud();
     syncAdminUi();
-  } else {
-    alert("Invalid admin passcode.");
+    if (status) status.textContent = "Verified admin: " + (user.email || user.uid);
+  } catch (err) {
+    adminFirebaseUser = null;
+    appState.adminUnlocked = false;
+    syncAdminUi();
+    if (status) status.textContent = err.message;
+    alert("Admin sign-in failed: " + err.message);
   }
 }
 
-function lockAdmin() {
+async function initAdminAuth() {
+  try {
+    if (!window.firebase || !window.SCIENCE_FIREBASE_CONFIG || !firebase.auth || !firebase.firestore) {
+      const status = document.getElementById("adminAuthStatus");
+      if (status) status.textContent = "Firebase Authentication is not configured. Admin workspace remains locked.";
+      syncAdminUi();
+      return;
+    }
+    if (!firebase.apps.length) firebase.initializeApp(window.SCIENCE_FIREBASE_CONFIG);
+    adminAuthInstance = firebase.auth();
+    adminFirestore = firebase.firestore();
+    adminAuthInstance.onAuthStateChanged(async user => {
+      adminFirebaseUser = null;
+      appState.adminUnlocked = false;
+      if (user) {
+        try {
+          const roleDoc = await adminFirestore.collection("admins").doc(user.uid).get();
+          if (!roleDoc.exists || roleDoc.data().role !== "admin") {
+            await adminAuthInstance.signOut();
+            throw new Error("Account is not authorized as an admin.");
+          }
+          adminFirebaseUser = user;
+          appState.adminUnlocked = true;
+          await loadAdminItemsFromCloud();
+          const status = document.getElementById("adminAuthStatus");
+          if (status) status.textContent = "Verified admin: " + (user.email || user.uid);
+        } catch (err) {
+          const status = document.getElementById("adminAuthStatus");
+          if (status) status.textContent = err.message;
+        }
+      } else {
+        const status = document.getElementById("adminAuthStatus");
+        if (status) status.textContent = "Signed out. Admin workspace is locked.";
+      }
+      syncAdminUi();
+    });
+  } catch (err) {
+    const status = document.getElementById("adminAuthStatus");
+    if (status) status.textContent = "Firebase initialization failed: " + err.message;
+    syncAdminUi();
+  }
+}
+
+async function loadAdminItemsFromCloud() {
+  if (!adminFirebaseUser || !adminFirestore) return;
+  const snap = await adminFirestore.collection("manushreeAdminItems").orderBy("createdAt", "desc").limit(100).get();
+  appState.adminItems = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const log = document.getElementById("adminAuditLog");
+  if (log) log.textContent = "Cloud Admin Records:\n" + appState.adminItems.map((x, i) => `${i + 1}. ${x.name}${x.url ? " (" + x.url + ")" : ""}`).join("\n");
+}
+
+async function lockAdmin() {
   appState.adminUnlocked = false;
+  adminFirebaseUser = null;
+  if (adminAuthInstance) await adminAuthInstance.signOut();
   saveAppState();
   syncAdminUi();
 }
 
 function syncAdminUi() {
   const area = document.getElementById("adminControlsArea");
-  if (area) area.style.display = appState.adminUnlocked ? "block" : "none";
+  const email = document.getElementById("adminEmail");
+  const password = document.getElementById("adminPassword");
+  const signIn = document.getElementById("adminSignInBtn");
+  const signOut = document.getElementById("adminLockBtn");
+  const authenticated = !!adminFirebaseUser && appState.adminUnlocked === true;
+  if (area) area.style.display = authenticated ? "block" : "none";
+  if (email) email.style.display = authenticated ? "none" : "block";
+  if (password) password.style.display = authenticated ? "none" : "block";
+  if (signIn) signIn.style.display = authenticated ? "none" : "inline-block";
+  if (signOut) signOut.style.display = authenticated ? "inline-block" : "none";
 }
 
-function adminAddCourseOrAnnouncement() {
-  if (!appState.adminUnlocked) return alert("Unlock admin panel first.");
+async function adminAddCourseOrAnnouncement() {
+  if (!adminFirebaseUser || !adminFirestore || !appState.adminUnlocked) return alert("Verified Firebase admin sign-in required.");
   const name = (document.getElementById("adminCourseName")?.value || "").trim();
   const url = (document.getElementById("adminDriveUrl")?.value || "").trim();
   if (!name) return alert("Enter course or announcement title.");
   if (url && !/^https:\/\//i.test(url)) return alert("Please use a secure HTTPS link.");
-  appState.adminItems.push({ name, url, at: new Date().toISOString() });
-  saveAppState();
-  document.getElementById("adminAuditLog").textContent = "Admin Records:\n" + appState.adminItems.map((x, i) => `${i + 1}. ${x.name}${x.url ? " (" + x.url + ")" : ""}`).join("\n");
-  document.getElementById("adminCourseName").value = "";
-  document.getElementById("adminDriveUrl").value = "";
+  try {
+    await adminFirestore.collection("manushreeAdminItems").add({
+      name, url, createdBy: adminFirebaseUser.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await loadAdminItemsFromCloud();
+    saveAppState();
+    document.getElementById("adminCourseName").value = "";
+    document.getElementById("adminDriveUrl").value = "";
+  } catch (err) {
+    alert("Cloud save failed: " + err.message);
+  }
 }
 
 function runSystemAudit() {
@@ -834,6 +935,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 });
 
 loadAppState();
+initAdminAuth();
 updateAiBadge();
 renderCurriculumList();
 renderTeacherList();
