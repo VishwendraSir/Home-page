@@ -1897,7 +1897,7 @@
       shareUrl.searchParams.set("day", String(day));
       shareUrl.hash = "";
       const pageUrl = shareUrl.toString();
-      const isHosted = /^https?:\\/\\//i.test(window.location.href);
+      const isHosted = window.location.protocol === "https:" || window.location.protocol === "http:";
       const base = `📚 Class 8 GK – 365 Days | Day ${day}\nआज की bilingual GK quiz हल करें और अपना ज्ञान बढ़ाएँ!`;
       const result = includeResult ? `\nमेरा स्कोर: ${score}/${total}\nआप भी प्रयास करें!` : `\nआज के ${total} प्रश्न हल करें और अपना स्कोर बनाएँ!`;
       const linkText = isHosted ? `\nQuiz Link: ${pageUrl}` : `\nQuiz link अभी उपलब्ध नहीं है। App को GitHub Pages/HTTPS पर publish करने के बाद दोबारा Share करें।`;
