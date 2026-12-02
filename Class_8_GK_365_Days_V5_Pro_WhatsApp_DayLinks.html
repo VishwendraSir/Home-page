@@ -205,6 +205,26 @@
     <span id="toastMessage">Notification</span>
   </div>
 
+  <!-- V5.3 Master File: Student Performance & Weak Subject Report -->
+  <div id="performanceModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="theme-surface border rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">📊 Student Performance Report</h2>
+          <p class="text-xs opacity-75">365-Day progress, subject accuracy and areas to revise</p>
+        </div>
+        <button onclick="closePerformanceReport()" class="w-9 h-9 rounded-xl theme-subtle font-bold text-sm" aria-label="Close report">✕</button>
+      </div>
+      <div id="performanceReportBody" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <p class="text-sm opacity-70">Report will be generated from saved daily quiz answers.</p>
+      </div>
+      <div class="p-4 border-t flex flex-wrap justify-end gap-2" style="border-color: var(--border-color);">
+        <button onclick="downloadPerformanceReportCSV()" class="px-4 py-2 rounded-xl text-xs font-bold theme-accent-soft">⬇ Download Report CSV</button>
+        <button onclick="closePerformanceReport()" class="px-4 py-2 rounded-xl text-xs font-bold theme-accent-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Student Profile, XP Ranks & Badges Modal -->
   <div id="profileModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div class="theme-surface border rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -623,6 +643,8 @@
             <span>🗺️ Map &amp; Analytics</span>
             <span id="mapCompletedBadge" class="px-1.5 py-0.5 rounded bg-white/80 text-[11px] font-extrabold">0/365</span>
           </button>
+
+          <button onclick="openPerformanceReport()" class="px-3 py-2 rounded-xl text-xs font-bold theme-accent-soft hover:opacity-90 transition" title="Student performance and weak subject analysis">📊 Performance</button>
 
           <button onclick="activateRevisionVault()" id="revisionVaultBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-1.5" title="Practice Bookmarked & Missed Questions">
             <span>⭐ Revision Vault</span>
@@ -1462,6 +1484,86 @@
       ];
 
       return { totalSolved, totalCorrect, accuracy, completedCount, streak, xp, currentRank, badges, subjectStats };
+    }
+
+    function openPerformanceReport() {
+      const stats = computeStudentStats();
+      const subjectRows = SUBJECT_KEYS.map(key => {
+        const item = stats.subjectStats[key];
+        const accuracy = item.solved ? Math.round((item.correct / item.solved) * 100) : 0;
+        return { key, label: item.labelEn, hindi: item.labelHi, solved: item.solved, correct: item.correct, accuracy };
+      });
+      const attempted = subjectRows.filter(s => s.solved > 0).sort((a, b) => a.accuracy - b.accuracy || b.solved - a.solved);
+      const weakest = attempted[0] || null;
+      const strongest = attempted.length ? [...attempted].sort((a, b) => b.accuracy - a.accuracy || b.solved - a.solved)[0] : null;
+      const body = document.getElementById("performanceReportBody");
+      const safeName = escapeHTML(appState.studentProfile.name || "Class 8 Scholar");
+      const cards = [
+        ["Questions Attempted", stats.totalSolved.toLocaleString()],
+        ["Correct Answers", stats.totalCorrect.toLocaleString()],
+        ["Overall Accuracy", stats.accuracy + "%"],
+        ["Days Completed", stats.completedCount + " / 365"],
+        ["Learning Streak", stats.streak + " days"],
+        ["Total XP", stats.xp.toLocaleString()]
+      ];
+      body.innerHTML = `
+        <div class="rounded-2xl p-4 thought-banner text-white">
+          <div class="text-xs font-bold uppercase tracking-wider text-white/75">Student Report</div>
+          <div class="text-xl font-extrabold mt-1">${safeName}</div>
+          <div class="text-xs text-white/80">${escapeHTML(appState.studentProfile.className || "Class 8")} • ${escapeHTML(appState.studentProfile.school || "Academic Excellence Program")}</div>
+          <div class="text-sm font-bold mt-3">${escapeHTML(stats.currentRank.title)} • ${stats.xp.toLocaleString()} XP</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          ${cards.map(([label, value]) => `<div class="theme-subtle rounded-xl p-3"><div class="text-[11px] font-bold opacity-70">${label}</div><div class="text-xl font-extrabold mt-1">${value}</div></div>`).join("")}
+        </div>
+        <div class="theme-surface border rounded-xl p-4 space-y-3" style="border-color:var(--border-color)">
+          <div class="font-extrabold text-sm">Subject-wise Performance / विषयवार प्रदर्शन</div>
+          ${subjectRows.map(s => `
+            <div class="space-y-1">
+              <div class="flex justify-between gap-2 text-xs"><span class="font-bold">${s.label} / ${s.hindi}</span><span class="font-extrabold">${s.solved ? s.accuracy + "%" : "Not attempted"} · ${s.correct}/${s.solved}</span></div>
+              <div class="h-2.5 rounded-full theme-subtle overflow-hidden"><div class="h-full rounded-full" style="width:${s.accuracy}%;background:${s.accuracy >= 75 ? "#059669" : s.accuracy >= 50 ? "#d97706" : "#dc2626"}"></div></div>
+            </div>`).join("")}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="rounded-xl border p-3" style="border-color:var(--border-color)">
+            <div class="text-xs font-bold opacity-70">Priority for Revision / सबसे पहले दोहराएँ</div>
+            <div class="font-extrabold mt-1">${weakest ? escapeHTML(weakest.label + " / " + weakest.hindi) : "No data yet"}</div>
+            <div class="text-xs opacity-75 mt-1">${weakest ? weakest.accuracy + "% accuracy from " + weakest.solved + " attempted questions" : "Answer daily questions to identify weak subjects."}</div>
+          </div>
+          <div class="rounded-xl border p-3" style="border-color:var(--border-color)">
+            <div class="text-xs font-bold opacity-70">Strongest Subject / सबसे अच्छा विषय</div>
+            <div class="font-extrabold mt-1">${strongest ? escapeHTML(strongest.label + " / " + strongest.hindi) : "No data yet"}</div>
+            <div class="text-xs opacity-75 mt-1">${strongest ? strongest.accuracy + "% accuracy from " + strongest.solved + " attempted questions" : "Your subject strengths will appear here."}</div>
+          </div>
+        </div>
+        <p class="text-[11px] opacity-65">Note: Subject analysis uses answered questions in the fixed 365-day curriculum. Custom questions and random practice are not included in these subject totals.</p>
+      `;
+      document.getElementById("performanceModal").classList.remove("hidden");
+    }
+
+    function closePerformanceReport() {
+      document.getElementById("performanceModal").classList.add("hidden");
+    }
+
+    function downloadPerformanceReportCSV() {
+      const stats = computeStudentStats();
+      const rows = [["Student", "Class", "School", "Subject", "Questions Attempted", "Correct", "Accuracy"]];
+      SUBJECT_KEYS.forEach(key => {
+        const s = stats.subjectStats[key];
+        rows.push([appState.studentProfile.name || "", appState.studentProfile.className || "", appState.studentProfile.school || "", s.labelEn, s.solved, s.correct, s.solved ? Math.round(s.correct / s.solved * 100) + "%" : "Not attempted"]);
+      });
+      rows.push(["", "", "", "OVERALL", stats.totalSolved, stats.totalCorrect, stats.accuracy + "%"]);
+      const cell = value => '"' + String(value ?? "").replace(/"/g, '""').replace(/[\r\n]+/g, " ") + '"';
+      const csv = "\uFEFF" + rows.map(row => row.map(cell).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "class8-gk-student-performance-report.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Performance report CSV downloaded.");
     }
 
     function refreshHeaderProfileUI() {
