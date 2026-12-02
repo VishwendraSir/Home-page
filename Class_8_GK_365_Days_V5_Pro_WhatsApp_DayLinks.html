@@ -711,6 +711,12 @@
       <div class="bg-black/20 rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed border border-white/10" id="thoughtReflectionContainer">
         <!-- Reflection EN/HI -->
       </div>
+      <div class="mt-4 flex flex-wrap gap-2 no-print" aria-label="Share thought image">
+        <button onclick="shareThoughtImage('whatsapp')" class="px-3.5 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white text-xs font-extrabold">🟢 WhatsApp Image</button>
+        <button onclick="shareThoughtImage('facebook')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">🔵 Facebook</button>
+        <button onclick="shareThoughtImage('instagram')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-orange-500 text-white text-xs font-extrabold">📸 Instagram</button>
+        <button onclick="downloadThoughtImage()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">⬇ Save Image</button>
+      </div>
     </section>
 
     <!-- Progress, Category Filter Pills & Question Navigator -->
@@ -2341,6 +2347,134 @@
     /*************************************************************************
      * 13. RENDER THOUGHT BANNER, CATEGORY FILTERS & INTERACTIVE QUIZ
      *************************************************************************/
+    // Create a high-resolution, share-ready Thought of the Day poster (1080 × 1350).
+    function thoughtImageCanvas() {
+      const curr = getDayCurriculum(appState.currentDay);
+      const t = curr.thought;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+      const palettes = [
+        ["#102a83", "#2563eb", "#fbbf24"], ["#4c1d95", "#a21caf", "#f9a8d4"],
+        ["#064e3b", "#059669", "#fde68a"], ["#7c2d12", "#ea580c", "#fed7aa"],
+        ["#172554", "#0f766e", "#67e8f9"]
+      ];
+      const colors = palettes[(Math.max(1, curr.dayNum) - 1) % palettes.length];
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bg.addColorStop(0, colors[0]); bg.addColorStop(1, colors[1]);
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
+      ctx.globalAlpha = 0.12;
+      for (let i = 0; i < 18; i++) {
+        ctx.beginPath(); ctx.arc((i % 6) * 230 + 30, Math.floor(i / 6) * 360 + 80, 90 + (i % 3) * 25, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(255,255,255,0.13)";
+      ctx.beginPath(); ctx.roundRect(62, 62, 956, 1226, 44); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(82, 82, 916, 1186, 34); ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = colors[2];
+      ctx.font = "800 34px Inter, sans-serif";
+      ctx.fillText("✦  THOUGHT OF THE DAY  ✦", 540, 170);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 28px Inter, sans-serif";
+      ctx.fillText("CLASS 8 • 365 DAYS GK", 540, 225);
+      ctx.fillStyle = colors[2];
+      ctx.font = "800 32px Inter, sans-serif";
+      ctx.fillText(curr.dayNum > 0 ? "DAY " + curr.dayNum : "DAILY THOUGHT", 540, 300);
+
+      function drawWrapped(text, y, font, color, maxWidth, lineHeight) {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "center";
+        const words = String(text || "").split(/\s+/);
+        let line = ""; const lines = [];
+        for (const word of words) {
+          const test = line ? line + " " + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+          else line = test;
+        }
+        if (line) lines.push(line);
+        lines.forEach((ln, i) => ctx.fillText(ln, 540, y + i * lineHeight, maxWidth));
+        return y + lines.length * lineHeight;
+      }
+      let y = 405;
+      if (appState.langMode === "en" || appState.langMode === "both") {
+        y = drawWrapped("“" + t.qEn + "”", y, "800 43px Inter, sans-serif", "#ffffff", 820, 62) + 28;
+      }
+      if (appState.langMode === "hi" || appState.langMode === "both") {
+        y = drawWrapped("“" + t.qHi + "”", y, "700 42px 'Noto Sans Devanagari', sans-serif", "#fff7ed", 850, 72) + 28;
+      }
+      y = Math.max(y + 12, 850);
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.beginPath(); ctx.roundRect(135, y, 810, 220, 28); ctx.fill();
+      let ry = y + 62;
+      if (appState.langMode === "en" || appState.langMode === "both") {
+        ry = drawWrapped(t.rEn, ry, "500 25px Inter, sans-serif", "#ffffff", 720, 36) + 16;
+      }
+      if (appState.langMode === "hi" || appState.langMode === "both") {
+        drawWrapped(t.rHi, ry, "500 25px 'Noto Sans Devanagari', sans-serif", "#ffffff", 720, 42);
+      }
+      ctx.fillStyle = colors[2]; ctx.fillRect(250, 1160, 580, 4);
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 29px Inter, sans-serif";
+      ctx.fillText("SCIENCE CENTRE LEARNING HUB", 540, 1215);
+      ctx.font = "600 24px 'Noto Sans Devanagari', sans-serif";
+      ctx.fillText("GUIDED BY VISHWENDRA SIR", 540, 1255);
+      return canvas;
+    }
+
+    function getThoughtImageBlob() {
+      return new Promise(resolve => thoughtImageCanvas().toBlob(resolve, "image/png"));
+    }
+
+    function downloadThoughtImage() {
+      const canvas = thoughtImageCanvas();
+      const link = document.createElement("a");
+      link.download = "Thought-of-the-Day-Day-" + appState.currentDay + ".png";
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link); link.click(); link.remove();
+      showToast("Colourful Thought image saved.");
+    }
+
+    async function shareThoughtImage(platform) {
+      const curr = getDayCurriculum(appState.currentDay);
+      const t = curr.thought;
+      const quote = [t.qEn, t.qHi].filter(Boolean).join(" | ");
+      const shareText = "Thought of the Day • Day " + curr.dayNum + "\\n" + quote + "\\nSCIENCE CENTRE LEARNING HUB — Guided by Vishwendra Sir";
+      const blob = await getThoughtImageBlob();
+      if (!blob) { showToast("Image could not be generated. Please try Save Image."); return; }
+      const file = new File([blob], "Thought-of-the-Day.png", { type: "image/png" });
+      const canShareFile = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+
+      if (platform === "whatsapp") {
+        if (canShareFile) {
+          try { await navigator.share({ files: [file], title: "Thought of the Day", text: shareText }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        downloadThoughtImage();
+        const wa = "https://wa.me/?text=" + encodeURIComponent(shareText + "\\n(Image saved — attach it in WhatsApp)");
+        window.open(wa, "_blank", "noopener");
+        return;
+      }
+      if (platform === "facebook") {
+        if (canShareFile) {
+          try { await navigator.share({ files: [file], title: "Thought of the Day", text: shareText }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        downloadThoughtImage();
+        const pageUrl = window.location.href.split("#")[0];
+        window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl), "_blank", "noopener");
+        showToast("Image saved. Attach it to your Facebook post.");
+        return;
+      }
+      if (platform === "instagram") {
+        if (canShareFile) {
+          try { await navigator.share({ files: [file], title: "Thought of the Day", text: shareText }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        downloadThoughtImage();
+        showToast("Image saved. Open Instagram and add it to your Story or Post.");
+      }
+    }
+
     function renderThoughtBanner() {
       const curr = getDayCurriculum(appState.currentDay);
       const t = curr.thought;
