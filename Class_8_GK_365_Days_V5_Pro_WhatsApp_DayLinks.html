@@ -597,7 +597,7 @@
           <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8" selected>Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option>
         </select>
         <button onclick="openClassSyllabus()" class="px-3 py-2 rounded-xl theme-accent-btn text-xs font-bold">📚 GK Syllabus</button>
-        <span id="selectedClassTag" class="text-[11px] font-bold opacity-70">Class 8 selected</span>
+        <span id="selectedClassTag" class="text-[11px] font-bold opacity-70">Class 8 selected</span><button onclick="document.getElementById('classBankImportInput').click()" class="px-3 py-2 rounded-xl theme-accent-soft text-xs font-bold">⬆ Import Class Question Bank</button><input id="classBankImportInput" type="file" accept=".json,application/json" class="hidden" onchange="importClassQuestionBank(event)" /><span id="classBankCountTag" class="text-[11px] font-bold opacity-70">250 / 1,000 questions</span>
       </div>
 
       <!-- Student XP Pill + Language Toggle + 5 Theme Swatches + Tools -->
@@ -1249,6 +1249,69 @@
       })[ch]);
     }
 
+    function getClassQuestionBank(classNum = getSelectedClass()) {
+      const cls = String(Math.min(10, Math.max(1, Number(classNum) || 8)));
+      const bank = [];
+      const seen = new Set();
+      const add = q => {
+        if (!q || !SUBJECT_KEYS.includes(q.subjectKey) || !q.qEn) return;
+        const sig = q.subjectKey + "::" + String(q.qEn).trim().toLocaleLowerCase();
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        bank.push(q);
+      };
+      if (cls === "8") {
+        const pools = getAllQuestionPools(false);
+        SUBJECT_KEYS.forEach(key => pools[key].items.forEach(raw => add({
+          subjectKey:key,categoryEn:pools[key].labelEn,categoryHi:pools[key].labelHi,
+          qEn:raw[0],qHi:raw[1],optionsEn:raw[2],optionsHi:raw[3],correct:raw[4],expEn:raw[5],expHi:raw[6]
+        })));
+      }
+      (appState.classQuestionBanks?.[cls] || []).forEach(q => add({
+        ...q,categoryEn:(SUBJECT_POOLS[q.subjectKey]||{}).labelEn||q.subjectKey,
+        categoryHi:(SUBJECT_POOLS[q.subjectKey]||{}).labelHi||q.subjectKey
+      }));
+      return bank.slice(0,1000);
+    }
+
+    function updateClassBankCount() {
+      const tag=document.getElementById("classBankCountTag");
+      if(tag) tag.textContent=getClassQuestionBank().length+" / 1,000 questions";
+    }
+
+    function importClassQuestionBank(event) {
+      const file=event.target.files && event.target.files[0];
+      if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try {
+          const parsed=JSON.parse(String(reader.result||""));
+          const targetClass=Number(parsed.class||getSelectedClass());
+          const rows=Array.isArray(parsed)?parsed:parsed.questions;
+          if(!Number.isInteger(targetClass)||targetClass<1||targetClass>10||!Array.isArray(rows)||!rows.length) throw new Error("Use {class:1-10, questions:[...]} JSON format");
+          const existing=appState.classQuestionBanks[String(targetClass)]||[];
+          const seen=new Set(getClassQuestionBank(targetClass).map(q=>q.subjectKey+"::"+q.qEn.trim().toLocaleLowerCase()));
+          let added=0,duplicates=0,invalid=0;
+          const valid=[];
+          rows.forEach(q=>{
+            if(!q||!SUBJECT_KEYS.includes(q.subjectKey)||typeof q.qEn!=="string"||!q.qEn.trim()||typeof q.qHi!=="string"||!q.qHi.trim()||!Array.isArray(q.optionsEn)||q.optionsEn.length!==4||!Array.isArray(q.optionsHi)||q.optionsHi.length!==4||!q.optionsEn.every(v=>typeof v==="string"&&v.trim())||!q.optionsHi.every(v=>typeof v==="string"&&v.trim())||!Number.isInteger(Number(q.correct))||Number(q.correct)<0||Number(q.correct)>3){invalid++;return;}
+            const sig=q.subjectKey+"::"+q.qEn.trim().toLocaleLowerCase();
+            if(seen.has(sig)){duplicates++;return;}
+            if(getClassQuestionBank(targetClass).length+valid.length>=1000){invalid++;return;}
+            seen.add(sig);
+            valid.push({subjectKey:q.subjectKey,qEn:q.qEn.trim(),qHi:q.qHi.trim(),optionsEn:q.optionsEn,optionsHi:q.optionsHi,correct:Number(q.correct),expEn:q.expEn||"",expHi:q.expHi||q.expEn||""});
+            added++;
+          });
+          appState.classQuestionBanks[String(targetClass)]=existing.concat(valid);
+          saveState();updateClassBankCount();
+          if(targetClass===getSelectedClass()){appState.currentQuestionIdx=0;renderQuizUI();}
+          showToast("Class "+targetClass+": "+added+" added, "+duplicates+" duplicates skipped, "+invalid+" invalid/over-limit skipped.");
+        } catch(err){showToast("Import failed: "+err.message);}
+        event.target.value="";
+      };
+      reader.readAsText(file);
+    }
+
     function getQuestionSignature(q) {
       return `${q.subjectKey}::${q.qEn.slice(0, 60)}`;
     }
@@ -1272,50 +1335,11 @@
       }
 
       const d = Math.max(1, Math.min(365, dayNum));
-      // Keep daily question-to-answer indices stable even when educators add custom questions.
-      const pools = getAllQuestionPools(false);
       const thought = THOUGHT_BANK[(d - 1) % THOUGHT_BANK.length];
-
-      // Coprime strides relative to pool length (50): e.g., 3, 7, 9, 11, 13
-      const coprimeStrides = [3, 7, 9, 11, 13];
-      const questions = [];
-
-      // 4 questions from each of the 5 subjects = 20 unique questions per day
-      SUBJECT_KEYS.forEach((subjKey, sIdx) => {
-        const pool = pools[subjKey];
-        const N = pool.items.length;
-        let stride = coprimeStrides[sIdx];
-        while (gcd(stride, N) !== 1 && stride < N + 30) {
-          stride++;
-        }
-
-        const dayOffset = ((d - 1) * 4 + Math.floor((d - 1) / Math.max(1, Math.floor(N / 4))) * (sIdx + 1)) % N;
-        const usedIndices = new Set();
-
-        for (let k = 0; k < 4; k++) {
-          let idx = (dayOffset + k * stride) % N;
-          while (usedIndices.has(idx)) {
-            idx = (idx + 1) % N;
-          }
-          usedIndices.add(idx);
-
-          const raw = pool.items[idx];
-          questions.push({
-            subjectKey: subjKey,
-            categoryEn: pool.labelEn,
-            categoryHi: pool.labelHi,
-            qEn: raw[0],
-            qHi: raw[1],
-            optionsEn: raw[2],
-            optionsHi: raw[3],
-            correct: raw[4],
-            expEn: raw[5],
-            expHi: raw[6]
-          });
-        }
-      });
-
-      return { dayNum: d, thought, questions };
+      const bank = getClassQuestionBank();
+      const start = (d - 1) * 20;
+      const questions = bank.slice(start, start + 20);
+      return { dayNum:d, thought, questions, bankSize:bank.length, remaining:Math.max(0,bank.length-(start+questions.length)) };
     }
 
     function gcd(a, b) {
@@ -1336,7 +1360,7 @@
       appState.currentQuestionIdx=0; appState.categoryFilter='all'; appState.studentProfile.className='Class '+cls;
       saveState(); const sel=document.getElementById('classSelect'); if(sel) sel.value=String(cls);
       const tag=document.getElementById('selectedClassTag'); if(tag) tag.textContent='Class '+cls+' selected';
-      renderClassSyllabus(); refreshHeaderProfileUI(); renderThoughtBanner(); renderQuizUI();
+      renderClassSyllabus(); refreshHeaderProfileUI(); renderThoughtBanner(); renderQuizUI(); updateClassBankCount();
       showToast('Class '+cls+' selected. Syllabus updated.');
     }
     function openClassSyllabus(){ renderClassSyllabus(); document.getElementById('classSyllabusModal').classList.remove('hidden'); }
@@ -1380,6 +1404,7 @@
       answers: {}, // { "day-1": { 0: 1, ... } }
       completedDays: [], // legacy Class 8 progress retained for migration
       classProgress: {}, // independent completion records for Classes 1–10
+      classQuestionBanks: {}, // validated class-wise bilingual question banks
       bookmarks: [], // array of question signatures
       missedSignatures: [], // array of question signatures missed previously
       customQuestions: [],
@@ -1420,6 +1445,19 @@
       // Preserve existing Class 8 completion history when upgrading older saved data.
       if (!next.classProgress["8"].completedDays.length && next.completedDays.length) {
         next.classProgress["8"].completedDays = [...next.completedDays];
+      }
+      const rawBanks = next.classQuestionBanks && typeof next.classQuestionBanks === "object" ? next.classQuestionBanks : {};
+      next.classQuestionBanks = {};
+      for (let cls = 1; cls <= 10; cls++) {
+        const rows = Array.isArray(rawBanks[String(cls)]) ? rawBanks[String(cls)] : [];
+        const seen = new Set();
+        next.classQuestionBanks[String(cls)] = rows.filter(q => {
+          if (!q || !SUBJECT_KEYS.includes(q.subjectKey) || typeof q.qEn !== "string" || !q.qEn.trim() || typeof q.qHi !== "string" || !q.qHi.trim() || !Array.isArray(q.optionsEn) || q.optionsEn.length !== 4 || !Array.isArray(q.optionsHi) || q.optionsHi.length !== 4 || !q.optionsEn.every(v => typeof v === "string" && v.trim()) || !q.optionsHi.every(v => typeof v === "string" && v.trim()) || !Number.isInteger(Number(q.correct)) || Number(q.correct) < 0 || Number(q.correct) > 3) return false;
+          const sig = q.subjectKey + "::" + q.qEn.trim().toLocaleLowerCase();
+          if (seen.has(sig)) return false;
+          seen.add(sig);
+          return true;
+        }).slice(0, 1000).map(q => ({subjectKey:q.subjectKey,qEn:q.qEn.trim().slice(0,500),qHi:q.qHi.trim().slice(0,500),optionsEn:q.optionsEn.map(v=>v.trim().slice(0,250)),optionsHi:q.optionsHi.map(v=>v.trim().slice(0,250)),correct:Number(q.correct),expEn:String(q.expEn||"").slice(0,1000),expHi:String(q.expHi||q.expEn||"").slice(0,1000)}));
       }
       next.bookmarks = [...new Set((Array.isArray(next.bookmarks) ? next.bookmarks : []).filter(v => typeof v === "string").slice(0, 5000))];
       next.missedSignatures = [...new Set((Array.isArray(next.missedSignatures) ? next.missedSignatures : []).filter(v => typeof v === "string").slice(0, 5000))];
@@ -2661,10 +2699,21 @@
       const storageKey = getDayStorageKey(appState.currentDay);
       const dayAnswers = appState.answers[storageKey] || {};
       const totalQs = curr.questions.length || 1;
+      updateClassBankCount();
       const isExamMode = appState.quizMode === "exam";
       const isExamDone = !!appState.examSubmitted[storageKey];
       const revealAnswers = !isExamMode || isExamDone;
 
+      if (!curr.questions.length) {
+        document.getElementById("progressText").textContent = "Progress: 0 / 0";
+        document.getElementById("scoreBadge").textContent = "Question bank empty";
+        document.getElementById("progressBarFill").style.width = "0%";
+        document.getElementById("categoryFilterBar").innerHTML = "";
+        document.getElementById("questionPills").innerHTML = "";
+        document.getElementById("completionCard").classList.add("hidden");
+        document.getElementById("quizContainer").innerHTML = '<div class="theme-surface border rounded-2xl p-6 text-center space-y-2"><div class="text-3xl">📚</div><h3 class="font-extrabold text-lg">Class '+getSelectedClass()+' question bank is empty or exhausted</h3><p class="text-sm opacity-75">Import unique bilingual questions for this class. Old questions will not repeat.</p><p class="text-xs font-bold opacity-70">Target: 1,000 unique questions • 20 per day • 50 days</p></div>';
+        return;
+      }
       // Score & Progress
       let answeredCount = 0;
       let scoreCount = 0;
@@ -2748,6 +2797,12 @@
 
       const quizContainer = document.getElementById("quizContainer");
       quizContainer.innerHTML = "";
+      if (curr.questions.length < 20) {
+        const notice=document.createElement("div");
+        notice.className="theme-surface border rounded-xl p-3 text-xs font-semibold";
+        notice.textContent="Question bank nearly exhausted: "+curr.questions.length+" unique questions available. Old questions will not repeat.";
+        quizContainer.appendChild(notice);
+      }
 
       if (filteredIndices.length === 0) {
         quizContainer.innerHTML = `<div class="theme-surface border rounded-2xl p-6 text-center text-sm opacity-75">No questions in this category filter. Click "All" above to view all questions.</div>`;
@@ -3163,6 +3218,7 @@
       const classSelectEl = document.getElementById("classSelect"); if (classSelectEl) classSelectEl.value = String(getSelectedClass());
       const classTagEl = document.getElementById("selectedClassTag"); if (classTagEl) classTagEl.textContent = "Class " + getSelectedClass() + " selected";
       renderClassSyllabus();
+      updateClassBankCount();
       // Shared links restore the exact requested Day (1–365).
       const sharedDay = Number(new URLSearchParams(window.location.search).get("day"));
       if (Number.isInteger(sharedDay) && sharedDay >= 1 && sharedDay <= 365) {
