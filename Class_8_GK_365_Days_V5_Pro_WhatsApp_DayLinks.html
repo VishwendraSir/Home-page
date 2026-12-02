@@ -1378,7 +1378,8 @@
       examSubmitted: {}, // { "day-1": true }
       examDeadlines: {}, // Persistent exam end timestamps by day / quiz set
       answers: {}, // { "day-1": { 0: 1, ... } }
-      completedDays: [],
+      completedDays: [], // legacy Class 8 progress retained for migration
+      classProgress: {}, // independent completion records for Classes 1–10
       bookmarks: [], // array of question signatures
       missedSignatures: [], // array of question signatures missed previously
       customQuestions: [],
@@ -1408,6 +1409,18 @@
         school: String(candidate?.studentProfile?.school ?? appState.studentProfile.school).slice(0, 100)
       };
       next.completedDays = [...new Set((Array.isArray(next.completedDays) ? next.completedDays : []).map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 365))];
+      const rawClassProgress = next.classProgress && typeof next.classProgress === "object" ? next.classProgress : {};
+      next.classProgress = {};
+      for (let cls = 1; cls <= 10; cls++) {
+        const saved = rawClassProgress[String(cls)] && typeof rawClassProgress[String(cls)] === "object" ? rawClassProgress[String(cls)] : {};
+        next.classProgress[String(cls)] = {
+          completedDays: [...new Set((Array.isArray(saved.completedDays) ? saved.completedDays : []).map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 365))]
+        };
+      }
+      // Preserve existing Class 8 completion history when upgrading older saved data.
+      if (!next.classProgress["8"].completedDays.length && next.completedDays.length) {
+        next.classProgress["8"].completedDays = [...next.completedDays];
+      }
       next.bookmarks = [...new Set((Array.isArray(next.bookmarks) ? next.bookmarks : []).filter(v => typeof v === "string").slice(0, 5000))];
       next.missedSignatures = [...new Set((Array.isArray(next.missedSignatures) ? next.missedSignatures : []).filter(v => typeof v === "string").slice(0, 5000))];
       next.customQuestions = (Array.isArray(next.customQuestions) ? next.customQuestions : []).filter(q => q && typeof q === "object" && SUBJECT_KEYS.includes(q.subjectKey) && typeof q.qEn === "string" && q.qEn.trim() && Array.isArray(q.optionsEn) && q.optionsEn.length === 4 && q.optionsEn.every(v => typeof v === "string" && v.trim()) && Number.isInteger(Number(q.correct)) && Number(q.correct) >= 0 && Number(q.correct) <= 3).slice(0, 2000).map(q => ({
@@ -1419,12 +1432,12 @@
       const rawAnswers = next.answers && typeof next.answers === "object" && !Array.isArray(next.answers) ? next.answers : {};
       next.answers = {};
       Object.entries(rawAnswers).forEach(([key, value]) => {
-        if (!/^(day-(?:[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-6][0-5])|random-mix|revision-vault)$/.test(key) || !value || typeof value !== "object" || Array.isArray(value)) return;
+        if (!/^(?:(?:day-(?:[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-6][0-5])|random-mix|revision-vault)|class-(?:[1-9]|10)-(?:day-(?:[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-6][0-5])|random-mix|revision-vault))$/.test(key) || !value || typeof value !== "object" || Array.isArray(value)) return;
         const clean = {};
         Object.entries(value).forEach(([idx, answer]) => { if (/^(?:[0-9]|1[0-9])$/.test(idx) && Number.isInteger(answer) && answer >= 0 && answer <= 3) clean[idx] = answer; });
         next.answers[key] = clean;
       });
-      const validExamKeys = ["random-mix", "revision-vault", ...Array.from({length:365}, (_,i)=>`day-${i+1}`)];
+      const validExamKeys = ["random-mix", "revision-vault", ...Array.from({length:365}, (_,i)=>`day-${i+1}`), ...Array.from({length:10}, (_,c)=>["random-mix","revision-vault",...Array.from({length:365},(_,i)=>`day-${i+1}`)].map(k=>`class-${c+1}-${k}`)).flat()];
       const rawSubmitted = next.examSubmitted && typeof next.examSubmitted === "object" ? next.examSubmitted : {};
       next.examSubmitted = {};
       Object.entries(rawSubmitted).forEach(([key, value]) => { if (validExamKeys.includes(key) && value === true) next.examSubmitted[key] = true; });
@@ -1457,10 +1470,24 @@
       }
     }
 
+    function getClassProgress(classNum = getSelectedClass()) {
+      const key = String(Math.min(10, Math.max(1, Number(classNum) || 8)));
+      if (!appState.classProgress || typeof appState.classProgress !== "object") appState.classProgress = {};
+      if (!appState.classProgress[key]) appState.classProgress[key] = { completedDays: [] };
+      if (!Array.isArray(appState.classProgress[key].completedDays)) appState.classProgress[key].completedDays = [];
+      return appState.classProgress[key];
+    }
+
+    function getActiveCompletedDays() {
+      return getClassProgress().completedDays;
+    }
+
     function getDayStorageKey(dayNum) {
-      if (dayNum === 0) return "random-mix";
-      if (dayNum === -1) return "revision-vault";
-      return `day-${dayNum}`;
+      // Keep legacy Class 8 keys intact so existing answers and exam timers remain readable.
+      const prefix = getSelectedClass() === 8 ? "" : `class-${getSelectedClass()}-`;
+      if (dayNum === 0) return prefix + "random-mix";
+      if (dayNum === -1) return prefix + "revision-vault";
+      return prefix + `day-${dayNum}`;
     }
 
     /*************************************************************************
@@ -1479,7 +1506,7 @@
       let hasPerfectDay = false;
 
       for (let d = 1; d <= 365; d++) {
-        const ansObj = appState.answers[`day-${d}`];
+        const ansObj = appState.answers[getDayStorageKey(d)];
         if (ansObj && Object.keys(ansObj).length > 0) {
           const curr = getDayCurriculum(d);
           let dayCorrect = 0;
@@ -1501,7 +1528,7 @@
         }
       }
 
-      const completedCount = appState.completedDays.length;
+      const completedCount = getActiveCompletedDays().length;
       const streak = calculateCurrentStreak();
       const accuracy = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
 
@@ -1902,8 +1929,8 @@
 
       const curr = getDayCurriculum(appState.currentDay);
       const answeredCount = Object.keys(appState.answers[storageKey] || {}).length;
-      if (answeredCount === curr.questions.length && appState.currentDay > 0 && !appState.completedDays.includes(appState.currentDay)) {
-        appState.completedDays.push(appState.currentDay);
+      if (answeredCount === curr.questions.length && appState.currentDay > 0 && !getActiveCompletedDays().includes(appState.currentDay)) {
+        getActiveCompletedDays().push(appState.currentDay);
       }
       saveState();
       populateDay365Dropdown();
@@ -2032,7 +2059,7 @@
       for (let d = 1; d <= 365; d++) {
         const opt = document.createElement("option");
         opt.value = String(d);
-        const done = appState.completedDays.includes(d) ? " ✓" : "";
+        const done = getActiveCompletedDays().includes(d) ? " ✓" : "";
         opt.textContent = formatAcademicDayLabel(d) + done;
         if (appState.currentDay === d) opt.selected = true;
         select.appendChild(opt);
@@ -2040,7 +2067,7 @@
 
       const todayNum = getAutoDayOfYear();
       document.getElementById("todayDayBtn").innerHTML = `<span>📅 Today (Day ${todayNum})</span>`;
-      document.getElementById("mapCompletedBadge").textContent = `${appState.completedDays.length}/365`;
+      document.getElementById("mapCompletedBadge").textContent = `${getActiveCompletedDays().length}/365`;
     }
 
     function selectDayNumber(dayNum) {
@@ -2150,8 +2177,8 @@
      * 11. 365-DAY PROGRESS MAP & 5-SUBJECT ANALYTICS MODAL
      *************************************************************************/
     function calculateCurrentStreak() {
-      if (!appState.completedDays.length) return 0;
-      const sorted = [...new Set(appState.completedDays)].sort((a, b) => a - b);
+      if (!getActiveCompletedDays().length) return 0;
+      const sorted = [...new Set(getActiveCompletedDays())].sort((a, b) => a - b);
       let maxStreak = 1;
       let cur = 1;
       for (let i = 1; i < sorted.length; i++) {
@@ -2210,7 +2237,7 @@
         };
 
         const ansCount = Object.keys(appState.answers[`day-${d}`] || {}).length;
-        const isDone = appState.completedDays.includes(d) || ansCount === 20;
+        const isDone = getActiveCompletedDays().includes(d) || ansCount === 20;
         const isActive = appState.currentDay === d;
 
         let cls = "h-8 rounded-lg text-[11px] font-bold flex items-center justify-center transition hover:scale-105 ";
@@ -2569,7 +2596,7 @@
       if (appState.examDeadlines) delete appState.examDeadlines[storageKey];
       appState.currentQuestionIdx = 0;
       if (appState.currentDay > 0) {
-        appState.completedDays = appState.completedDays.filter(d => d !== appState.currentDay);
+        getActiveCompletedDays() = getActiveCompletedDays().filter(d => d !== appState.currentDay);
       }
       saveState();
       if (appState.quizMode === "exam") startExamTimer();
@@ -2603,8 +2630,8 @@
 
       const answeredCount = Object.keys(appState.answers[storageKey]).length;
       if (appState.quizMode === "practice" && answeredCount === curr.questions.length && curr.questions.length > 0) {
-        if (appState.currentDay > 0 && !appState.completedDays.includes(appState.currentDay)) {
-          appState.completedDays.push(appState.currentDay);
+        if (appState.currentDay > 0 && !getActiveCompletedDays().includes(appState.currentDay)) {
+          getActiveCompletedDays().push(appState.currentDay);
           saveState();
           populateDay365Dropdown();
           refreshHeaderProfileUI();
@@ -2871,7 +2898,7 @@
         document.getElementById("finalScoreVal").textContent = `${scoreCount}/${curr.questions.length}`;
         document.getElementById("finalAccuracyVal").textContent = `${Math.round((scoreCount / curr.questions.length) * 100)}%`;
         document.getElementById("finalXpVal").textContent = `${stats.xp.toLocaleString()} XP`;
-        document.getElementById("totalDaysCompletedVal").textContent = `${appState.completedDays.length} / 365`;
+        document.getElementById("totalDaysCompletedVal").textContent = `${getActiveCompletedDays().length} / 365`;
       } else {
         completionCard.classList.add("hidden");
       }
