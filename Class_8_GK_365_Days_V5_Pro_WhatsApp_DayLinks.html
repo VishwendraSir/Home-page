@@ -554,7 +554,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">Class 8 GK • 365 Days</h1>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">V5.0 Pro</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">V5.3 Pro</span>
           </div>
           <p class="text-xs opacity-75" id="headerSubtitle">365-Day Academic Year • 250+ Bilingual Qs</p>
         </div>
@@ -1307,6 +1307,7 @@
       categoryFilter: "all",
       quizMode: "practice", // 'practice' | 'exam'
       examSubmitted: {}, // { "day-1": true }
+      examDeadlines: {}, // Persistent exam end timestamps by day / quiz set
       answers: {}, // { "day-1": { 0: 1, ... } }
       completedDays: [],
       bookmarks: [], // array of question signatures
@@ -1353,9 +1354,16 @@
         Object.entries(value).forEach(([idx, answer]) => { if (/^(?:[0-9]|1[0-9])$/.test(idx) && Number.isInteger(answer) && answer >= 0 && answer <= 3) clean[idx] = answer; });
         next.answers[key] = clean;
       });
+      const validExamKeys = ["random-mix", "revision-vault", ...Array.from({length:365}, (_,i)=>`day-${i+1}`)];
       const rawSubmitted = next.examSubmitted && typeof next.examSubmitted === "object" ? next.examSubmitted : {};
       next.examSubmitted = {};
-      Object.entries(rawSubmitted).forEach(([key, value]) => { if (["random-mix", "revision-vault", ...Array.from({length:365}, (_,i)=>`day-${i+1}`)].includes(key) && value === true) next.examSubmitted[key] = true; });
+      Object.entries(rawSubmitted).forEach(([key, value]) => { if (validExamKeys.includes(key) && value === true) next.examSubmitted[key] = true; });
+      const rawDeadlines = next.examDeadlines && typeof next.examDeadlines === "object" ? next.examDeadlines : {};
+      next.examDeadlines = {};
+      Object.entries(rawDeadlines).forEach(([key, value]) => {
+        const deadline = Number(value);
+        if (validExamKeys.includes(key) && Number.isFinite(deadline) && deadline > 0) next.examDeadlines[key] = deadline;
+      });
       if (!Array.isArray(next.randomMixQuestions)) next.randomMixQuestions = null;
       else next.randomMixQuestions = next.randomMixQuestions.filter(q => q && SUBJECT_KEYS.includes(q.subjectKey) && typeof q.qEn === "string" && Array.isArray(q.optionsEn) && q.optionsEn.length === 4 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct <= 3).slice(0, 20);
       return next;
@@ -1690,22 +1698,39 @@
       }
     }
 
+    // V5.3: Persist the exam deadline so reloads / navigation cannot reset the 15-minute clock.
     function startExamTimer() {
       stopExamTimer();
       const storageKey = getDayStorageKey(appState.currentDay);
       if (appState.examSubmitted[storageKey]) return;
 
-      examSecondsRemaining = 15 * 60;
+      if (!appState.examDeadlines || typeof appState.examDeadlines !== "object") appState.examDeadlines = {};
+      let deadline = Number(appState.examDeadlines[storageKey]);
+      if (!Number.isFinite(deadline) || deadline <= 0) {
+        deadline = Date.now() + (15 * 60 * 1000);
+        appState.examDeadlines[storageKey] = deadline;
+        saveState();
+      }
+
       const badge = document.getElementById("examTimerBadge");
       badge.classList.remove("hidden");
 
-      examTimerInterval = setInterval(() => {
-        examSecondsRemaining--;
-        const mins = String(Math.floor(Math.max(0, examSecondsRemaining) / 60)).padStart(2, "0");
-        const secs = String(Math.max(0, examSecondsRemaining) % 60).padStart(2, "0");
+      const updateClock = () => {
+        examSecondsRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        const mins = String(Math.floor(examSecondsRemaining / 60)).padStart(2, "0");
+        const secs = String(examSecondsRemaining % 60).padStart(2, "0");
         badge.textContent = `${mins}:${secs}`;
+        return examSecondsRemaining;
+      };
 
-        if (examSecondsRemaining <= 0) {
+      if (updateClock() <= 0) {
+        submitExamNow();
+        showToast("Time's up! Exam auto-submitted.");
+        return;
+      }
+
+      examTimerInterval = setInterval(() => {
+        if (updateClock() <= 0) {
           stopExamTimer();
           submitExamNow();
           showToast("Time's up! Exam auto-submitted.");
@@ -1722,6 +1747,7 @@
     function submitExamNow() {
       const storageKey = getDayStorageKey(appState.currentDay);
       appState.examSubmitted[storageKey] = true;
+      if (appState.examDeadlines) delete appState.examDeadlines[storageKey];
       stopExamTimer();
 
       const curr = getDayCurriculum(appState.currentDay);
@@ -2262,6 +2288,7 @@
       const storageKey = getDayStorageKey(appState.currentDay);
       appState.answers[storageKey] = {};
       delete appState.examSubmitted[storageKey];
+      if (appState.examDeadlines) delete appState.examDeadlines[storageKey];
       appState.currentQuestionIdx = 0;
       if (appState.currentDay > 0) {
         appState.completedDays = appState.completedDays.filter(d => d !== appState.currentDay);
