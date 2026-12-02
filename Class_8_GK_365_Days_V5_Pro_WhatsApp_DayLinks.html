@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>365-Day Class 8 GK &amp; Educational Thought | 365-दिवसीय सामान्य ज्ञान</title>
+  <title>ONLY GK PORTAL | Class 1–10 | 365 Days</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -222,6 +222,17 @@
         <button onclick="downloadPerformanceReportCSV()" class="px-4 py-2 rounded-xl text-xs font-bold theme-accent-soft">⬇ Download Report CSV</button>
         <button onclick="closePerformanceReport()" class="px-4 py-2 rounded-xl text-xs font-bold theme-accent-btn">Close</button>
       </div>
+    </div>
+  </div>
+
+  <div id="classSyllabusModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="theme-surface border rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between" style="border-color:var(--border-color)">
+        <div><h2 id="classSyllabusTitle" class="text-lg font-extrabold">Class 8 GK Syllabus</h2><p class="text-xs opacity-70">10 topic areas • class-wise learning roadmap</p></div>
+        <button onclick="closeClassSyllabus()" class="px-3 py-2 rounded-lg theme-subtle font-bold">✕</button>
+      </div>
+      <div id="classSyllabusBody" class="p-4 overflow-y-auto"></div>
+      <div class="p-4 border-t flex justify-end" style="border-color:var(--border-color)"><button onclick="closeClassSyllabus()" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-bold">Close</button></div>
     </div>
   </div>
 
@@ -573,11 +584,20 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">Class 8 GK • 365 Days</h1>
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">ONLY GK PORTAL • CLASS 1–10</h1>
             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">V5.3 Pro</span>
           </div>
-          <p class="text-xs opacity-75" id="headerSubtitle">365-Day Academic Year • 250+ Bilingual Qs</p>
+          <p class="text-xs opacity-75" id="headerSubtitle">Class-wise GK Syllabus • Bilingual Learning</p>
         </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label for="classSelect" class="text-xs font-bold">Select Class</label>
+        <select id="classSelect" onchange="setSelectedClass(this.value)" class="px-3 py-2 rounded-xl border theme-surface text-xs font-bold" style="border-color:var(--border-color)">
+          <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8" selected>Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option>
+        </select>
+        <button onclick="openClassSyllabus()" class="px-3 py-2 rounded-xl theme-accent-btn text-xs font-bold">📚 GK Syllabus</button>
+        <span id="selectedClassTag" class="text-[11px] font-bold opacity-70">Class 8 selected</span>
       </div>
 
       <!-- Student XP Pill + Language Toggle + 5 Theme Swatches + Tools -->
@@ -811,7 +831,7 @@
   </main>
 
   <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-center text-xs opacity-70 space-y-1">
-    <p>365-Day Academic Year Class 8 GK &amp; Educational Thought • V5.2 Pro • Day-Specific WhatsApp Links</p>
+    <p>ONLY GK PORTAL • Class 1–10 • V5.3 Pro • Daily GK Learning</p>
     <p>Local Progress Storage • Bilingual Question Bank • Printable Certificates &amp; Worksheets</p>
     <p class="text-[10px] opacity-60">First load needs an internet connection for Tailwind CSS and web fonts; saved progress remains in this browser.</p>
   </footer>
@@ -1303,6 +1323,25 @@
     }
 
     /*************************************************************************
+    const CLASS_GK_SYLLABUS = {"1":["Myself & Family","Body Parts & Health","Animals & Birds","Plants & Flowers","Colours, Shapes & Numbers","Food & Good Habits","My School & Helpers","India: Flag & Symbols","Transport & Safety","Earth, Sun & Moon"],"2":["Our Environment","National Symbols of India","Famous Places","Birds & Animals","Plants & Seasons","Human Body & Hygiene","Food & Nutrition","Transport & Communication","Basic Science","Good Manners & Safety"],"3":["India: States & Capitals","Continents & Oceans","Freedom Fighters","Famous Personalities","Our Solar System","Plants & Animals","Human Body","Sports & Games","Inventions & Discoveries","Environment & Conservation"],"4":["Indian History: Early & Medieval","Physical Geography of India","World Geography Basics","Constitution & National Symbols","Science in Daily Life","Human Body & Diseases","Famous Books & Authors","Sports & Awards","Computer Fundamentals","Current Events & Environment"],"5":["Ancient India & Freedom Movement","States, Capitals & Landmarks","Continents, Countries & Currencies","Indian Constitution: Basics","Space & Solar System","Matter, Force & Energy","Plants, Animals & Ecosystems","Sports, Cups & Trophies","Computers & Technology","Important Days & Current Affairs"],"6":["Ancient Indian Civilizations","Medieval India & Culture","India: Physical Features & Climate","World: Continents, Oceans & Countries","Democracy & Government","Human Body & Health","Living World & Environment","Physics & Chemistry in Daily Life","Sports, Awards & Organisations","Computer, Space & Current Affairs"],"7":["Modern Indian History","World History: Key Events","Indian Geography & Resources","World Geography & Maps","Constitution, Rights & Duties","Biology: Cells & Organ Systems","Physics: Motion, Light & Heat","Chemistry: Materials & Reactions","International Organisations & Sports","Technology, Ecology & Current Affairs"],"8":["Indian National Movement","World History & Civilisations","Resources, Agriculture & Industries","World Geography & Environment","Indian Constitution & Parliament","Biology, Health & Microorganisms","Physics: Force, Sound & Light","Chemistry: Metals, Fuels & Materials","Economy, Awards & International Bodies","Digital Literacy, Space & Current Affairs"],"9":["Ancient to Modern World History","Indian Freedom Struggle & Post-Independence","Physical & Economic Geography","World Politics & International Relations","Constitution, Judiciary & Governance","Human Biology, Genetics & Public Health","Physics & Chemistry Applications","Economics: Basic Concepts & India","Science, Technology & Space Missions","National/International Current Affairs"],"10":["Indian & World History: Timeline and Movements","Indian Geography, Resources & Disasters","World Geography & Geopolitics","Constitution, Rights, Parliament & Judiciary","Economy, Budget & Development","Biology, Health & Biotechnology","Physics, Chemistry & Applied Science","Environment, Climate Change & Biodiversity","International Organisations, Awards & Sports","Technology, Defence, Space & Current Affairs"]};
+    function getSelectedClass(){ return Math.min(10,Math.max(1,Number(appState.selectedClass)||8)); }
+    function renderClassSyllabus(){
+      const cls=getSelectedClass(), list=CLASS_GK_SYLLABUS[cls];
+      const title=document.getElementById('classSyllabusTitle'), body=document.getElementById('classSyllabusBody');
+      if(title) title.textContent='Class '+cls+' GK Syllabus';
+      if(body) body.innerHTML='<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'+list.map((topic,i)=>'<div class="rounded-xl border p-3 theme-surface flex gap-3"><span class="font-extrabold text-blue-600">'+(i+1)+'.</span><span class="text-sm font-semibold">'+escapeHTML(topic)+'</span></div>').join('')+'</div>';
+    }
+    function setSelectedClass(value){
+      const cls=Math.min(10,Math.max(1,Number(value)||8)); appState.selectedClass=cls;
+      appState.currentQuestionIdx=0; appState.categoryFilter='all'; appState.studentProfile.className='Class '+cls;
+      saveState(); const sel=document.getElementById('classSelect'); if(sel) sel.value=String(cls);
+      const tag=document.getElementById('selectedClassTag'); if(tag) tag.textContent='Class '+cls+' selected';
+      renderClassSyllabus(); refreshHeaderProfileUI(); renderThoughtBanner(); renderQuizUI();
+      showToast('Class '+cls+' selected. Syllabus updated.');
+    }
+    function openClassSyllabus(){ renderClassSyllabus(); document.getElementById('classSyllabusModal').classList.remove('hidden'); }
+    function closeClassSyllabus(){ document.getElementById('classSyllabusModal').classList.add('hidden'); }
+
      * 4. DATE HELPER & LOCALSTORAGE PERSISTENCE
      *************************************************************************/
     const STORAGE_KEY = "class8_gk_365_academic_v3";
@@ -1327,6 +1366,8 @@
 
     let appState = {
       theme: "blue",
+      selectedClass: 8,
+      selectedClass: 8,
       langMode: "both",
       speechRate: 1.0,
       currentDay: getAutoDayOfYear(),
@@ -1352,6 +1393,7 @@
     function normalizeAppState(candidate) {
       const next = { ...appState, ...(candidate && typeof candidate === "object" ? candidate : {}) };
       if (!["blue", "purple", "white", "emerald", "amber"].includes(next.theme)) next.theme = "blue";
+      next.selectedClass = Math.min(10, Math.max(1, Number(next.selectedClass) || 8));
       if (!["en", "hi", "both"].includes(next.langMode)) next.langMode = "both";
       if (!["practice", "exam"].includes(next.quizMode)) next.quizMode = "practice";
       next.speechRate = [0.8, 1, 1.2].includes(Number(next.speechRate)) ? Number(next.speechRate) : 1;
@@ -2032,7 +2074,7 @@
       shareUrl.hash = "";
       const pageUrl = shareUrl.toString();
       const isHosted = window.location.protocol === "https:" || window.location.protocol === "http:";
-      const base = `📚 Class 8 GK – 365 Days | Day ${day}\nआज की bilingual GK quiz हल करें और अपना ज्ञान बढ़ाएँ!`;
+      const base = `📚 ONLY GK PORTAL – Class ${getSelectedClass()} | Day ${day}\nआज की bilingual GK quiz हल करें और अपना ज्ञान बढ़ाएँ!`;
       const result = includeResult ? `\nमेरा स्कोर: ${score}/${total}\nआप भी प्रयास करें!` : `\nआज के ${total} प्रश्न हल करें और अपना स्कोर बनाएँ!`;
       const linkText = isHosted ? `\nQuiz Link: ${pageUrl}` : `\nQuiz link अभी उपलब्ध नहीं है। App को GitHub Pages/HTTPS पर publish करने के बाद दोबारा Share करें।`;
       const message = `${base}${result}${linkText}\n— Science Centre Learning Hub | Guided by Vishwendra Sir`;
@@ -2381,7 +2423,7 @@
       ctx.fillText("✦  THOUGHT OF THE DAY  ✦", 540, 170);
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 28px Inter, sans-serif";
-      ctx.fillText("CLASS 8 • 365 DAYS GK", 540, 225);
+      ctx.fillText("ONLY GK PORTAL • CLASS " + getSelectedClass(), 540, 225);
       ctx.fillStyle = colors[2];
       ctx.font = "800 32px Inter, sans-serif";
       ctx.fillText(curr.dayNum > 0 ? "DAY " + curr.dayNum : "DAILY THOUGHT", 540, 300);
@@ -3089,6 +3131,11 @@
 
     window.onload = function () {
       loadState();
+      const classParam = Number(new URLSearchParams(window.location.search).get("class"));
+      if (Number.isInteger(classParam) && classParam >= 1 && classParam <= 10) appState.selectedClass = classParam;
+      const classSelectEl = document.getElementById("classSelect"); if (classSelectEl) classSelectEl.value = String(getSelectedClass());
+      const classTagEl = document.getElementById("selectedClassTag"); if (classTagEl) classTagEl.textContent = "Class " + getSelectedClass() + " selected";
+      renderClassSyllabus();
       // Shared links restore the exact requested Day (1–365).
       const sharedDay = Number(new URLSearchParams(window.location.search).get("day"));
       if (Number.isInteger(sharedDay) && sharedDay >= 1 && sharedDay <= 365) {
