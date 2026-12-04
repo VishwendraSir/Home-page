@@ -755,8 +755,11 @@
           <button onclick="toggleViewMode()" id="viewModeBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold theme-subtle border hover:opacity-80 transition" style="border-color: var(--border-color);">
             View All 20
           </button>
-          <button onclick="shareDailyQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-green-600 text-white hover:bg-green-700 transition" title="Share today's quiz on WhatsApp">
+          <button onclick="shareDailyQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-green-600 text-white hover:bg-green-700 transition" title="Share this class and day quiz on WhatsApp">
             WhatsApp Share
+          </button>
+          <button onclick="copyDailyQuizLink()" class="px-3 py-1.5 rounded-xl text-xs font-bold theme-accent-soft hover:opacity-80 transition" title="Copy exact class and day link">
+            🔗 Copy Day Link
           </button>
           <button onclick="resetCurrentDayProgress()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
             Reset
@@ -2206,9 +2209,10 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       renderQuizUI();
     }
 
-    function shareDailyQuiz(includeResult = false) {
+    function buildDailyQuizSharePayload(includeResult = false) {
       const day = Number.isInteger(appState.currentDay) && appState.currentDay >= 1 && appState.currentDay <= 365
         ? appState.currentDay : getAutoDayOfYear();
+      const cls = getSelectedClass();
       const curr = getDayCurriculum(day);
       const total = curr.questions.length || 0;
       const storageKey = getDayStorageKey(day);
@@ -2219,24 +2223,56 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
         if (q && Number(dayAnswers[k]) === Number(q.correct)) score++;
       });
       const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("class", String(cls));
       shareUrl.searchParams.set("day", String(day));
       shareUrl.hash = "";
       const pageUrl = shareUrl.toString();
       const isHosted = window.location.protocol === "https:" || window.location.protocol === "http:";
-      const base = `📚 ONLY GK PORTAL – Class ${getSelectedClass()} | Day ${day}\nआज की bilingual GK quiz हल करें और अपना ज्ञान बढ़ाएँ!`;
+      const base = `📚 ONLY GK PORTAL – Class ${cls} | Day ${day}\nआज की bilingual GK quiz हल करें और अपना ज्ञान बढ़ाएँ!`;
       const result = includeResult ? `\nमेरा स्कोर: ${score}/${total}\nआप भी प्रयास करें!` : `\nआज के ${total} प्रश्न हल करें और अपना स्कोर बनाएँ!`;
       const linkText = isHosted ? `\nQuiz Link: ${pageUrl}` : `\nQuiz link अभी उपलब्ध नहीं है। App को GitHub Pages/HTTPS पर publish करने के बाद दोबारा Share करें।`;
-      const message = `${base}${result}${linkText}\n— Science Centre Learning Hub | Guided by Vishwendra Sir`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-      if (isHosted) {
-        const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
-        if (!opened && navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(message)
-            .then(() => showToast("WhatsApp popup blocked. संदेश clipboard में copy हो गया।"))
-            .catch(() => showToast("WhatsApp popup blocked. कृपया browser में pop-ups allow करें।"));
-        }
-      } else {
+      return { day, cls, pageUrl, isHosted, message: `${base}${result}${linkText}\n— Science Centre Learning Hub | Guided by Vishwendra Sir` };
+    }
+
+    function shareDailyQuiz(includeResult = false) {
+      const payload = buildDailyQuizSharePayload(includeResult);
+      if (!payload.isHosted) {
         showToast("पहले इस app को HTTPS पर publish करें, फिर WhatsApp share करें।");
+        return;
+      }
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(payload.message)}`;
+      const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(payload.message)
+            .then(() => showToast("WhatsApp popup blocked. Class + Day link clipboard में copy हो गया।"))
+            .catch(() => showToast("Popup blocked. Share text copy नहीं हो सका; browser में pop-ups allow करें।"));
+        } else {
+          showToast("Popup blocked. कृपया browser में pop-ups allow करें।");
+        }
+      }
+    }
+
+    async function copyDailyQuizLink() {
+      const payload = buildDailyQuizSharePayload(false);
+      if (!payload.isHosted) {
+        showToast("पहले इस app को HTTPS पर publish करें।");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(payload.pageUrl);
+        showToast(`Class ${payload.cls} • Day ${payload.day} link copied!`);
+      } catch (err) {
+        const field = document.createElement("textarea");
+        field.value = payload.pageUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        showToast(copied ? "Day link copied!" : "Copy blocked. Please copy the page URL manually.");
       }
     }
 
