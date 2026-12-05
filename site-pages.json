@@ -40,6 +40,11 @@
     "title": "District Verified Slide Template"
   },
   {
+    "id": "evs-explorer-2026-27-html",
+    "path": "EVS_Explorer_2026_27.html",
+    "title": "EVS Explorer — 2026-27 NCERT/CBSE Syllabus Master Edition"
+  },
+  {
     "id": "exam-brahmastra-adaptive-learning-v8-html",
     "path": "EXAM_BRAHMASTRA/ADAPTIVE_LEARNING_V8.html",
     "title": "Exam Brahmastra Adaptive Learning"
@@ -523,10 +528,5 @@
     "id": "worker-test-html",
     "path": "worker-test.html",
     "title": "Science Centre AI Tutor — Worker Test"
-  },
-  {
-    "id": "evs-explorer-2026-27-html",
-    "path": "EVS_Explorer_2026_27.html",
-    "title": "EVS Explorer — 2026-27 NCERT/CBSE Syllabus Master Edition"
   }
 ]
