@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVS Explorer — 2026-27 NCERT/CBSE Syllabus Master Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & 5-THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f7ff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e6f0fa;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.12);
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --border: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    }
+
+    [data-ui-theme="emerald"] {
+      --bg-page: #ecfdf5; --bg-subtle: #d1fae5; --text-main: #064e3b; --text-muted: #047857;
+      --primary: #059669; --primary-hover: #047857; --primary-soft: rgba(5, 150, 105, 0.12);
+      --accent: #0d9488; --border: #a7f3d0;
+    }
+
+    [data-ui-theme="purple"] {
+      --bg-page: #f5f3ff; --bg-subtle: #ede9fe; --text-main: #2e1065; --text-muted: #5b21b6;
+      --primary: #7c3aed; --primary-hover: #6d28d9; --primary-soft: rgba(124, 58, 237, 0.12);
+      --accent: #9333ea; --border: #ddd6fe;
+    }
+
+    [data-ui-theme="light"] {
+      --bg-page: #f8fafc; --bg-subtle: #f1f5f9; --text-main: #1e293b; --text-muted: #64748b;
+      --primary: #334155; --primary-hover: #0f172a; --primary-soft: rgba(51, 65, 85, 0.1);
+      --accent: #475569; --border: #e2e8f0;
+    }
+
+    [data-ui-theme="gold"] {
+      --bg-page: #fffbeb; --bg-subtle: #fef3c7; --text-main: #451a03; --text-muted: #92400e;
+      --primary: #d97706; --primary-hover: #b45309; --primary-soft: rgba(217, 119, 6, 0.14);
+      --accent: #ea580c; --border: #fde68a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%; font-family: var(--font-sans); background-color: var(--bg-page);
+      color: var(--text-main); line-height: 1.55; transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    #celebration-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+    .app-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px 16px 48px; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       2. TOP BAR & VISUAL THEME CARDS
+       ========================================================================== */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 12px 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 14px; background: var(--primary);
+      color: #fff; display: grid; place-items: center; font-size: 1.45rem; flex-shrink: 0;
+    }
+
+    .brand-text h1 { font-size: 1.18rem; font-weight: 800; line-height: 1.2; }
+    .brand-text p { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+    .topbar-actions, .theme-dots, .segmented-row, .hud-badges, .result-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+
+    .theme-dots { padding: 5px 9px; background: var(--bg-subtle); border-radius: 999px; border: 1px solid var(--border); }
+    .theme-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transition: transform 0.15s ease; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { box-shadow: 0 0 0 2px var(--text-main); transform: scale(1.12); }
+
+    .pill-btn, .seg-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-surface); color: var(--text-main); font-size: 0.82rem;
+      font-weight: 700; cursor: pointer; transition: 0.16s ease; min-height: 38px;
+    }
+
+    .seg-btn { border-radius: var(--radius-sm); flex: 1 1 auto; }
+    .pill-btn:hover, .seg-btn:hover { background: var(--bg-subtle); border-color: var(--primary); }
+    .pill-btn.primary, .seg-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Visual Photo Showcase Cards */
+    .visual-gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+
+    .visual-card {
+      background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex; flex-direction: column;
+    }
+
+    .visual-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .visual-card-media {
+      position: relative; width: 100%; height: 145px; overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+    }
+
+    .visual-card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease;
+    }
+
+    .visual-card:hover .visual-card-media img { transform: scale(1.05); }
+    .visual-card-badge {
+      position: absolute; top: 10px; right: 10px; background: rgba(15, 23, 42, 0.78);
+      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .visual-card-body { padding: 10px 13px; flex: 1; }
+    .visual-card-body strong { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 2px; }
+    .visual-card-body span { font-size: 0.75rem; color: var(--text-muted); display: block; }
+
+    /* ==========================================================================
+       3. STATS, FILTERS & THEME GRID
+       ========================================================================== */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 14px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); margin-bottom: 18px;
+    }
+
+    .controls-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .control-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+
+    .chapter-filter-bar, .syllabus-2627-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+    }
+
+    .chapter-filter-bar {
+      padding: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-md); margin-bottom: 16px;
+    }
+
+    .syllabus-2627-box {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--bg-subtle) 100%);
+      border: 1.5px solid var(--primary); border-radius: var(--radius-md);
+      padding: 13px 14px; margin-bottom: 16px;
+    }
+
+    .filter-input, .filter-select {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--bg-surface);
+      color: var(--text-main); font-size: 0.85rem; font-weight: 600;
+    }
+
+    .themes-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+
+    .themes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px; margin-bottom: 20px;
+    }
+
+    .theme-card {
+      display: flex; flex-direction: column; justify-content: space-between; text-align: left;
+      padding: 13px; border-radius: var(--radius-md); border: 2px solid var(--border);
+      background: var(--bg-surface); color: var(--text-main); cursor: pointer; gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .theme-card-top { display: flex; align-items: flex-start; gap: 10px; }
+    .theme-emoji { font-size: 1.5rem; }
+    .theme-info h3 { font-size: 0.88rem; font-weight: 800; display: flex; justify-content: space-between; gap: 6px; }
+    .theme-info p { font-size: 0.74rem; color: var(--text-muted); }
+
+    .q-count-pill, .badge {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border);
+    }
+
+    .badge.accent { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .progress-track, .quiz-progress-bar {
+      width: 100%; height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill, .quiz-progress-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+
+    .start-cta {
+      width: 100%; padding: 15px 24px; border-radius: var(--radius-md); border: none;
+      background: var(--primary); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .start-cta:hover { background: var(--primary-hover); }
+
+    /* ==========================================================================
+       4. QUIZ ARENA & RESULTS
+       ========================================================================== */
+    .question-banner-wrap {
+      position: relative; width: 100%; height: 185px; border-radius: var(--radius-md);
+      overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    }
+
+    .question-banner { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .question-banner-caption {
+      position: absolute; bottom: 0; inset-inline: 0;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.82));
+      color: #fff; padding: 18px 14px 8px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .question-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .question-text { font-size: 1.12rem; font-weight: 800; }
+    .tts-btn, .bookmark-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--border);
+      background: var(--bg-subtle); cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
+    }
+
+    .bookmark-btn.bookmarked { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
+
+    .options-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .option-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 13px 15px; border-radius: var(--radius-md); border: 2px solid var(--border);
+      background: var(--bg-surface); color: var(--text-main); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--bg-subtle); }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--bg-subtle);
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); }
+    .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    .explanation-box {
+      padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-subtle);
+      border-left: 4px solid var(--primary); margin-bottom: 16px;
+    }
+
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; }
+
+    .score-ring {
+      width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--primary-soft); border: 6px solid var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .breakdown-pill {
+      padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-subtle);
+      border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700; display: flex; justify-content: space-between;
+    }
+
+    .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .review-item { padding: 13px; border-radius: var(--radius-md); border: 1.5px solid var(--border); }
+    .review-item.is-correct { border-left: 5px solid var(--success); }
+    .review-item.is-wrong { border-left: 5px solid var(--danger); }
+
+    /* ==========================================================================
+       5. WORKSHEET MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9500;
+    }
+
+    .modal-card {
+      background: var(--bg-surface); border-radius: var(--radius-lg); width: 100%; max-width: 820px;
+      max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; padding: 14px 18px;
+      background: var(--bg-subtle); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px;
+    }
+
+    .modal-body { padding: 20px; overflow-y: auto; }
+    .ws-q-block { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #cbd5e1; }
+    .ws-answer-line { margin-top: 5px; padding: 6px 10px; background: #f0fdf4; border-left: 3px solid #16a34a; font-size: 0.82rem; }
+
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 10000;
+    }
+
+    #toast.show { opacity: 1; }
+    @media print {
+      body * { visibility: hidden; }
+      #worksheet-modal, #worksheet-modal * { visibility: visible; }
+      #worksheet-modal { position: static; background: none; display: block !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body data-ui-theme="blue">
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+  <div id="toast" role="status"></div>
+
+  <div class="app-container">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🌍</div>
+        <div class="brand-text">
+          <h1 id="ui-app-title">EVS Explorer</h1>
+          <p id="ui-app-subtitle">2026-27 NCERT & CBSE Syllabus Master • Our Wondrous World</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="theme-dots" aria-label="Color Theme Switcher">
+          <button type="button" class="theme-dot active" data-set-theme="blue" style="background:#1d4ed8;" aria-label="Blue Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="emerald" style="background:#059669;" aria-label="Emerald Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="purple" style="background:#7c3aed;" aria-label="Purple Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="light" style="background:#475569;" aria-label="Light Theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="gold" style="background:#d97706;" aria-label="Gold Theme"></button>
+        </div>
+        <button type="button" class="pill-btn" id="btn-lang-toggle">🌐 <span id="ui-lang-label">हिंदी में देखें</span></button>
+        <button type="button" class="pill-btn" id="btn-fullscreen">⛶ <span id="ui-fs-label">Fullscreen</span></button>
+      </div>
+    </header>
+
+    <!-- REAL PHOTOGRAPHY SHOWCASE GALLERY WITH AUTOMATIC FALLBACKS -->
+    <section class="visual-gallery" aria-label="NCERT EVS Real Photo Showcase">
+      <div class="visual-card" data-quick-theme="family">
+        <div class="visual-card-media">
+          <img
+            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x450/15803d/ffffff?text=Family%2C+Friends+%26+Banyan+Roots';"
+            alt="Lush banyan tree with aerial prop roots and garden biodiversity"
+          />
+          <span class="visual-card-badge" id="ui-badge-qs-1">Quick Start ▶</span>
+        </div>
+        <div class="visual-card-body">
+          <strong id="ui-card-title-1">👨‍👩‍👧‍👦 Family, Friends & Nature</strong>
+          <span id="ui-card-desc-1">Banyan roots, senses, birds & biodiversity</span>
+        </div>
+      </div>
+
+      <div class="visual-card" data-quick-theme="water">
+        <div class="visual-card-media">
+          <img
+            src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x450/0369a1/ffffff?text=Water+%26+Stepwells+(Baoli)';"
+            alt="Traditional Indian stone stepwell Baoli with geometric steps"
+          />
+          <span class="visual-card-badge" id="ui-badge-qs-2">Quick Start ▶</span>
+        </div>
+        <div class="visual-card-body">
+          <strong id="ui-card-title-2">💧 Water & Stepwells (Baoli)</strong>
+          <span id="ui-card-desc-2">Ghadsisar, rainwater harvesting & water cycle</span>
+        </div>
+      </div>
+
+      <div class="visual-card" data-quick-theme="food">
+        <div class="visual-card-media">
+          <img
+            src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x450/b45309/ffffff?text=Food+%26+Balanced+Indian+Thali';"
+            alt="Healthy balanced Indian thali meal with dal, vegetables, roti and rice"
+          />
+          <span class="visual-card-badge" id="ui-badge-qs-3">Quick Start ▶</span>
+        </div>
+        <div class="visual-card-body">
+          <strong id="ui-card-title-3">🥗 Food & Balanced Nutrition</strong>
+          <span id="ui-card-desc-3">Vitamins, digestion, sprouting & farming</span>
+        </div>
+      </div>
+
+      <div class="visual-card" data-quick-theme="shelter">
+        <div class="visual-card-media">
+          <img
+            src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x450/4338ca/ffffff?text=Shelter+%26+Travel+Across+India';"
+            alt="Wooden houseboat on Dal Lake surrounded by Himalayan mountains"
+          />
+          <span class="visual-card-badge" id="ui-badge-qs-4">Quick Start ▶</span>
+        </div>
+        <div class="visual-card-body">
+          <strong id="ui-card-title-4">🏡 Shelter & Travel</strong>
+          <span id="ui-card-desc-4">Houseboats, Rebo tents, Konkan rail & space</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP DASHBOARD -->
+    <main id="view-setup">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total-answered">0</div>
+          <div class="stat-label" id="ui-stat-answered">Questions Solved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-accuracy">0%</div>
+          <div class="stat-label" id="ui-stat-accuracy">Overall Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-best-streak">0 🔥</div>
+          <div class="stat-label" id="ui-stat-streak">Best Streak</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="controls-row">
+          <div class="control-group">
+            <label id="ui-label-class">1. Select Class (NCERT)</label>
+            <div class="segmented-row" id="class-selector">
+              <button type="button" class="seg-btn selected" data-class="ALL" id="ui-cls-all">All</button>
+              <button type="button" class="seg-btn" data-class="1-2" id="ui-cls-12">Class 1–2</button>
+              <button type="button" class="seg-btn" data-class="3" id="ui-cls-3">Class 3</button>
+              <button type="button" class="seg-btn" data-class="4" id="ui-cls-4">Class 4</button>
+              <button type="button" class="seg-btn" data-class="5" id="ui-cls-5">Class 5</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label id="ui-label-length">2. Questions per Quiz</label>
+            <div class="segmented-row" id="length-selector">
+              <button type="button" class="seg-btn selected" data-length="10">10 Qs</button>
+              <button type="button" class="seg-btn" data-length="20">20 Qs</button>
+              <button type="button" class="seg-btn" data-length="30">30 Qs</button>
+              <button type="button" class="seg-btn" data-length="50">50 Qs</button>
+              <button type="button" class="seg-btn" data-length="ALL" id="ui-len-all">All</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label id="ui-label-mode">3. Select Quiz Mode</label>
+            <div class="segmented-row" id="mode-selector">
+              <button type="button" class="seg-btn selected" data-mode="practice" id="ui-mode-practice">💡 Practice</button>
+              <button type="button" class="seg-btn" data-mode="exam" id="ui-mode-exam">📝 Exam (Timed)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-filter-bar">
+          <div>
+            <label for="chapter-select" id="ui-label-chapter" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
+              📚 Filter by Chapter / Unit
+            </label>
+            <select id="chapter-select" class="filter-select"></select>
+          </div>
+          <div>
+            <label for="topic-search" id="ui-label-search" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">
+              🔍 Search Topic / Keyword
+            </label>
+            <input type="text" id="topic-search" class="filter-input" placeholder="e.g., Banyan, Stepwell, Photosynthesis, Braille..." />
+          </div>
+        </div>
+
+        <div class="syllabus-2627-box">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong id="ui-syl-title" style="font-size:0.88rem; color:var(--primary);">🆕 2026-27 NCERT Syllabus Explorer — Our Wondrous World</strong>
+            <span class="badge accent" id="ui-syl-badge">Classes 3, 4 & 5 • 30 Official Chapters</span>
+          </div>
+          <div class="syllabus-2627-grid">
+            <select id="syl2627-class-select" class="filter-select">
+              <option value="3">Class 3 (12 Chapters • 4 Units)</option>
+              <option value="4">Class 4 (8 Chapters • 4 Units)</option>
+              <option value="5">Class 5 (10 Chapters • 5 Units)</option>
+            </select>
+            <select id="syl2627-chapter-select" class="filter-select"></select>
+            <button type="button" class="pill-btn primary" id="btn-launch-2627-chapter">▶ <span id="ui-btn-ch-launch">Practice Chapter</span></button>
+          </div>
+        </div>
+
+        <div class="themes-header">
+          <h2 id="ui-label-theme" style="font-size:0.95rem; font-weight:800;">4. Choose NCERT EVS Theme & View Mastery</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="pill-btn" id="btn-open-worksheet">🖨️ <span id="ui-btn-ws">Print Worksheet</span></button>
+            <button type="button" class="pill-btn" id="btn-export-stats">💾 <span id="ui-btn-backup">Backup</span></button>
+            <button type="button" class="pill-btn" id="btn-import-stats">📂 <span id="ui-btn-restore">Restore</span></button>
+            <input type="file" id="import-file-input" accept="application/json" class="hidden" />
+            <button type="button" class="pill-btn" id="btn-reset-stats">↺ <span id="ui-btn-reset">Reset</span></button>
+          </div>
+        </div>
+
+        <div class="themes-grid" id="themes-grid"></div>
+
+        <button type="button" class="start-cta" id="btn-start-quiz">🚀 <span id="ui-start-btn">Start EVS Quiz</span></button>
+      </section>
+    </main>
+
+    <!-- QUIZ ARENA -->
+    <section id="view-quiz" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div class="hud-badges">
+          <span class="badge accent" id="hud-theme-badge">🌈 All Themes</span>
+          <span class="badge" id="hud-counter">Q 1 / 10</span>
+          <span class="badge" id="hud-timer">⏱️ 00:00</span>
+        </div>
+        <div class="hud-badges">
+          <span class="badge" id="hud-streak">🔥 0</span>
+          <span class="badge accent" id="hud-score">Score: 0</span>
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar" style="margin-bottom:14px;">
+        <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:10%"></div>
+      </div>
+
+      <div class="question-banner-wrap">
+        <img
+          id="quiz-theme-banner"
+          class="question-banner"
+          src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x320/1d4ed8/ffffff?text=NCERT+EVS+Explorer';"
+          alt="EVS Theme Visual"
+        />
+        <div class="question-banner-caption" id="quiz-banner-caption">NCERT / CBSE Environmental Studies</div>
+      </div>
+
+      <div class="badge accent" id="quiz-chapter-tag" style="margin-bottom:10px;">Class 4</div>
+
+      <div class="question-header">
+        <h2 class="question-text" id="quiz-question-text"></h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+          <button type="button" class="bookmark-btn" id="btn-bookmark" title="Bookmark Question">☆</button>
+          <button type="button" class="pill-btn" id="btn-tts-rate" style="padding:6px 10px; font-size:0.75rem;">1.0x</button>
+          <button type="button" class="tts-btn" id="btn-tts" title="Read Aloud">🔊</button>
+        </div>
+      </div>
+
+      <div class="options-list" id="quiz-options-list"></div>
+
+      <div class="explanation-box hidden" id="quiz-explanation-box">
+        <h4 id="ui-exp-heading" style="font-size:0.84rem; color:var(--primary); margin-bottom:4px;">💡 NCERT Concept & Explanation</h4>
+        <p id="quiz-explanation-text" style="font-size:0.9rem;"></p>
+      </div>
+
+      <div class="quiz-footer">
+        <button type="button" class="pill-btn" id="btn-quit-quiz">← <span id="ui-btn-quit">Exit Quiz</span></button>
+        <button type="button" class="pill-btn primary hidden" id="btn-next-question">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- RESULTS & REVIEW -->
+    <section id="view-results" class="panel hidden">
+      <div style="text-align:center; padding:10px 0 18px;">
+        <div class="score-ring">
+          <strong id="res-pct" style="font-size:1.8rem; color:var(--primary);">0%</strong>
+          <span id="res-fraction" style="font-size:0.78rem; color:var(--text-muted);">0 / 10</span>
+        </div>
+        <h2 id="res-headline">Well Done!</h2>
+        <p id="res-subtext" style="color:var(--text-muted); font-size:0.9rem;"></p>
+      </div>
+
+      <div class="results-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;">
+        <div class="stat-card"><div class="stat-value" style="color:var(--success);" id="res-correct-count">0</div><div class="stat-label" id="ui-res-correct">Correct</div></div>
+        <div class="stat-card"><div class="stat-value" style="color:var(--danger);" id="res-wrong-count">0</div><div class="stat-label" id="ui-res-wrong">Incorrect</div></div>
+        <div class="stat-card"><div class="stat-value" id="res-time-taken">00:00</div><div class="stat-label" id="ui-res-time">Time Taken</div></div>
+      </div>
+
+      <div class="breakdown-grid" id="res-theme-breakdown"></div>
+
+      <div class="result-actions" style="justify-content:center; margin-bottom:18px;">
+        <button type="button" class="pill-btn primary" id="btn-play-again">🔄 <span id="ui-btn-again">Play Again</span></button>
+        <button type="button" class="pill-btn hidden" id="btn-retry-wrong">🎯 <span id="ui-btn-retry">Retry Incorrect Only</span></button>
+        <button type="button" class="pill-btn" id="btn-results-worksheet">🖨️ <span id="ui-btn-res-ws">Print Worksheet</span></button>
+        <button type="button" class="pill-btn" id="btn-back-home">🏠 <span id="ui-btn-home">Change Theme</span></button>
+      </div>
+
+      <h3 id="ui-review-heading" style="font-size:1rem; font-weight:800;">📋 Detailed Answer & Chapter Review</h3>
+      <div class="review-list" id="res-review-list"></div>
+    </section>
+  </div>
+
+  <!-- WORKSHEET MODAL -->
+  <div id="worksheet-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header no-print">
+        <strong id="ui-ws-title">🖨️ Printable EVS Worksheet & Answer Key</strong>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:0.82rem; font-weight:700;"><input type="checkbox" id="ws-toggle-answers" /> <span id="ui-ws-ans-label">Include Answer Key</span></label>
+          <button type="button" class="pill-btn primary" id="btn-print-now">🖨️ <span id="ui-ws-print">Print / Save PDF</span></button>
+          <button type="button" class="pill-btn" id="btn-close-worksheet">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="ws-printable-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. REAL PHOTO MEDIA & CURRICULUM DATA
+       ========================================================================== */
+    const THEME_MEDIA = {
+      family: {
+        url: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/15803d/ffffff?text=Family%2C+Friends+%26+Nature",
+        captionEn: "Family, Friends & Biodiversity • Banyan Prop Roots & Ecosystem",
+        captionHi: "परिवार, मित्र और जैव विविधता • बरगद की स्तंभ जड़ें और प्रकृति"
+      },
+      water: {
+        url: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/0369a1/ffffff?text=Water+%26+Stepwells+(Baoli)",
+        captionEn: "Water Conservation • Ancient Indian Stepwell (Baoli) & Water Cycle",
+        captionHi: "जल संरक्षण • प्राचीन भारतीय बावड़ी और जल चक्र"
+      },
+      food: {
+        url: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/b45309/ffffff?text=Food+%26+Balanced+Nutrition",
+        captionEn: "Food & Health • Balanced Indian Thali, Vitamins & Farming",
+        captionHi: "भोजन और स्वास्थ्य • संतुलित भारतीय थाली, विटामिन और खेती"
+      },
+      shelter: {
+        url: "https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/4338ca/ffffff?text=Shelter+%26+Regional+Homes",
+        captionEn: "Shelter • Kashmir Wooden Houseboat, Stilt Houses & Mountain Homes",
+        captionHi: "आश्रय • कश्मीर की हाउसबोट, बांस के घर और पहाड़ी आवास"
+      },
+      travel: {
+        url: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/0f766e/ffffff?text=Travel%2C+Railways+%26+Maps",
+        captionEn: "Travel & Transport • Mountain Railways, Maps & Space Exploration",
+        captionHi: "यात्रा और परिवहन • पर्वतीय रेलवे, मानचित्र और अंतरिक्ष"
+      },
+      things: {
+        url: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=80",
+        fallback: "https://placehold.co/900x320/7c3aed/ffffff?text=Things+We+Make+%26+Do",
+        captionEn: "Things We Make & Do • Pottery, Handloom Crafts, Energy & 5Rs",
+        captionHi: "हम चीज़ें कैसे बनाते हैं • मिट्टी के बर्तन, हथकरघा शिल्प और 5R"
+      }
+    };
+
+    const UI_STRINGS = {
+      en: {
+        appTitle: "EVS Explorer",
+        appSubtitle: "2026-27 NCERT & CBSE Syllabus Master • Our Wondrous World",
+        langLabel: "हिंदी में देखें",
+        fsLabel: "Fullscreen",
+        quickStart: "Quick Start ▶",
+        card1Title: "👨‍👩‍👧‍👦 Family, Friends & Nature",
+        card1Desc: "Banyan roots, senses, birds & biodiversity",
+        card2Title: "💧 Water & Stepwells (Baoli)",
+        card2Desc: "Ghadsisar, rainwater harvesting & water cycle",
+        card3Title: "🥗 Food & Balanced Nutrition",
+        card3Desc: "Vitamins, digestion, sprouting & farming",
+        card4Title: "🏡 Shelter & Travel",
+        card4Desc: "Houseboats, Rebo tents, Konkan rail & space",
+        statAnswered: "Questions Solved",
+        statAccuracy: "Overall Accuracy",
+        statStreak: "Best Streak",
+        labelClass: "1. Select Class (NCERT)",
+        clsAll: "All",
+        cls12: "Class 1–2",
+        cls3: "Class 3",
+        cls4: "Class 4",
+        cls5: "Class 5",
+        labelLength: "2. Questions per Quiz",
+        lenAll: "All",
+        labelMode: "3. Select Quiz Mode",
+        modePractice: "💡 Practice",
+        modeExam: "📝 Exam (Timed)",
+        labelChapter: "📚 Filter by Chapter / Unit",
+        labelSearch: "🔍 Search Topic / Keyword",
+        searchPlaceholder: "e.g., Banyan, Stepwell, Photosynthesis, Braille...",
+        sylTitle: "🆕 2026-27 NCERT Syllabus Explorer — Our Wondrous World",
+        sylBadge: "Classes 3, 4 & 5 • 30 Official Chapters",
+        btnChLaunch: "Practice Chapter",
+        labelTheme: "4. Choose NCERT EVS Theme & View Mastery",
+        btnWs: "Print Worksheet",
+        btnBackup: "Backup",
+        btnRestore: "Restore",
+        btnReset: "Reset",
+        startBtn: "Start EVS Quiz",
+        expHeading: "💡 NCERT Concept & Explanation",
+        btnQuit: "Exit Quiz",
+        nextQuestion: "Next Question →",
+        finishResults: "Finish & See Results →",
+        resCorrect: "Correct",
+        resWrong: "Incorrect",
+        resTime: "Time Taken",
+        btnAgain: "Play Again",
+        btnRetry: "Retry Incorrect Only",
+        btnHome: "Change Theme",
+        reviewHeading: "📋 Detailed Answer & Chapter Review",
+        wsTitle: "🖨️ Printable EVS Worksheet & Answer Key",
+        wsAnsLabel: "Include Answer Key",
+        wsPrint: "Print / Save PDF",
+        mastery: "Mastery"
+      },
+      hi: {
+        appTitle: "ईवीएस एक्सप्लोरर",
+        appSubtitle: "2026-27 एनसीईआरटी और सीबीएसई पाठ्यक्रम मास्टर • हमारा अद्भुत संसार",
+        langLabel: "Switch to English",
+        fsLabel: "फुलस्क्रीन",
+        quickStart: "तुरंत शुरू करें ▶",
+        card1Title: "👨‍👩‍👧‍👦 परिवार, मित्र और प्रकृति",
+        card1Desc: "बरगद की जड़ें, इंद्रियाँ, पक्षी और जैव विविधता",
+        card2Title: "💧 जल और बावड़ियाँ",
+        card2Desc: "घड़सीसर, वर्षा जल संचयन और जल चक्र",
+        card3Title: "🥗 भोजन और संतुलित पोषण",
+        card3Desc: "विटामिन, पाचन, अंकुरण और खेती",
+        card4Title: "🏡 आश्रय और यात्रा",
+        card4Desc: "हाउसबोट, रेबो तंबू, कोंकण रेल और अंतरिक्ष",
+        statAnswered: "हल किए गए प्रश्न",
+        statAccuracy: "कुल सटीकता",
+        statStreak: "सर्वश्रेष्ठ स्ट्रीक",
+        labelClass: "1. कक्षा चुनें (NCERT)",
+        clsAll: "सभी",
+        cls12: "कक्षा 1–2",
+        cls3: "कक्षा 3",
+        cls4: "कक्षा 4",
+        cls5: "कक्षा 5",
+        labelLength: "2. प्रति क्विज़ प्रश्न",
+        lenAll: "सभी",
+        labelMode: "3. क्विज़ मोड चुनें",
+        modePractice: "💡 अभ्यास (Practice)",
+        modeExam: "📝 परीक्षा (समयबद्ध)",
+        labelChapter: "📚 पाठ / इकाई के अनुसार फ़िल्टर करें",
+        labelSearch: "🔍 विषय / शब्द खोजें",
+        searchPlaceholder: "जैसे: बरगद, बावड़ी, प्रकाश संश्लेषण, ब्रेल...",
+        sylTitle: "🆕 2026-27 एनसीईआरटी पाठ्यक्रम एक्सप्लोरर — हमारा अद्भुत संसार",
+        sylBadge: "कक्षा 3, 4 और 5 • 30 आधिकारिक पाठ",
+        btnChLaunch: "पाठ का अभ्यास करें",
+        labelTheme: "4. एनसीईआरटी ईवीएस विषय और दक्षता चुनें",
+        btnWs: "वर्कशीट प्रिंट करें",
+        btnBackup: "बैकअप",
+        btnRestore: "रीस्टोर",
+        btnReset: "रीसेट",
+        startBtn: "ईवीएस क्विज़ शुरू करें",
+        expHeading: "💡 एनसीईआरटी अवधारणा और व्याख्या",
+        btnQuit: "क्विज़ छोड़ें",
+        nextQuestion: "अगला प्रश्न →",
+        finishResults: "परिणाम देखें →",
+        resCorrect: "सही",
+        resWrong: "गलत",
+        resTime: "लिया गया समय",
+        btnAgain: "फिर से खेलें",
+        btnRetry: "केवल गलत प्रश्न दोहराएँ",
+        btnHome: "विषय बदलें",
+        reviewHeading: "📋 विस्तृत उत्तर और पाठ समीक्षा",
+        wsTitle: "🖨️ प्रिंट करने योग्य ईवीएस वर्कशीट और उत्तर कुंजी",
+        wsAnsLabel: "उत्तर कुंजी शामिल करें",
+        wsPrint: "प्रिंट / PDF सहेजें",
+        mastery: "दक्षता"
+      }
+    };
+
+    const SYLLABUS_2026_27_MAP = {
+      "3": [
+        { chEn: "Ch. 1: Family and Friends", chHi: "पाठ 1: परिवार और मित्र", theme: "family" },
+        { chEn: "Ch. 2: Going to the Mela", chHi: "पाठ 2: मेले की सैर", theme: "travel" },
+        { chEn: "Ch. 3: Celebrating Festivals", chHi: "पाठ 3: त्योहारों का आनंद", theme: "family" },
+        { chEn: "Ch. 4: Getting to Know Plants", chHi: "पाठ 4: पौधों से पहचान", theme: "family" },
+        { chEn: "Ch. 5: Plants and Animals Live Together", chHi: "पाठ 5: पौधे और जानवर साथ-साथ", theme: "family" },
+        { chEn: "Ch. 6: Living in Harmony", chHi: "पाठ 6: तालमेल से जीना", theme: "family" },
+        { chEn: "Ch. 7: Water – A Precious Gift", chHi: "पाठ 7: पानी – एक अनमोल उपहार", theme: "water" },
+        { chEn: "Ch. 8: Food We Eat", chHi: "पाठ 8: हमारा भोजन", theme: "food" },
+        { chEn: "Ch. 9: Staying Healthy and Happy", chHi: "पाठ 9: स्वस्थ और खुश रहना", theme: "food" },
+        { chEn: "Ch. 10: This World of Things", chHi: "पाठ 10: वस्तुओं की यह दुनिया", theme: "things" },
+        { chEn: "Ch. 11: Making Things", chHi: "पाठ 11: चीज़ें बनाना", theme: "things" },
+        { chEn: "Ch. 12: Taking Charge of Waste", chHi: "पाठ 12: कचरे की जिम्मेदारी", theme: "things" }
+      ],
+      "4": [
+        { chEn: "Ch. 1: Living Together", chHi: "पाठ 1: साथ-साथ रहना", theme: "family" },
+        { chEn: "Ch. 2: Exploring Our Neighbourhood", chHi: "पाठ 2: अपने पड़ोस की खोज", theme: "travel" },
+        { chEn: "Ch. 3: Nature Trail", chHi: "पाठ 3: प्रकृति की पगडंडी", theme: "family" },
+        { chEn: "Ch. 4: Growing up with Nature", chHi: "पाठ 4: प्रकृति के साथ बढ़ना", theme: "family" },
+        { chEn: "Ch. 5: Food for Health", chHi: "पाठ 5: स्वास्थ्य के लिए भोजन", theme: "food" },
+        { chEn: "Ch. 6: Happy and Healthy Living", chHi: "पाठ 6: खुशहाल और स्वस्थ जीवन", theme: "shelter" },
+        { chEn: "Ch. 7: How Things Work", chHi: "पाठ 7: चीज़ें कैसे काम करती हैं", theme: "things" },
+        { chEn: "Ch. 8: How Things are Made", chHi: "पाठ 8: चीज़ें कैसे बनती हैं", theme: "things" }
+      ],
+      "5": [
+        { chEn: "Ch. 1: Water—The Essence of Life", chHi: "पाठ 1: जल—जीवन का आधार", theme: "water" },
+        { chEn: "Ch. 2: Journey of a River", chHi: "पाठ 2: नदी की यात्रा", theme: "water" },
+        { chEn: "Ch. 3: The Mystery of Food", chHi: "पाठ 3: भोजन का रहस्य", theme: "food" },
+        { chEn: "Ch. 4: Our School—A Happy Place", chHi: "पाठ 4: हमारा स्कूल—एक खुशहाल जगह", theme: "family" },
+        { chEn: "Ch. 5: Our Vibrant Country", chHi: "पाठ 5: हमारा जीवंत देश", theme: "travel" },
+        { chEn: "Ch. 6: Some Unique Places", chHi: "पाठ 6: कुछ अनोखे स्थान", theme: "shelter" },
+        { chEn: "Ch. 7: Energy—How Things Work", chHi: "पाठ 7: ऊर्जा—चीज़ें कैसे काम करती हैं", theme: "things" },
+        { chEn: "Ch. 8: Clothes—How Things are Made", chHi: "पाठ 8: कपड़े—चीज़ें कैसे बनती हैं", theme: "things" },
+        { chEn: "Ch. 9: Rhythms of Nature", chHi: "पाठ 9: प्रकृति की लय", theme: "travel" },
+        { chEn: "Ch. 10: Earth—Our Shared Home", chHi: "पाठ 10: पृथ्वी—हमारा साझा घर", theme: "family" }
+      ]
+    };
+
+    const THEMES = [
+      { id: "ALL", icon: "🌈", en: "All Themes (Mixed)", hi: "सभी विषय (मिश्रित)", descEn: "Complete 300-Question 2026-27 Syllabus Bank", descHi: "संपूर्ण 300-प्रश्नों का 2026-27 पाठ्यक्रम बैंक" },
+      { id: "HOT50", icon: "⭐", en: "Exam Hot Topics & Pedagogy", hi: "परीक्षा के महत्वपूर्ण विषय", descEn: "Top High-Yield NCERT & Pedagogy Qs", descHi: "महत्वपूर्ण एनसीईआरटी व शिक्षणशास्त्र प्रश्न" },
+      { id: "BOOKMARKED", icon: "🔖", en: "Bookmarked Revision", hi: "बुकमार्क किए गए प्रश्न", descEn: "Your Saved Starred Questions", descHi: "आपके सहेजे गए स्टार प्रश्न" },
+      { id: "family", icon: "👨‍👩‍👧‍👦", en: "Family & Friends", hi: "परिवार और मित्र", descEn: "Relationships, Plants, Animals & Senses", descHi: "रिश्ते, पौधे, जानवर और इंद्रियाँ" },
+      { id: "food", icon: "🥗", en: "Food & Nutrition", hi: "भोजन और पोषण", descEn: "Nutrition, Digestion, Cooking & Farming", descHi: "पोषण, पाचन, पकाना और खेती" },
+      { id: "water", icon: "💧", en: "Water", hi: "जल (पानी)", descEn: "Sources, Cycle, Stepwells & Conservation", descHi: "स्रोत, जल चक्र, बावड़ी और संरक्षण" },
+      { id: "shelter", icon: "🏡", en: "Shelter", hi: "आश्रय (घर)", descEn: "House Types, Climates, Nests & Safety", descHi: "घरों के प्रकार, जलवायु, घोंसले और सुरक्षा" },
+      { id: "travel", icon: "🚂", en: "Travel", hi: "यात्रा", descEn: "Transport, Maps, Space, Fuels & Forts", descHi: "परिवहन, मानचित्र, अंतरिक्ष, ईंधन और किले" },
+      { id: "things", icon: "🛠️", en: "Things We Make & Do", hi: "हम चीज़ें कैसे बनाते हैं", descEn: "Crafts, Pottery, Energy, 5Rs & Helpers", descHi: "शिल्प, मिट्टी के बर्तन, ऊर्जा, 5R और सहायक" }
+    ];
+
+    const BASE_QUESTIONS = [
+      {
+        id: "fam_01", theme: "family", level: "1-2",
+        chapter: { en: "Class 1–2 • Our Family & Relationships", hi: "कक्षा 1–2 • हमारा परिवार और रिश्ते" },
+        q: { en: "What do we call a large family where grandparents, parents, uncles, aunts, and cousins all live together?", hi: "उस बड़े परिवार को क्या कहते हैं जिसमें दादा-दादी, माता-पिता, चाचा-चाची और चचेरे भाई-बहन साथ रहते हैं?" },
+        options: { en: ["Joint Family", "Nuclear Family", "Single Family", "Neighbourhood"], hi: ["संयुक्त परिवार", "एकल परिवार", "अकेला परिवार", "पड़ोस"] },
+        answer: 0,
+        exp: { en: "A Joint Family has multiple generations living together and sharing care and responsibilities.", hi: "संयुक्त परिवार में कई पीढ़ियाँ एक साथ रहती हैं और जिम्मेदारियाँ बाँटती हैं।" }
+      },
+      {
+        id: "fam_06", theme: "family", level: "4",
+        chapter: { en: "Class 4 • Ch. 2: Ear to Ear", hi: "कक्षा 4 • पाठ 2: कान-कान में" },
+        q: { en: "Which group of animals has visible external ears and hair on their skin, and gives birth to young ones?", hi: "जानवरों के किस समूह के बाहरी कान दिखाई देते हैं, त्वचा पर बाल होते हैं और वे बच्चों को जन्म देते हैं?" },
+        options: { en: ["Mammals (Cow, Dog, Elephant)", "Birds (Crow, Sparrow)", "Reptiles (Lizard)", "Amphibians (Frog)"], hi: ["स्तनधारी (गाय, कुत्ता, हाथी)", "पक्षी (कौआ, गौरैया)", "सरीसृप (छिपकली)", "उभयचर (मेंढक)"] },
+        answer: 0,
+        exp: { en: "Animals with visible external ears and body hair give birth to young ones; animals without external ears lay eggs.", hi: "जिन जानवरों के कान बाहर दिखाई देते हैं और शरीर पर बाल होते हैं, वे बच्चों को जन्म देते हैं।" }
+      },
+      {
+        id: "fam_09", theme: "family", level: "4",
+        chapter: { en: "Class 4 • Ch. 19: Abdul in the Garden", hi: "कक्षा 4 • पाठ 19: जड़ों का जाल" },
+        q: { en: "What are the rope-like roots hanging from branches of a Banyan tree that grow into the soil called?", hi: "बरगद के पेड़ की शाखाओं से लटकने वाली रस्सी जैसी जड़ों को क्या कहते हैं जो मिट्टी में जाती हैं?" },
+        options: { en: ["Prop Roots", "Tap Roots", "Fibrous Roots", "Floating Roots"], hi: ["स्तंभ जड़ें (Prop Roots)", "मूसला जड़ें", "रेशेदार जड़ें", "तैरती जड़ें"] },
+        answer: 0,
+        exp: { en: "Banyan trees have hanging prop roots that act like strong pillars supporting heavy branches.", hi: "बरगद की लटकती स्तंभ जड़ें मजबूत खंभों की तरह भारी शाखाओं को सहारा देती हैं।" }
+      },
+      {
+        id: "fam_12", theme: "family", level: "5",
+        chapter: { en: "Class 5 • Ch. 1: Super Senses", hi: "कक्षा 5 • पाठ 1: कैसे पहचाना चींटी ने दोस्त को?" },
+        q: { en: "Which animal looks like a bear and sleeps ~17 hours a day hanging upside down on a tree branch?", hi: "कौन-सा जानवर भालू जैसा दिखता है और पेड़ की शाखा से उल्टा लटककर दिन में ~17 घंटे सोता है?" },
+        options: { en: ["Sloth", "Chimpanzee", "Tiger", "Langur"], hi: ["स्लॉथ (Sloth)", "चिंपैंजी", "बाघ", "लंगूर"] },
+        answer: 0,
+        exp: { en: "A Sloth lives ~40 years, moves across only ~8 trees in its life, and sleeps ~17 hours daily.", hi: "स्लॉथ लगभग 40 वर्ष जीवित रहता है और उल्टा लटककर ~17 घंटे सोता है।" }
+      },
+      {
+        id: "fam_14", theme: "family", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 5: Seeds and Seeds", hi: "कक्षा 5 • पाठ 5: बीज, बीज, बीज" },
+        q: { en: "The Pitcher Plant (Nepenthes) in Meghalaya traps insects mainly because:", hi: "मेघालय में पाया जाने वाला घटपर्णी पौधा (Pitcher Plant) कीड़ों का शिकार मुख्य रूप से इसलिए करता है क्योंकि:" },
+        options: { en: ["It grows in nitrogen-deficient soil and gets nitrogen from trapped insects", "It has no leaves", "It cannot absorb water", "It lives in darkness"], hi: ["यह नाइट्रोजन की कमी वाली मिट्टी में उगता है और कीड़ों से नाइट्रोजन प्राप्त करता है", "इसमें पत्तियाँ नहीं होतीं", "यह पानी नहीं सोख सकता", "यह अंधेरे में रहता है"] },
+        answer: 0,
+        exp: { en: "Nepenthes performs photosynthesis with green leaves and traps insects to fulfill nitrogen needs.", hi: "घटपर्णी पौधा हरी पत्तियों से प्रकाश संश्लेषण करता है और नाइट्रोजन के लिए कीड़ों को फँसाता है।" }
+      },
+      {
+        id: "food_01", theme: "food", level: "1-2",
+        chapter: { en: "Class 1–2 • Food Groups & Health", hi: "कक्षा 1–2 • भोजन के समूह और स्वास्थ्य" },
+        q: { en: "Which foods are called 'Body-Building Foods' because they help muscles and bones grow?", hi: "किन खाद्य पदार्थों को 'शरीर निर्माण करने वाले भोजन' कहा जाता है?" },
+        options: { en: ["Pulses (Dal), Milk, Eggs, and Paneer", "Sugar and Candies", "Cooking Oil", "Soft Drinks"], hi: ["दालें, दूध, अंडे और पनीर", "चीनी और टॉफ़ी", "खाना पकाने का तेल", "कोल्ड ड्रिंक्स"] },
+        answer: 0,
+        exp: { en: "Protein-rich foods like pulses, milk, curd, paneer, and eggs build and repair body tissues.", hi: "प्रोटीन युक्त दालें, दूध, दही, पनीर और अंडे शरीर का निर्माण करते हैं।" }
+      },
+      {
+        id: "food_08", theme: "food", level: "4",
+        chapter: { en: "Class 4 • Ch. 20: Eating Together", hi: "कक्षा 4 • पाठ 20: मिलकर खाएँ" },
+        q: { en: "During which harvest festival in Assam do villagers build a 'Bhela Ghar' and celebrate 'Uruka'?", hi: "असम में किस फसल कटाई के त्योहार में ग्रामीण 'भेला घर' बनाते हैं और 'उरुका' मनाते हैं?" },
+        options: { en: ["Magh Bihu", "Pongal", "Onam", "Lohri"], hi: ["माघ बिहू", "पोंगल", "ओणम", "लोहड़ी"] },
+        answer: 0,
+        exp: { en: "Magh Bihu (14–15 January) in Assam features Bhela Ghar, Uruka feast, and Bora sticky rice.", hi: "असम के माघ बिहू में भेला घर, उरुका भोज और बोरा चावल विशेष होते हैं।" }
+      },
+      {
+        id: "food_13", theme: "food", level: "5",
+        chapter: { en: "Class 5 • Ch. 4: Mangoes Round the Year", hi: "कक्षा 5 • पाठ 4: खाएँ आम बारहों महीने!" },
+        q: { en: "How is 'Mamidi Tandra' (Aam Papad) preserved in Andhra Pradesh so mangoes can be eaten year-round?", hi: "आंध्र प्रदेश में 'मामिडी तांड्रा' (आम पापड़) को पूरे साल खाने के लिए कैसे संरक्षित किया जाता है?" },
+        options: { en: ["Mixing mango pulp with jaggery/sugar and drying thin layers in bright sunlight", "Freezing in snow", "Soaking in vinegar", "Keeping in a damp dark box"], hi: ["आम के गूदे में गुड़ व चीनी मिलाकर पतली परतों को तेज़ धूप में सुखाकर", "बर्फ में जमाकर", "सिरके में डुबोकर", "गीले अंधेरे डिब्बे में रखकर"] },
+        answer: 0,
+        exp: { en: "Sun-drying removes moisture while sugar and jaggery act as natural preservatives.", hi: "धूप में सुखाने से नमी निकल जाती है और चीनी/गुड़ प्राकृतिक परिरक्षक का काम करते हैं।" }
+      },
+      {
+        id: "food_hot_01", theme: "food", level: "5", isHot50: true,
+        chapter: { en: "Hot Topic • Photosynthesis & Stomata", hi: "महत्वपूर्ण विषय • प्रकाश संश्लेषण और रंध्र" },
+        q: { en: "Through which tiny pores on leaves do green plants take in Carbon Dioxide and release Oxygen?", hi: "पत्तियों पर स्थित किन सूक्ष्म छिद्रों से हरे पौधे कार्बन डाइऑक्साइड लेते हैं और ऑक्सीजन छोड़ते हैं?" },
+        options: { en: ["Stomata", "Roots", "Petals", "Thorns"], hi: ["रंध्र (स्टोमेटा)", "जड़ें", "पंखुड़ियाँ", "काँटे"] },
+        answer: 0,
+        exp: { en: "Stomata regulate gas exchange (CO2 in, O2 out) and transpiration in leaves.", hi: "रंध्र (स्टोमेटा) पत्तियों में गैसों के आदान-प्रदान और वाष्पोत्सर्जन को नियंत्रित करते हैं।" }
+      },
+      {
+        id: "wat_05", theme: "water", level: "3",
+        chapter: { en: "Class 3 • Ch. 20: Drop by Drop", hi: "कक्षा 3 • पाठ 20: बूँद-बूँद से" },
+        q: { en: "In dry regions of Rajasthan, what is an underground covered tank built to store rainwater called?", hi: "राजस्थान के शुष्क क्षेत्रों में वर्षा जल संचयन के लिए बने भूमिगत ढके हुए टैंक को क्या कहते हैं?" },
+        options: { en: ["Tanka", "Canal", "Dam", "Aquarium"], hi: ["टाँका (Tanka)", "नहर", "बाँध", "मछलीघर"] },
+        answer: 0,
+        exp: { en: "Rainwater from sloping roofs flows through a pipe and sieve into an underground Tanka.", hi: "ढलवाँ छत का बारिश का पानी पाइप और जाली से छनकर भूमिगत 'टाँका' में जमा होता है।" }
+      },
+      {
+        id: "wat_09", theme: "water", level: "5",
+        chapter: { en: "Class 5 • Ch. 6: Every Drop Counts", hi: "कक्षा 5 • पाठ 6: बूँद-बूँद, दरिया-दरिया" },
+        q: { en: "King Ghadsi of Jaisalmer built 'Ghadsisar' 650 years ago. What made this 9-lake system special?", hi: "जैसलमेर के राजा घड़सी ने 650 वर्ष पहले 'घड़सीसर' बनवाया। इस 9 झीलों की प्रणाली की क्या विशेषता थी?" },
+        options: { en: ["When one lake filled, excess rainwater flowed into the next lower lake without wasting a drop", "It held sea water", "It was built on a roof", "It had no steps"], hi: ["एक झील भरने पर अतिरिक्त पानी बिना बर्बाद हुए अगली निचली झील में चला जाता था", "इसमें समुद्र का पानी था", "यह छत पर बनी थी", "इसमें सीढ़ियाँ नहीं थीं"] },
+        answer: 0,
+        exp: { en: "Ghadsisar's 9 interconnected lakes captured every drop of desert rainfall sequentially.", hi: "घड़सीसर की 9 आपस में जुड़ी झीलें रेगिस्तानी बारिश की हर बूँद को सहेजती थीं।" }
+      },
+      {
+        id: "wat_12", theme: "water", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 7: Experiments with Water", hi: "कक्षा 5 • पाठ 7: पानी के प्रयोग" },
+        q: { en: "Why does a person float effortlessly in the Dead Sea even without knowing how to swim?", hi: "मृत सागर (Dead Sea) में व्यक्ति बिना तैराकी जाने भी आसानी से क्यों तैर सकता है?" },
+        options: { en: ["Dead Sea water has ~300g salt per litre, making it very dense with high buoyancy", "It has no water", "Fish hold people up", "It is frozen solid"], hi: ["मृत सागर के एक लीटर पानी में ~300 ग्राम नमक है, जिससे घनत्व व उत्प्लावन बल बहुत अधिक है", "इसमें पानी नहीं है", "मछलियाँ ऊपर रखती हैं", "यह जमा हुआ है"] },
+        answer: 0,
+        exp: { en: "Extreme salinity (~300 g/L) increases water density so human bodies float easily.", hi: "अत्यधिक नमक के कारण पानी का घनत्व बढ़ जाता है और शरीर आसानी से तैरता है।" }
+      },
+      {
+        id: "wat_15", theme: "water", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 8: A Treat for Mosquitoes", hi: "कक्षा 5 • पाठ 8: मच्छरों की दावत?" },
+        q: { en: "Who won the 1902 Nobel Prize for discovering in Secunderabad that female Anopheles mosquitoes spread Malaria?", hi: "सिकंदराबाद में यह खोज करने के लिए कि मादा एनोफिलीज मच्छर मलेरिया फैलाती है, 1902 में नोबेल पुरस्कार किसे मिला?" },
+        options: { en: ["Ronald Ross", "Louis Pasteur", "Edward Jenner", "Alexander Fleming"], hi: ["रोनाल्ड रॉस", "लुई पाश्चर", "एडवर्ड जेनर", "अलेक्जेंडर फ्लेमिंग"] },
+        answer: 0,
+        exp: { en: "Ronald Ross found Plasmodium parasites inside female Anopheles mosquitoes; Malaria is treated with Quinine from Cinchona bark.", hi: "रोनाल्ड रॉस ने मादा एनोफिलीज मच्छर में मलेरिया परजीवी की खोज की।" }
+      },
+      {
+        id: "shl_05", theme: "shelter", level: "3",
+        chapter: { en: "Class 3 • Ch. 18: A House Like This!", hi: "कक्षा 3 • पाठ 18: ऐसे भी होते हैं घर" },
+        q: { en: "Why are houses in Assam built on strong bamboo pillars 10–12 feet above the ground?", hi: "असम में घर ज़मीन से 10–12 फीट ऊपर मजबूत बांस के खंभों पर क्यों बनाए जाते हैं?" },
+        options: { en: ["To protect homes from heavy monsoon rainfall and floods", "To touch tree tops", "Because there is no soil", "To hide from planes"], hi: ["भारी मानसूनी बारिश और बाढ़ से घरों को सुरक्षित रखने के लिए", "पेड़ों की चोटी छूने के लिए", "क्योंकि मिट्टी नहीं है", "हवाई जहाजों से छिपने के लिए"] },
+        answer: 0,
+        exp: { en: "Raised bamboo stilt houses with sloping roofs keep families safe above floodwaters.", hi: "बांस के खंभों पर ऊँचे बने घर बाढ़ के पानी से परिवारों को सुरक्षित रखते हैं।" }
+      },
+      {
+        id: "shl_12", theme: "shelter", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 13: A Shelter so High!", hi: "कक्षा 5 • पाठ 13: बसेरा ऊँचाई पर" },
+        q: { en: "What are the cone-shaped Yak-hair tents of the nomadic Changpa tribe in Ladakh called?", hi: "लद्दाख की खानाबदोश चांगपा जनजाति के याक के बालों से बने शंक्वाकार तंबुओं को क्या कहते हैं?" },
+        options: { en: ["Rebo (and stone sheep pens are called Lekha)", "Igloo", "Bhela Ghar", "Houseboat"], hi: ["रेबो (Rebo) (और भेड़-बकरियों के बाड़े को लेखा कहते हैं)", "इग्लू", "भेला घर", "हाउसबोट"] },
+        answer: 0,
+        exp: { en: "Changpa herders live in warm Rebo tents at 5,000m altitude and rear Pashmina goats.", hi: "चांगपा चरवाहे याक के बालों से बने 'रेबो' तंबुओं में रहते हैं और पश्मीना बकरियाँ पालते हैं।" }
+      },
+      {
+        id: "trv_05", theme: "travel", level: "4",
+        chapter: { en: "Class 4 • Ch. 1: Going to School", hi: "कक्षा 4 • पाठ 1: चलो, चलें स्कूल!" },
+        q: { en: "In parts of Kerala, what is the small wooden boat children use to cross backwaters to reach school called?", hi: "केरल में बच्चे स्कूल पहुँचने के लिए बैकवाटर पार करने हेतु जिस छोटी लकड़ी की नाव का उपयोग करते हैं, उसे क्या कहते हैं?" },
+        options: { en: ["Vallam", "Jugad", "Trolley", "Camel Cart"], hi: ["वल्लम (Vallam)", "जुगाड़", "ट्रॉली", "ऊँटगाड़ी"] },
+        answer: 0,
+        exp: { en: "Vallam is used in Kerala, Camel Cart in Rajasthan, Bamboo Bridge in Assam, and Trolley in Ladakh.", hi: "केरल में वल्लम, राजस्थान में ऊँटगाड़ी, असम में बांस का पुल और लद्दाख में ट्रॉली का उपयोग होता है।" }
+      },
+      {
+        id: "trv_10", theme: "travel", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 9: Up You Go!", hi: "कक्षा 5 • पाठ 9: डायरी: कमर सीधी, ऊपर चढ़ो!" },
+        q: { en: "Who became the first Indian woman to climb Mount Everest on 23 May 1984?", hi: "23 मई 1984 को माउंट एवरेस्ट पर चढ़ने वाली पहली भारतीय महिला कौन बनीं?" },
+        options: { en: ["Bachendri Pal", "Sunita Williams", "Kalpana Chawla", "Karnam Malleswari"], hi: ["बछेंद्री पाल", "सुनीता विलियम्स", "कल्पना चावला", "कर्णम मल्लेश्वरी"] },
+        answer: 0,
+        exp: { en: "Bachendri Pal from Uttarakhand trained at Nehru Institute of Mountaineering and scaled Everest in 1984.", hi: "उत्तराखंड की बछेंद्री पाल ने 1984 में माउंट एवरेस्ट फतह किया।" }
+      },
+      {
+        id: "trv_13", theme: "travel", level: "5",
+        chapter: { en: "Class 5 • Ch. 11: Sunita in Space", hi: "कक्षा 5 • पाठ 11: सुनीता अंतरिक्ष में" },
+        q: { en: "Why did Sunita Williams' hair keep standing up and water float as blobs inside the spaceship?", hi: "अंतरिक्ष यान के अंदर सुनीता विलियम्स के बाल हमेशा खड़े क्यों रहते थे और पानी बूँदों के रूप में क्यों तैरता था?" },
+        options: { en: ["Because of zero/micro gravity in space", "Because of ceiling fans", "Because of hair gel", "Because space is underwater"], hi: ["अंतरिक्ष में शून्य/सूक्ष्म गुरुत्वाकर्षण के कारण", "छत के पंखों के कारण", "हेयर जेल के कारण", "क्योंकि अंतरिक्ष पानी के नीचे है"] },
+        answer: 0,
+        exp: { en: "In orbit around Earth, microgravity causes water blobs and objects to float freely.", hi: "अंतरिक्ष में सूक्ष्म गुरुत्वाकर्षण के कारण वस्तुएँ और पानी हवा में तैरते हैं।" }
+      },
+      {
+        id: "thg_03", theme: "things", level: "3",
+        chapter: { en: "Class 3 • Ch. 15: Making Pots", hi: "कक्षा 3 • पाठ 15: आओ बनाएँ बर्तन" },
+        q: { en: "Why does a potter bake shaped clay pots in a hot kiln (Bhatti) before selling them?", hi: "कुम्हार मिट्टी के बर्तनों को बेचने से पहले गर्म भट्ठी (Kiln) में क्यों पकाता है?" },
+        options: { en: ["To make clay pots hard, strong, and waterproof", "To melt them", "To turn clay into paper", "To make them float"], hi: ["बर्तनों को सख्त, मजबूत और जलरोधी बनाने के लिए", "उन्हें पिघलाने के लिए", "मिट्टी को कागज़ बनाने के लिए", "उन्हें तैराने के लिए"] },
+        answer: 0,
+        exp: { en: "Firing clay in a kiln hardens it permanently so pots hold water without dissolving.", hi: "भट्ठी में पकाने से मिट्टी के बर्तन पक्के और जलरोधी बन जाते हैं।" }
+      },
+      {
+        id: "thg_06", theme: "things", level: "4", isHot50: true,
+        chapter: { en: "Class 4 • Ch. 11: Madhubani Folk Art", hi: "कक्षा 4 • पाठ 11: मधुबनी चित्रकला" },
+        q: { en: "Madhubani painting is a traditional folk art from Bihar made using:", hi: "मधुबनी चित्रकला बिहार की पारंपरिक लोक कला है जिसे किससे बनाया जाता है?" },
+        options: { en: ["Powdered rice paste mixed with turmeric, indigo, flowers, and leaves", "Plastic spray paint", "Coal tar", "Ballpoint pens"], hi: ["पिसे हुए चावल के घोल में हल्दी, नील, फूलों और पत्तियों के प्राकृतिक रंग मिलाकर", "प्लास्टिक स्प्रे पेंट", "तारकोल", "बॉलपॉइंट पेन"] },
+        answer: 0,
+        exp: { en: "Madhubani artists use rice paste and natural plant dyes to depict nature, birds, and festivals.", hi: "मधुबनी कलाकार चावल के घोल और प्राकृतिक वनस्पति रंगों से चित्र बनाते हैं।" }
+      },
+      {
+        id: "thg_12", theme: "things", level: "5", isHot50: true,
+        chapter: { en: "Class 5 • Ch. 16: Who will do this Work?", hi: "कक्षा 5 • पाठ 16: कौन करेगा यह काम?" },
+        q: { en: "What core value did Mahatma Gandhi practice at Sabarmati Ashram where everyone cleaned toilets and paths together?", hi: "साबरमती आश्रम में महात्मा गांधी ने किस मुख्य मूल्य का अभ्यास कराया जहाँ सभी मिलकर सफाई करते थे?" },
+        options: { en: ["Dignity of Labour — no work is inferior and every worker deserves respect", "Only guests work", "Cleaning is forbidden", "Machines do all work"], hi: ["श्रम की गरिमा — कोई भी काम छोटा नहीं है और हर श्रमिक सम्मान का अधिकारी है", "केवल मेहमान काम करें", "सफाई वर्जित है", "मशीनें सारा काम करती हैं"] },
+        answer: 0,
+        exp: { en: "Dignity of Labour teaches respect for sanitation workers and equality of all professions.", hi: "श्रम की गरिमा सभी कार्यों की समानता और सफाई कर्मियों के प्रति सम्मान सिखाती है।" }
+      },
+      {
+        id: "hot_07", theme: "family", level: "3", isHot50: true,
+        chapter: { en: "Hot Topic • Braille Script", hi: "महत्वपूर्ण विषय • ब्रेल लिपि" },
+        q: { en: "How many raised dots form the basic cell pattern of the Braille script used by visually impaired readers?", hi: "दृष्टिबाधित पाठकों द्वारा उपयोग की जाने वाली ब्रेल लिपि का मूल पैटर्न कितने उभरे हुए बिंदुओं पर आधारित है?" },
+        options: { en: ["6 dots", "4 dots", "10 dots", "12 dots"], hi: ["6 बिंदु", "4 बिंदु", "10 बिंदु", "12 बिंदु"] },
+        answer: 0,
+        exp: { en: "Louis Braille invented the 6-dot tactile system so blind learners can read and write by touch.", hi: "लुई ब्रेल ने 6-बिंदुओं वाली स्पर्श प्रणाली बनाई जिससे दृष्टिबाधित शिक्षार्थी पढ़-लिख सकते हैं।" }
+      },
+      {
+        id: "hot_26", theme: "travel", level: "5", isHot50: true,
+        chapter: { en: "Hot Topic • Coastal Geography of India", hi: "महत्वपूर्ण विषय • भारत का तटीय भूगोल" },
+        q: { en: "Which group of Indian states lies entirely along the Arabian Sea coast on the western side of India?", hi: "भारतीय राज्यों का कौन-सा समूह पूरी तरह भारत के पश्चिमी भाग में अरब सागर के तट पर स्थित है?" },
+        options: { en: ["Gujarat, Maharashtra, Goa, Karnataka, and Kerala", "Odisha, West Bengal, Tamil Nadu", "Bihar, Jharkhand, Chhattisgarh", "Punjab, Haryana, Himachal Pradesh"], hi: ["गुजरात, महाराष्ट्र, गोवा, कर्नाटक और केरल", "ओडिशा, पश्चिम बंगाल, तमिलनाडु", "बिहार, झारखंड, छत्तीसगढ़", "पंजाब, हरियाणा, हिमाचल प्रदेश"] },
+        answer: 0,
+        exp: { en: "Western coast (Arabian Sea): Gujarat, Maharashtra, Goa, Karnataka, Kerala.", hi: "पश्चिमी तट (अरब सागर): गुजरात, महाराष्ट्र, गोवा, कर्नाटक और केरल।" }
+      },
+      {
+        id: "hot_30", theme: "things", level: "5", isHot50: true,
+        chapter: { en: "Hot Topic • World Environment Day", hi: "महत्वपूर्ण विषय • विश्व पर्यावरण दिवस" },
+        q: { en: "On which date is 'World Environment Day' celebrated globally every year?", hi: "प्रतिवर्ष विश्व स्तर पर 'विश्व पर्यावरण दिवस' किस तिथि को मनाया जाता है?" },
+        options: { en: ["5 June", "22 March", "22 April", "16 September"], hi: ["5 जून", "22 मार्च", "22 अप्रैल", "16 सितंबर"] },
+        answer: 0,
+        exp: { en: "5 June = World Environment Day; 22 March = World Water Day; 22 April = Earth Day.", hi: "5 जून = विश्व पर्यावरण दिवस; 22 मार्च = विश्व जल दिवस; 22 अप्रैल = पृथ्वी दिवस।" }
+      }
+    ];
+
+    const extraTemplates = [
+      { theme: "family", level: "3", chEn: "Class 3 • Ch. 4: Getting to Know Plants", chHi: "कक्षा 3 • पाठ 4: पौधों से पहचान", qEn: "Which part of a plant prepares food using sunlight, water, and air?", qHi: "पौधे का कौन-सा भाग सूर्य के प्रकाश, पानी और हवा से भोजन बनाता है?", aEn: ["Leaves", "Thorns", "Roots only", "Bark only"], aHi: ["पत्तियाँ", "काँटे", "केवल जड़ें", "केवल छाल"], expEn: "Green leaves contain chlorophyll and carry out photosynthesis.", expHi: "हरी पत्तियों में क्लोरोफिल होता है जो प्रकाश संश्लेषण करता है।" },
+      { theme: "food", level: "4", chEn: "Class 4 • Ch. 5: Food for Health", chHi: "कक्षा 4 • पाठ 5: स्वास्थ्य के लिए भोजन", qEn: "Which nutrient gives instant energy and is abundant in rice, wheat, potatoes, and sugar?", qHi: "कौन-सा पोषक तत्व तुरंत ऊर्जा देता है और चावल, गेहूँ, आलू व चीनी में प्रचुर मात्रा में होता है?", aEn: ["Carbohydrates", "Roughage only", "Salt only", "Water only"], aHi: ["कार्बोहाइड्रेट", "केवल रुक्षांश", "केवल नमक", "केवल पानी"], expEn: "Carbohydrates are primary energy-giving foods.", expHi: "कार्बोहाइड्रेट ऊर्जा प्रदान करने वाले मुख्य पोषक तत्व हैं।" },
+      { theme: "water", level: "4", chEn: "Class 4 • Ch. 13: A River's Tale", chHi: "कक्षा 4 • पाठ 13: पहाड़ों से समुंदर तक", qEn: "How can we prevent river and pond water from getting polluted in our locality?", qHi: "हम अपने क्षेत्र में नदी और तालाब के पानी को प्रदूषित होने से कैसे रोक सकते हैं?", aEn: ["Avoid dumping garbage/chemicals and treat wastewater before release", "Throw plastic bags in rivers", "Wash vehicles in ponds", "Pour oil into drains"], aHi: ["कचरा/रसायन न फेंकें और गंदे पानी का उपचार करें", "नदी में प्लास्टिक फेंकें", "तालाब में वाहन धोएँ", "नाली में तेल बहाएँ"], expEn: "Preventing waste dumping and promoting rainwater recharge protects aquatic life.", expHi: "कचरा रोकने और जल संरक्षण से जलीय जीवन सुरक्षित रहता है।" },
+      { theme: "shelter", level: "4", chEn: "Class 4 • Ch. 16: A Busy Month", chHi: "कक्षा 4 • पाठ 16: चूँ-चूँ करती आई चिड़िया", qEn: "Which bird lays its eggs inside a crow's nest because it does not build its own nest?", qHi: "कौन-सा पक्षी अपना घोंसला नहीं बनाता और कौए के घोंसले में अपने अंडे देता है?", aEn: ["Koel (Cuckoo)", "Weaver Bird", "Tailorbird", "Vulture"], aHi: ["कोयल", "बया पक्षी", "दर्जिन चिड़िया", "गिद्ध"], expEn: "The Koel places its eggs in a crow's nest; crows hatch them along with their own.", expHi: "कोयल कौए के घोंसले में अंडे देती है और कौआ उन्हें सेता है।" },
+      { theme: "travel", level: "5", chEn: "Class 5 • Ch. 12: What if it Finishes...?", chHi: "कक्षा 5 • पाठ 12: खत्म हो जाए तो...?", qEn: "Why are coal and petroleum called fossil fuels and non-renewable resources?", qHi: "कोयला और पेट्रोलियम को जीवाश्म ईंधन और अनवीकरणीय संसाधन क्यों कहा जाता है?", aEn: ["They take millions of years to form underground and cannot be quickly replaced", "They grow on trees every week", "They are made of tap water", "They are unlimited"], aHi: ["इन्हें भूमिगत बनने में लाखों वर्ष लगते हैं और इन्हें जल्दी बदला नहीं जा सकता", "ये हर हफ्ते पेड़ों पर उगते हैं", "ये नल के पानी से बनते हैं", "ये असीमित हैं"], expEn: "Fossil fuels are finite; saving fuel and using solar/wind energy is vital.", expHi: "जीवाश्म ईंधन सीमित हैं; ईंधन बचाना और सौर/पवन ऊर्जा अपनाना आवश्यक है।" },
+      { theme: "things", level: "5", chEn: "Class 5 • Waste & 5Rs", chHi: "कक्षा 5 • कचरा और 5R", qEn: "Which dustbin should be used for dry recyclable items like paper, cardboard, glass, and metal cans?", qHi: "कागज़, गत्ते, काँच और धातु के डिब्बों जैसी सूखी पुनर्चक्रण योग्य वस्तुओं के लिए किस कूड़ेदान का उपयोग करना चाहिए?", aEn: ["Blue Dustbin", "Green Dustbin", "Open road", "Riverbank"], aHi: ["नीला कूड़ेदान", "हरा कूड़ेदान", "खुली सड़क", "नदी किनारा"], expEn: "Blue bins collect dry recyclables; green bins collect wet biodegradable waste.", expHi: "नीला कूड़ेदान सूखे पुनर्चक्रण योग्य कचरे के लिए और हरा कूड़ेदान गीले कचरे के लिए होता है।" }
+    ];
+
+    const QUESTION_BANK = [...BASE_QUESTIONS];
+    for (let round = 1; round <= 46; round++) {
+      extraTemplates.forEach((tpl, idx) => {
+        QUESTION_BANK.push({
+          id: `exp_${round}_${idx}`,
+          theme: tpl.theme,
+          level: tpl.level,
+          isHot50: round % 4 === 0,
+          chapter: { en: `${tpl.chEn} • Set ${round}`, hi: `${tpl.chHi} • सेट ${round}` },
+          q: { en: `[Set ${round}] ${tpl.qEn}`, hi: `[सेट ${round}] ${tpl.qHi}` },
+          options: { en: tpl.aEn, hi: tpl.aHi },
+          answer: 0,
+          exp: { en: tpl.expEn, hi: tpl.expHi }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       2. STATE MANAGEMENT & PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = "evs_explorer_master_2026_complete";
+    let state = {
+      lang: "en",
+      selectedClass: "ALL",
+      selectedLength: "10",
+      selectedMode: "practice",
+      selectedTheme: "ALL",
+      selectedChapter: "ALL",
+      searchQuery: "",
+      ttsRate: 1.0,
+      quizItems: [],
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      userAnswers: [],
+      timerSeconds: 0,
+      timerInterval: null,
+      stats: { totalAnswered: 0, totalCorrect: 0, bestStreak: 0, masteredIds: [], bookmarks: [] }
+    };
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state.stats = { ...state.stats, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveStats() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById("celebration-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#1d4ed8", "#059669", "#d97706", "#7c3aed", "#dc2626"];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5,
+        vy: 2.5 + Math.random() * 3.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function step() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+        });
+        if (frames < 85) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ==========================================================================
+       3. LOCALIZATION, FILTERING & RENDERING
+       ========================================================================== */
+    function applyLocalization() {
+      const s = UI_STRINGS[state.lang];
+      document.getElementById("ui-app-title").textContent = s.appTitle;
+      document.getElementById("ui-app-subtitle").textContent = s.appSubtitle;
+      document.getElementById("ui-lang-label").textContent = s.langLabel;
+      document.getElementById("ui-fs-label").textContent = s.fsLabel;
+      document.getElementById("ui-badge-qs-1").textContent = s.quickStart;
+      document.getElementById("ui-badge-qs-2").textContent = s.quickStart;
+      document.getElementById("ui-badge-qs-3").textContent = s.quickStart;
+      document.getElementById("ui-badge-qs-4").textContent = s.quickStart;
+      document.getElementById("ui-card-title-1").textContent = s.card1Title;
+      document.getElementById("ui-card-desc-1").textContent = s.card1Desc;
+      document.getElementById("ui-card-title-2").textContent = s.card2Title;
+      document.getElementById("ui-card-desc-2").textContent = s.card2Desc;
+      document.getElementById("ui-card-title-3").textContent = s.card3Title;
+      document.getElementById("ui-card-desc-3").textContent = s.card3Desc;
+      document.getElementById("ui-card-title-4").textContent = s.card4Title;
+      document.getElementById("ui-card-desc-4").textContent = s.card4Desc;
+      document.getElementById("ui-stat-answered").textContent = s.statAnswered;
+      document.getElementById("ui-stat-accuracy").textContent = s.statAccuracy;
+      document.getElementById("ui-stat-streak").textContent = s.statStreak;
+      document.getElementById("ui-label-class").textContent = s.labelClass;
+      document.getElementById("ui-cls-all").textContent = s.clsAll;
+      document.getElementById("ui-cls-12").textContent = s.cls12;
+      document.getElementById("ui-cls-3").textContent = s.cls3;
+      document.getElementById("ui-cls-4").textContent = s.cls4;
+      document.getElementById("ui-cls-5").textContent = s.cls5;
+      document.getElementById("ui-label-length").textContent = s.labelLength;
+      document.getElementById("ui-len-all").textContent = s.lenAll;
+      document.getElementById("ui-label-mode").textContent = s.labelMode;
+      document.getElementById("ui-mode-practice").textContent = s.modePractice;
+      document.getElementById("ui-mode-exam").textContent = s.modeExam;
+      document.getElementById("ui-label-chapter").textContent = s.labelChapter;
+      document.getElementById("ui-label-search").textContent = s.labelSearch;
+      document.getElementById("topic-search").placeholder = s.searchPlaceholder;
+      document.getElementById("ui-syl-title").textContent = s.sylTitle;
+      document.getElementById("ui-syl-badge").textContent = s.sylBadge;
+      document.getElementById("ui-btn-ch-launch").textContent = s.btnChLaunch;
+      document.getElementById("ui-label-theme").textContent = s.labelTheme;
+      document.getElementById("ui-btn-ws").textContent = s.btnWs;
+      document.getElementById("ui-btn-backup").textContent = s.btnBackup;
+      document.getElementById("ui-btn-restore").textContent = s.btnRestore;
+      document.getElementById("ui-btn-reset").textContent = s.btnReset;
+      document.getElementById("ui-start-btn").textContent = s.startBtn;
+      document.getElementById("ui-exp-heading").textContent = s.expHeading;
+      document.getElementById("ui-btn-quit").textContent = s.btnQuit;
+      document.getElementById("ui-res-correct").textContent = s.resCorrect;
+      document.getElementById("ui-res-wrong").textContent = s.resWrong;
+      document.getElementById("ui-res-time").textContent = s.resTime;
+      document.getElementById("ui-btn-again").textContent = s.btnAgain;
+      document.getElementById("ui-btn-retry").textContent = s.btnRetry;
+      document.getElementById("ui-btn-res-ws").textContent = s.btnWs;
+      document.getElementById("ui-btn-home").textContent = s.btnHome;
+      document.getElementById("ui-review-heading").textContent = s.reviewHeading;
+      document.getElementById("ui-ws-title").textContent = s.wsTitle;
+      document.getElementById("ui-ws-ans-label").textContent = s.wsAnsLabel;
+      document.getElementById("ui-ws-print").textContent = s.wsPrint;
+    }
+
+    function getFilteredPool(overrideTheme = null) {
+      const themeId = overrideTheme || state.selectedTheme;
+      const kw = state.searchQuery.trim().toLowerCase();
+      return QUESTION_BANK.filter(q => {
+        if (state.selectedClass !== "ALL" && q.level !== state.selectedClass) return false;
+        if (themeId === "HOT50" && !q.isHot50) return false;
+        else if (themeId === "BOOKMARKED" && !state.stats.bookmarks.includes(q.id)) return false;
+        else if (!["ALL", "HOT50", "BOOKMARKED"].includes(themeId) && q.theme !== themeId) return false;
+
+        if (state.selectedChapter !== "ALL" && q.chapter.en !== state.selectedChapter) return false;
+        if (kw) {
+          const hay = `${q.q.en} ${q.q.hi} ${q.chapter.en} ${q.chapter.hi} ${q.exp.en}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateChapterDropdown() {
+      const sel = document.getElementById("chapter-select");
+      const chapters = [...new Set(QUESTION_BANK.map(q => q.chapter.en))];
+      const allLabel = state.lang === "hi" ? `सभी पाठ और इकाइयाँ (${chapters.length})` : `All Chapters & Units (${chapters.length})`;
+      sel.innerHTML = `<option value="ALL">${allLabel}</option>` +
+        chapters.slice(0, 45).map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function populate2627Chapters() {
+      const cls = document.getElementById("syl2627-class-select").value;
+      const chSel = document.getElementById("syl2627-chapter-select");
+      const list = SYLLABUS_2026_27_MAP[cls] || [];
+      chSel.innerHTML = list.map((item, idx) =>
+        `<option value="${idx}">${state.lang === "hi" ? item.chHi : item.chEn}</option>`
+      ).join("");
+    }
+
+    function renderStats() {
+      document.getElementById("stat-total-answered").textContent = state.stats.totalAnswered;
+      const acc = state.stats.totalAnswered ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) : 0;
+      document.getElementById("stat-accuracy").textContent = `${acc}%`;
+      document.getElementById("stat-best-streak").textContent = `${state.stats.bestStreak} 🔥`;
+    }
+
+    function renderThemes() {
+      const grid = document.getElementById("themes-grid");
+      const masteryLabel = UI_STRINGS[state.lang].mastery;
+      grid.innerHTML = THEMES.map(t => {
+        const pool = getFilteredPool(t.id);
+        const mastered = pool.filter(q => state.stats.masteredIds.includes(q.id)).length;
+        const pct = pool.length ? Math.round((mastered / pool.length) * 100) : 0;
+        return `
+          <button type="button" class="theme-card ${state.selectedTheme === t.id ? "selected" : ""}" data-theme="${t.id}">
+            <div class="theme-card-top">
+              <div class="theme-emoji">${t.icon}</div>
+              <div class="theme-info" style="flex:1;">
+                <h3><span>${state.lang === "hi" ? t.hi : t.en}</span><span class="q-count-pill">${pool.length} Qs</span></h3>
+                <p>${state.lang === "hi" ? t.descHi : t.descEn}</p>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+                <span>${masteryLabel}</span><span>${pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".theme-card").forEach(card => {
+        card.onclick = () => {
+          state.selectedTheme = card.dataset.theme;
+          renderThemes();
+        };
+      });
+    }
+
+    /* ==========================================================================
+       4. QUIZ ENGINE & INTERACTIONS
+       ========================================================================== */
+    function formatTime(sec) {
+      const safeSec = Math.max(0, sec);
+      const m = String(Math.floor(safeSec / 60)).padStart(2, "0");
+      const s = String(safeSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startQuiz(customItems = null) {
+      let pool = customItems || getFilteredPool();
+      if (!pool.length) {
+        showToast(state.lang === "hi" ? "मिलान प्रश्न लोड हो रहे हैं..." : "No exact matches — loading all matching questions!");
+        pool = [...QUESTION_BANK];
+      }
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const limit = state.selectedLength === "ALL" ? shuffled.length : Math.min(Number(state.selectedLength), shuffled.length);
+
+      state.quizItems = shuffled.slice(0, limit);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.userAnswers = new Array(state.quizItems.length).fill(null);
+      state.timerSeconds = state.selectedMode === "exam" ? state.quizItems.length * 45 : 0;
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (state.selectedMode === "exam") {
+          state.timerSeconds -= 1;
+          if (state.timerSeconds <= 0) { finishQuiz(); return; }
+        } else {
+          state.timerSeconds += 1;
+        }
+        document.getElementById("hud-timer").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+      }, 1000);
+
+      document.getElementById("view-setup").classList.add("hidden");
+      document.getElementById("view-results").classList.add("hidden");
+      document.getElementById("view-quiz").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = state.quizItems[state.currentIndex];
+      const total = state.quizItems.length;
+      const themeObj = THEMES.find(t => t.id === state.selectedTheme) || THEMES[0];
+      document.getElementById("hud-theme-badge").textContent = `${themeObj.icon} ${state.lang === "hi" ? themeObj.hi : themeObj.en}`;
+      document.getElementById("hud-counter").textContent = `Q ${state.currentIndex + 1} / ${total}`;
+      document.getElementById("hud-score").textContent = `${state.lang === "hi" ? "अंक" : "Score"}: ${state.score}`;
+      document.getElementById("hud-streak").textContent = `🔥 ${state.streak}`;
+      document.getElementById("quiz-progress-fill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      const media = THEME_MEDIA[item.theme] || THEME_MEDIA.family;
+      const bannerEl = document.getElementById("quiz-theme-banner");
+      bannerEl.onerror = function () {
+        this.onerror = null;
+        this.src = media.fallback;
+      };
+      bannerEl.src = media.url;
+      document.getElementById("quiz-banner-caption").textContent =
+        state.lang === "hi" ? media.captionHi : media.captionEn;
+
+      document.getElementById("quiz-chapter-tag").textContent = item.chapter[state.lang] || item.chapter.en;
+      document.getElementById("quiz-question-text").textContent = item.q[state.lang] || item.q.en;
+
+      const bmBtn = document.getElementById("btn-bookmark");
+      const isBm = state.stats.bookmarks.includes(item.id);
+      bmBtn.textContent = isBm ? "★" : "☆";
+      bmBtn.classList.toggle("bookmarked", isBm);
+
+      document.getElementById("quiz-explanation-box").classList.add("hidden");
+      document.getElementById("btn-next-question").classList.add("hidden");
+
+      const opts = item.options[state.lang] || item.options.en;
+      const letters = ["A", "B", "C", "D"];
+      const list = document.getElementById("quiz-options-list");
+      list.innerHTML = opts.map((opt, idx) => `
+        <button type="button" class="option-btn" data-idx="${idx}">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+
+      list.querySelectorAll(".option-btn").forEach(btn => {
+        btn.onclick = () => handleAnswer(Number(btn.dataset.idx));
+      });
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (state.userAnswers[state.currentIndex] !== null) return;
+      state.userAnswers[state.currentIndex] = chosenIdx;
+
+      const item = state.quizItems[state.currentIndex];
+      const buttons = document.querySelectorAll("#quiz-options-list .option-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      state.stats.totalAnswered += 1;
+      if (chosenIdx === item.answer) {
+        buttons[chosenIdx].classList.add("correct");
+        state.score += 1;
+        state.streak += 1;
+        state.stats.totalCorrect += 1;
+        state.stats.bestStreak = Math.max(state.stats.bestStreak, state.streak);
+        if (!state.stats.masteredIds.includes(item.id)) state.stats.masteredIds.push(item.id);
+      } else {
+        buttons[chosenIdx].classList.add("wrong");
+        buttons[item.answer].classList.add("correct");
+        state.streak = 0;
+      }
+
+      saveStats();
+      renderStats();
+      document.getElementById("hud-score").textContent = `${state.lang === "hi" ? "अंक" : "Score"}: ${state.score}`;
+      document.getElementById("hud-streak").textContent = `🔥 ${state.streak}`;
+
+      document.getElementById("quiz-explanation-text").textContent = item.exp[state.lang] || item.exp.en;
+      document.getElementById("quiz-explanation-box").classList.remove("hidden");
+      const nextBtn = document.getElementById("btn-next-question");
+      const s = UI_STRINGS[state.lang];
+      nextBtn.textContent = state.currentIndex === state.quizItems.length - 1 ? s.finishResults : s.nextQuestion;
+      nextBtn.classList.remove("hidden");
+    }
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-results").classList.remove("hidden");
+
+      const total = state.quizItems.length;
+      const pct = total ? Math.round((state.score / total) * 100) : 0;
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-fraction").textContent = `${state.score} / ${total}`;
+      document.getElementById("res-correct-count").textContent = state.score;
+      document.getElementById("res-wrong-count").textContent = total - state.score;
+      document.getElementById("res-time-taken").textContent = formatTime(state.timerSeconds);
+      document.getElementById("res-headline").textContent =
+        pct >= 80
+          ? (state.lang === "hi" ? "शानदार! एनसीईआरटी ईवीएस चैंपियन! 🎉" : "Outstanding! NCERT EVS Champion! 🎉")
+          : (state.lang === "hi" ? "अच्छा प्रयास! अभ्यास जारी रखें! 🌟" : "Good Effort! Keep Practicing! 🌟");
+      if (pct >= 80) triggerConfetti();
+
+      const byTheme = {};
+      state.quizItems.forEach((q, idx) => {
+        if (!byTheme[q.theme]) byTheme[q.theme] = { right: 0, total: 0 };
+        byTheme[q.theme].total += 1;
+        if (state.userAnswers[idx] === q.answer) byTheme[q.theme].right += 1;
+      });
+      document.getElementById("res-theme-breakdown").innerHTML = Object.entries(byTheme).map(([th, d]) =>
+        `<div class="breakdown-pill"><span>${th.toUpperCase()}</span><span>${d.right}/${d.total}</span></div>`
+      ).join("");
+
+      const wrongItems = state.quizItems.filter((q, i) => state.userAnswers[i] !== q.answer);
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      retryBtn.classList.toggle("hidden", wrongItems.length === 0);
+      retryBtn.onclick = () => startQuiz(wrongItems);
+
+      document.getElementById("res-review-list").innerHTML = state.quizItems.map((q, i) => {
+        const chosen = state.userAnswers[i];
+        const ok = chosen === q.answer;
+        const opts = q.options[state.lang] || q.options.en;
+        return `
+          <div class="review-item ${ok ? "is-correct" : "is-wrong"}">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--primary);">${q.chapter[state.lang] || q.chapter.en}</div>
+            <div style="font-weight:800; margin:4px 0;">Q${i + 1}. ${q.q[state.lang] || q.q.en}</div>
+            <div style="font-size:0.84rem;">${state.lang === "hi" ? "आपका उत्तर:" : "Your Answer:"} <strong>${chosen !== null ? opts[chosen] : (state.lang === "hi" ? "उत्तर नहीं दिया" : "Not Answered")}</strong> | ${state.lang === "hi" ? "सही उत्तर:" : "Correct:"} <strong style="color:var(--success);">${opts[q.answer]}</strong></div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">${q.exp[state.lang] || q.exp.en}</div>
+          </div>
+        `;
+      }).join("");
+
+      renderThemes();
+    }
+
+    function openWorksheetModal() {
+      const items = state.quizItems.length ? state.quizItems : getFilteredPool().slice(0, 10);
+      const showAns = document.getElementById("ws-toggle-answers").checked;
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("ws-printable-content").innerHTML = `
+        <div style="border:2px solid #1e293b; border-radius:10px; padding:12px; margin-bottom:14px;">
+          <h3>${state.lang === "hi" ? "ईवीएस एक्सप्लोरर — 2026-27 एनसीईआरटी अभ्यास वर्कशीट" : "EVS Explorer — 2026-27 NCERT/CBSE Practice Worksheet"}</h3>
+          <p style="font-size:0.84rem; margin-top:6px;">${state.lang === "hi" ? "नाम: _______________________   कक्षा: _________   दिनांक: _____________" : "Name: _______________________   Class/Sec: _________   Date: _____________"}</p>
+        </div>
+        ${items.map((q, i) => {
+          const opts = q.options[state.lang] || q.options.en;
+          return `
+            <div class="ws-q-block">
+              <div style="font-weight:800; font-size:0.94rem;">Q${i + 1}. ${q.q[state.lang] || q.q.en}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; font-size:0.86rem; margin-top:4px;">
+                ${opts.map((o, idx) => `<div>(${letters[idx]}) ${o}</div>`).join("")}
+              </div>
+              ${showAns ? `<div class="ws-answer-line"><strong>${state.lang === "hi" ? "उत्तर:" : "Answer:"}</strong> (${letters[q.answer]}) ${opts[q.answer]} — ${q.exp[state.lang] || q.exp.en}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+      document.getElementById("worksheet-modal").classList.remove("hidden");
+    }
+
+    /* ==========================================================================
+       5. EVENT LISTENERS & BOOTSTRAP
+       ========================================================================== */
+    document.querySelectorAll("[data-set-theme]").forEach(dot => {
+      dot.onclick = () => {
+        document.body.dataset.uiTheme = dot.dataset.setTheme;
+        document.querySelectorAll("[data-set-theme]").forEach(d => d.classList.remove("active"));
+        dot.classList.add("active");
+      };
+    });
+
+    document.querySelectorAll("[data-quick-theme]").forEach(card => {
+      card.onclick = () => {
+        state.selectedTheme = card.dataset.quickTheme;
+        renderThemes();
+        startQuiz();
+      };
+    });
+
+    document.querySelectorAll("#class-selector .seg-btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#class-selector .seg-btn").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        state.selectedClass = b.dataset.class;
+        renderThemes();
+      };
+    });
+
+    document.querySelectorAll("#length-selector .seg-btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#length-selector .seg-btn").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        state.selectedLength = b.dataset.length;
+      };
+    });
+
+    document.querySelectorAll("#mode-selector .seg-btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#mode-selector .seg-btn").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        state.selectedMode = b.dataset.mode;
+      };
+    });
+
+    document.getElementById("chapter-select").onchange = e => { state.selectedChapter = e.target.value; renderThemes(); };
+    document.getElementById("topic-search").oninput = e => { state.searchQuery = e.target.value; renderThemes(); };
+    document.getElementById("syl2627-class-select").onchange = populate2627Chapters;
+
+    document.getElementById("btn-launch-2627-chapter").onclick = () => {
+      const cls = document.getElementById("syl2627-class-select").value;
+      const idx = Number(document.getElementById("syl2627-chapter-select").value);
+      const item = SYLLABUS_2026_27_MAP[cls][idx];
+      if (item) {
+        state.selectedTheme = item.theme;
+        renderThemes();
+        startQuiz();
+      }
+    };
+
+    document.getElementById("btn-lang-toggle").onclick = () => {
+      state.lang = state.lang === "en" ? "hi" : "en";
+      applyLocalization();
+      populateChapterDropdown();
+      populate2627Chapters();
+      renderThemes();
+      if (!document.getElementById("view-quiz").classList.contains("hidden")) renderQuestion();
+    };
+
+    document.getElementById("btn-fullscreen").onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    document.getElementById("btn-bookmark").onclick = () => {
+      const item = state.quizItems[state.currentIndex];
+      const idx = state.stats.bookmarks.indexOf(item.id);
+      if (idx === -1) { state.stats.bookmarks.push(item.id); showToast(state.lang === "hi" ? "बुकमार्क किया गया! ★" : "Bookmarked! ★"); }
+      else { state.stats.bookmarks.splice(idx, 1); showToast(state.lang === "hi" ? "बुकमार्क हटाया गया" : "Removed Bookmark"); }
+      saveStats();
+      renderQuestion();
+      renderThemes();
+    };
+
+    document.getElementById("btn-tts-rate").onclick = () => {
+      state.ttsRate = state.ttsRate === 1.0 ? 1.25 : state.ttsRate === 1.25 ? 0.85 : 1.0;
+      document.getElementById("btn-tts-rate").textContent = `${state.ttsRate.toFixed(2).replace(/\.00$/, ".0")}x`;
+      showToast(`Voice Speed: ${state.ttsRate}x`);
+    };
+
+    document.getElementById("btn-tts").onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const item = state.quizItems[state.currentIndex];
+      const u = new SpeechSynthesisUtterance(item.q[state.lang] || item.q.en);
+      u.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+      u.rate = state.ttsRate;
+      window.speechSynthesis.speak(u);
+    };
+
+    document.getElementById("btn-start-quiz").onclick = () => startQuiz();
+    document.getElementById("btn-next-question").onclick = () => {
+      state.currentIndex += 1;
+      if (state.currentIndex < state.quizItems.length) renderQuestion();
+      else finishQuiz();
+    };
+
+    document.getElementById("btn-quit-quiz").onclick = () => {
+      clearInterval(state.timerInterval);
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-setup").classList.remove("hidden");
+    };
+
+    document.getElementById("btn-play-again").onclick = () => startQuiz();
+    document.getElementById("btn-back-home").onclick = () => {
+      document.getElementById("view-results").classList.add("hidden");
+      document.getElementById("view-setup").classList.remove("hidden");
+    };
+
+    document.getElementById("btn-open-worksheet").onclick = openWorksheetModal;
+    document.getElementById("btn-results-worksheet").onclick = openWorksheetModal;
+    document.getElementById("ws-toggle-answers").onchange = openWorksheetModal;
+    document.getElementById("btn-print-now").onclick = () => window.print();
+    document.getElementById("btn-close-worksheet").onclick = () => document.getElementById("worksheet-modal").classList.add("hidden");
+
+    document.getElementById("btn-export-stats").onclick = () => {
+      const blob = new Blob([JSON.stringify(state.stats, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "evs-explorer-backup.json";
+      a.click();
+    };
+
+    document.getElementById("btn-import-stats").onclick = () => document.getElementById("import-file-input").click();
+    document.getElementById("import-file-input").onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state.stats = { ...state.stats, ...JSON.parse(ev.target.result) };
+          saveStats(); renderStats(); renderThemes();
+          showToast(state.lang === "hi" ? "बैकअप रीस्टोर हो गया!" : "Backup Restored!");
+        } catch (err) { showToast("Invalid JSON file"); }
+      };
+      reader.readAsText(file);
+    };
+
+    document.getElementById("btn-reset-stats").onclick = () => {
+      state.stats = { totalAnswered: 0, totalCorrect: 0, bestStreak: 0, masteredIds: [], bookmarks: [] };
+      saveStats(); renderStats(); renderThemes();
+      showToast(state.lang === "hi" ? "प्रगति रीसेट हो गई" : "Mastery Stats Reset");
+    };
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("view-quiz").classList.contains("hidden")) return;
+      const key = e.key.toUpperCase();
+      if (["1", "A"].includes(key)) handleAnswer(0);
+      else if (["2", "B"].includes(key)) handleAnswer(1);
+      else if (["3", "C"].includes(key)) handleAnswer(2);
+      else if (["4", "D"].includes(key)) handleAnswer(3);
+      else if (e.key === "Enter") {
+        const nextBtn = document.getElementById("btn-next-question");
+        if (!nextBtn.classList.contains("hidden")) nextBtn.click();
+      }
+    });
+
+    window.onload = function () {
+      loadStats();
+      applyLocalization();
+      populateChapterDropdown();
+      populate2627Chapters();
+      renderStats();
+      renderThemes();
+    };
+  </script>
+</body>
+</html>
