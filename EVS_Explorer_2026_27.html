@@ -1577,6 +1577,12 @@
       if (!document.getElementById("view-quiz").classList.contains("hidden")) renderQuestion();
     };
 
+    document.addEventListener("fullscreenchange", () => {
+      const quizVisible = !document.getElementById("view-quiz").classList.contains("hidden");
+      if (quizVisible && !document.fullscreenElement) document.body.classList.add("quiz-focus-mode");
+      else if (document.fullscreenElement) document.body.classList.remove("quiz-focus-mode");
+    });
+
     document.getElementById("btn-fullscreen").onclick = () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
