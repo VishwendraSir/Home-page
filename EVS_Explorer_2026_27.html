@@ -1706,7 +1706,7 @@
       catch (e) { const field = document.getElementById("share-page-url"); field.select(); document.execCommand("copy"); showToast("Page link copied!"); }
     };
     document.getElementById("share-native").onclick = async () => {
-      const url = document.getElementById("share-page-url").value;
+      const url = SHARE_PAGE_URL;
       const data = { title:"EVS Explorer — 2026-27", text:"Free bilingual EVS learning by Science Centre Learning Hub", url };
       if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e.name !== "AbortError") showToast("Sharing unavailable on this device"); } }
       else { document.getElementById("share-copy").click(); }
