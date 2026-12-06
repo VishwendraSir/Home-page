@@ -1182,15 +1182,17 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
+    const SHARE_PAGE_URL = "https://vishwendrasir.github.io/Home-page/EVS_Explorer_2026_27.html";
+
     function openSharePage() {
-      const url = window.location.href.split("#")[0];
+      const url = SHARE_PAGE_URL;
       document.getElementById("share-page-url").value = url;
       document.getElementById("share-qr-image").src =
         "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(url);
       document.getElementById("share-modal").classList.remove("hidden");
     }
     function shareExternal(platform) {
-      const url = window.location.href.split("#")[0];
+      const url = SHARE_PAGE_URL;
       const text = "Explore bilingual EVS learning, practice quizzes and worksheets. Free access for everyone!";
       const targets = {
         whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
@@ -1699,7 +1701,7 @@
       if (e.target.id === "share-modal") e.currentTarget.classList.add("hidden");
     });
     document.getElementById("share-copy").onclick = async () => {
-      const url = document.getElementById("share-page-url").value;
+      const url = SHARE_PAGE_URL;
       try { await navigator.clipboard.writeText(url); showToast("Page link copied!"); }
       catch (e) { const field = document.getElementById("share-page-url"); field.select(); document.execCommand("copy"); showToast("Page link copied!"); }
     };
