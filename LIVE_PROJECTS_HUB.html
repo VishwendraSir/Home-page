@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071536"><title>Vishwa Tech Group | All Live Pages</title>
+<style>
+:root{--bg:#06112d;--panel:#101f46;--line:#294b85;--cyan:#4de2ff;--purple:#a78bfa;--gold:#ffdc79;--ink:#f5f8ff;--muted:#b6c7e6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#31206b 0,transparent 35%),linear-gradient(145deg,#030a1d,#0b1b42);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:1200px;margin:auto;padding:18px}.hero{padding:28px;border:1px solid #3b83bc;border-radius:24px;background:linear-gradient(120deg,#102f67,#31206a);box-shadow:0 12px 40px #0005}.eyebrow{color:#92eeff;font-weight:900;letter-spacing:.16em;font-size:.75rem}.hero h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.05;margin:10px 0}.hero p{color:#d0def6;max-width:780px}.actions,.filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn,.filter{display:inline-flex;align-items:center;justify-content:center;border:1px solid #4a9ed1;border-radius:12px;padding:10px 14px;background:#12366c;color:#fff;text-decoration:none;font-weight:850;cursor:pointer}.btn.primary{background:linear-gradient(90deg,#08a9d9,#5545ce);border:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat,.group{background:#0c1c40;border:1px solid var(--line);border-radius:17px;padding:14px}.stat strong{display:block;font-size:1.6rem;color:var(--cyan)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.toolbar input{flex:1;min-width:220px;background:#071631;color:white;border:1px solid #42639a;border-radius:12px;padding:13px;font:inherit}.filter.active{background:#6d3fc1;border-color:#c5a8ff}.group{margin:18px 0}.group h2{margin:0 0 4px;font-size:1.25rem}.group p{margin:0 0 13px;color:var(--muted);font-size:.86rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{display:flex;flex-direction:column;min-height:132px;padding:14px;border:1px solid #315a91;border-radius:14px;background:linear-gradient(145deg,#132a55,#0a1837)}.card b{font-size:.95rem}.card small{color:#b8cbea;margin:6px 0 12px}.card a{margin-top:auto;text-decoration:none;text-align:center;padding:9px;border-radius:10px;background:linear-gradient(90deg,#087eaf,#5841bb);color:#fff;font-weight:900}.tag{font-size:.65rem;color:var(--gold);font-weight:900;letter-spacing:.1em;text-transform:uppercase}.note{color:#9fb6dc;font-size:.8rem}.footer{text-align:center;color:#91a8cc;padding:28px 0}@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{padding:11px}.hero{padding:20px}.cards{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:1.25rem}}
+</style></head><body><main class="wrap"><section class="hero"><div class="eyebrow">ONE GROUP · ALL DIGITAL DESTINATIONS</div><h1>VISHWA TECH GROUP<br>LIVE PROJECT DIRECTORY</h1><p>सभी उपलब्ध live learning apps, exam portals, AI tools, business websites और digital services एक ही जगह। Category चुनें या project खोजें।</p><div class="actions"><a class="btn primary" href="./index.html">← Main Website</a><a class="btn" href="https://wonderworldindia.github.io/Wonder-World-Bharat-Learning-Network/">Wonder World Network ↗</a><a class="btn" href="https://wonderworldindia.github.io/WONDER-WORLD-BUSINESS-HUB/">Business Hub ↗</a></div></section>
+<section class="stats"><div class="stat"><strong id="total">0</strong>Listed live pages</div><div class="stat"><strong id="cats">0</strong>Categories</div><div class="stat"><strong>3</strong>GitHub Pages sites</div></section>
+<div class="toolbar"><input id="search" placeholder="Search page, class, subject or project…" aria-label="Search projects"><button class="filter active" data-filter="all">All Pages</button><span class="note" id="count" aria-live="polite"></span></div><nav class="filters" id="filters"></nav><div id="directory"></div><p class="note">Note: Directory links are based on HTML pages present in the connected GitHub repositories. Pages requiring authentication, backend configuration, or unfinished content may need separate setup. Deployment success does not guarantee every feature is fully functional.</p><footer class="footer">VISHWA TECH GROUP · Guided by Vishwendra Sir</footer></main>
+<script>
+const base="https://vishwendrasir.github.io/Home-page/";
+const ww="https://wonderworldindia.github.io/Wonder-World-Bharat-Learning-Network/";
+const biz="https://wonderworldindia.github.io/WONDER-WORLD-BUSINESS-HUB/";
+const items=[
+["Learning & School","EVS Explorer 2026–27","EVS · Classes 1–5 · bilingual","EVS_Explorer_2026_27.html",base],
+["Learning & School","Wonder World Main Learning Network","Courses · learning network","index.html",ww],
+["Learning & School","Class 10 Science Studio","Class 10 · Science","Class10-Science/index.html",ww],
+["Learning & School","Wonder World Class 10 Science","Science learning portal","wonder_world_class10.html",ww],
+["Learning & School","Class 10 Science V8 Studio","Science · interactive","WonderWorld_v8_Class10_Science_Studio.html",ww],
+["Learning & School","Hindi Vyakaran Master","Hindi grammar · 2700","hindi-vyakaran/Wonder_World_Master_Hindi_Vyakaran_2700_v3.html",ww],
+["Learning & School","Video Learning Centre","Video learning","Video_Learning_Centre.html",base],
+["Learning & School","LKG Hindi-English Voice App","LKG · language & voice","LKG_Hindi_English_Voice_Changer_Motivation.html",base],
+["Learning & School","LKG English Worksheet","100 questions · sound","Science_Centre_LKG_100Q_English_Worksheet_Hindi_Sound.html",base],
+["Learning & School","Manushree Smart Learning Hub","Early learning","Manushree_WonderWorld_Smart_Learning_Hub.html",base],
+["Learning & School","Class 1 Maths","Math learning","c1/index.html",base],
+["Learning & School","Class 8 Science","Class 8 · Science","class-8/Science/index.html",base],
+["Learning & School","Class 6 Science Chapter 1","Science chapter","class-6/Science/Chapter-1-The-Wonderful-World-of-Science/index.html",base],
+["Learning & School","Science Centre Premium Learning","Learning platform","science_centre_learning_hub_premium.html",base],
+["Learning & School","English Grammar 30 Parts","Grammar · 900 questions","Science_Centre_Complete_English_Grammar_30_Parts_900Q_Language_Option-3.html",base],
+["Learning & School","English Grammar Worksheets","30 worksheets · 900 questions","Science_Centre_English_Grammar_30_Worksheets_900Q_Interactive_Fixed%20(1).html",base],
+["Learning & School","Hindi Vyakaran Interactive","Hindi grammar · audio","Science_Centre_Hindi_Vyakaran_Touch_Audio_HTML5.html",base],
+["Learning & School","Vocabulary Master 500","English vocabulary","Science_Vocabulary_Master_500.html",base],
+["Learning & School","Vocabulary Master 500 Pro","Vocabulary practice","Science_Vocabulary_Master_500_ProMax.html",base],
+["Learning & School","2000 Vocabulary MCQ","Vocabulary slides","Science_Centre_2000_Vocabulary_MCQ_Interactive_Slides.html",base],
+["Learning & School","Vowel Phonics Home","Phonics learning","Vowel_Phonics_Interactive_Home.html",base],
+["Learning & School","Vowel Phonics Master Course","Phonics course","Vowel_Phonics_Master_Course.html",base],
+["Learning & School","Science Centre Chemistry Quiz","100 interactive questions","Science_Centre_Chemistry_100_Interactive_Quiz_V2-1.html",base],
+["Learning & School","Metals & Materials Quiz","Science quiz","metals_materials_quiz_with_sound-2.html",base],
+["Learning & School","Class 8 Science Sound & Light","Interactive science","Class_8_Science_Sound_Light_Flame_Interactive.html",base],
+["Learning & School","Educational Games","Learning games","science_centre_educational_game.html",base],
+["Exam Preparation","Exam Brahmastra Main Portal","Exam preparation hub","EXAM_BRAHMASTRA/index.html",base],
+["Exam Preparation","Exam Brahmastra Master Portal","Master portal","EXAM_BRAHMASTRA/MASTER_PORTAL.html",base],
+["Exam Preparation","Adaptive Learning V8","Adaptive practice","EXAM_BRAHMASTRA/ADAPTIVE_LEARNING_V8.html",base],
+["Exam Preparation","Smart Practice","Practice tests","EXAM_BRAHMASTRA/SMART_PRACTICE.html",base],
+["Exam Preparation","Student Dashboard","Student progress","EXAM_BRAHMASTRA/STUDENT_DASHBOARD.html",base],
+["Exam Preparation","Question Bank QC V9","Question quality control","EXAM_BRAHMASTRA/QUESTION_BANK_QC_V9.html",base],
+["Exam Preparation","Question Bank Quality Lab","Question validation","EXAM_BRAHMASTRA/QUESTION_BANK_QUALITY_LAB.html",base],
+["Exam Preparation","Source Answer Verification V10","Answer verification","EXAM_BRAHMASTRA/SOURCE_ANSWER_VERIFICATION_V10.html",base],
+["Exam Preparation","Topic Registry","Topic directory","EXAM_BRAHMASTRA/TOPIC_REGISTRY.html",base],
+["Exam Preparation","Exam Power Hub","Exam tools","EXAM_POWER_HUB.html",base],
+["Exam Preparation","Navodaya Preparation","JNVST preparation","Navodaya.html",base],
+["Exam Preparation","Navodaya Class 6 Wonder World","Class 6 entrance practice","wonder-world-navodaya-class6-v3-3.html",base],
+["Exam Preparation","JNVST Class 9 Microorganisms","500 MCQs","JNVST-Class9-Microorganisms-500-MCQs/index.html",ww],
+["Exam Preparation","JNVST Class 9 Slide Quiz","500 bilingual questions","Wonder_World_JNVST_Class9_500_Bilingual_Slide_Quiz.html",ww],
+["Exam Preparation","GK Super Explorer","General knowledge","GK_Super_Explorer/index.html",base],
+["Exam Preparation","Class 8 GK 365 Days","Daily GK quiz","Class_8_GK_365_Days_V5_Pro_WhatsApp_DayLinks.html",base],
+["Exam Preparation","Jaipur Master 500 MCQ","500 MCQs","Jaipur_Master_500_MCQ_Interactive-4.html",base],
+["Exam Preparation","MP-UP Police Science 700 MCQ","Police exam science","MP_UP_Police_700_General_Science_MCQ_Interactive.html",base],
+["Exam Preparation","Rajasthan Patwari AI Assistant","Patwari preparation","Rajasthan_Patwari_AI_Assistant_Sewar_Complete.html",base],
+["Exam Preparation","Rajasthan District Dig Darshan","District GK","Rajasthan_District_Dig_Darshan_Interactive.html",base],
+["Exam Preparation","Sri Ganganagar Master MCQ","290 MCQs","Sri_Ganganagar_Master_290_MCQ_Topics_1_to_6.html",base],
+["Exam Preparation","Sri Ganganagar Topic 1","40 MCQs","Sri_Ganganagar_Topic_01_40_MCQs.html",base],
+["Exam Preparation","WONDER IAS","Civil services learning","WONDER%20IAS%20%E2%80%94%20Complete%20AI%20Civil%20Services%20Learning%20Platform.html",base],
+["AI & Digital Tools","AI Studio","AI tools","ai-studio/index.html",base],
+["AI & Digital Tools","Voice Studio","Voice learning tools","voice-studio.html",base],
+["AI & Digital Tools","Worker Test","Backend test page","worker-test.html",base],
+["AI & Digital Tools","Science Centre JNVST Concept App","JNVST concept learning","Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html",base],
+["Digital Business & Stores","Business Hub Main Directory","Business websites","index.html",biz],
+["Digital Business & Stores","Asha Garments Online Store","Retail store","businesses/asha-garments/index.html",biz],
+["Digital Business & Stores","Mathuriya Rajput Dhaba","Digital menu & ordering","businesses/mathuriya-rajput-dhaba/index.html",biz],
+["Digital Business & Stores","VANSH Cuisine 360 V2","Restaurant platform","businesses/vansh-cuisine-360-v2/index.html",biz],
+["Digital Business & Stores","VANSH Cuisine 360 V3","Restaurant platform","businesses/vansh-cuisine-360-v3/index.html",biz],
+["Digital Business & Stores","VANSH Cuisine 360","Restaurant platform","businesses/vansh-cuisine-360/index.html",biz],
+["Digital Business & Stores","VANSH Cuisine 360 V4","Restaurant platform","vansh-cuisine-360-v4/index.html",biz],
+["Digital Business & Stores","Vishwa Tech Business Suite V6","Business management suite","vishwa-tech-group-business-suite-v6/Vishwa_Tech_Group_All_in_One_Business_Suite_V6.html",biz],
+["Digital Business & Stores","Apna Basket","Online shopping","Apna_Basket.html",base],
+["Digital Business & Stores","Apna Kirana Store","Online store","Apna_Kirana_Store_Online.html",base],
+["Digital Business & Stores","Apna Kirana Store V4","Online store","Apna_Kirana_Store_Online-4-36.html",base],
+["Digital Business & Stores","Science Centre Shop","Digital shop","Science_Centre_Shop_Starter-2.html",base],
+["Digital Business & Stores","Shop","Shopping portal","shop/index.html",base],
+["Digital Business & Stores","Shop Demo Products","Product demo","shop/demo-products.html",base],
+["School Management","USMS School ERP V6","School management ERP","USMS_V6_0_Integrated_School_ERP.html",base],
+["School Management","Student Registration","Student registration","student-registration.html",base],
+["School Management","Owner Dashboard","Owner tools · access may be restricted","owner-dashboard.html",base],
+["School Management","Premium Library","Digital library","premium-library.html",base],
+["School Management","Project Dashboard","Project management","project-dashboard.html",base],
+["Maps, GK & Exploration","Rajasthan District Explorer","Interactive geography","Rajasthan_District_Dig_Darshan_Interactive.html",base],
+["Maps, GK & Exploration","Lavaniya KrishiSaarthi","Agriculture information","Lavaniya_KrishiSaarthi.html",base],
+["Maps, GK & Exploration","Lavaniya KrishiSaarthi Demo","Agriculture demo","Lavaniya_KrishiSaarthi_Demo_v2.html",base],
+["Maps, GK & Exploration","Ram Dino Space Quest","Space learning game","Ram_Dino_Space_Quest_V3_7.html",base],
+["Maps, GK & Exploration","Shree Ocean Discovery","Ocean exploration","Shree_Ocean_Discovery_V3_7.html",base],
+["Maps, GK & Exploration","Science Centre Learning Games","Educational games","science_centre_educational_game.html",base],
+["Media & Community","Thoughts Flip Voice App","Motivational content","Science_Centre_50_Thoughts_Flip_Voice_App-1.html",base],
+["Media & Community","Shiksha Sabka Adhikar Reel","Awareness reel","Shiksha_Sabka_Adhikar_40s_Reel_Player.html",base],
+["Media & Community","Daily Current Affairs Slides","Daily current affairs","daily-current-affairs-slides.html",base],
+["Media & Community","District Slide Template","Presentation template","District_Slide_Template.html",base],
+["Media & Community","Manushree Candy Garden","Kids learning game","Manushree_Candy_Garden_V3_7.html",base],
+["Media & Community","Sri Ganganagar Topic Quiz","GK quiz","Sri_Ganganagar_Topic_01_40_MCQs.html",base]
+];
+const counts={};for(const i of items)counts[i[0]]=(counts[i[0]]||0)+1;
+document.getElementById("total").textContent=items.length;document.getElementById("cats").textContent=Object.keys(counts).length;
+let active="All",term="";const names=["All",...Object.keys(counts)];
+const filters=document.getElementById("filters");names.forEach(n=>{const b=document.createElement("button");b.className="filter"+(n==="All"?" active":"");b.textContent=n==="All"?"All Categories":n+" · "+(counts[n]||items.length);b.onclick=()=>{active=n;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()};filters.appendChild(b)});
+function render(){const filtered=items.filter(i=>(active==="All"||i[0]===active)&&i.slice(0,3).join(" ").toLowerCase().includes(term));document.getElementById("count").textContent=filtered.length+" matching pages";const target=document.getElementById("directory");target.innerHTML="";const cats=active==="All"?Object.keys(counts):[active];cats.forEach(cat=>{const list=filtered.filter(i=>i[0]===cat);if(!list.length)return;const sec=document.createElement("section");sec.className="group";const h=document.createElement("h2");h.textContent=cat;const p=document.createElement("p");p.textContent=list.length+" pages";const grid=document.createElement("div");grid.className="cards";list.forEach(i=>{const c=document.createElement("article");c.className="card";const tag=document.createElement("span");tag.className="tag";tag.textContent="LIVE PAGE";const b=document.createElement("b");b.textContent=i[1];const sm=document.createElement("small");sm.textContent=i[2];const a=document.createElement("a");a.href=i[4]+i[3];a.target="_blank";a.rel="noopener noreferrer";a.textContent="OPEN PAGE ↗";c.append(tag,b,sm,a);grid.append(c)});sec.append(h,p,grid);target.append(sec)})}
+document.getElementById("search").addEventListener("input",e=>{term=e.target.value.toLowerCase();render()});render();
+</script></body></html>
