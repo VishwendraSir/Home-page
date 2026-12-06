@@ -1,0 +1,1000 @@
+{
+  "metadata": {
+    "title": "EVS / The World Around Us – Master 500 Bilingual Question Bank",
+    "brand": "SCIENCE CENTRE LEARNING HUB",
+    "guided_by": "Vishwendra Sir",
+    "session": "2026-27",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "subject": "EVS / The World Around Us",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "total_question_count": 500,
+    "options_per_question": 4,
+    "curriculum_note": "A consolidated bank of original bilingual practice questions. Class 1–2 support foundational environmental learning; Classes 3–5 are organized around The World Around Us themes. This is not an official NCERT question set. Review against each school's prescribed textbook and annual plan.",
+    "class_summary": {
+      "1": {
+        "question_count": 100,
+        "difficulty_distribution": {
+          "Basic": 50,
+          "Intermediate": 35,
+          "Advanced": 15
+        },
+        "chapter_or_topic_count": 10
+      },
+      "2": {
+        "question_count": 100,
+        "difficulty_distribution": {
+          "Basic": 50,
+          "Advanced": 15,
+          "Intermediate": 35
+        },
+        "chapter_or_topic_count": 10
+      },
+      "3": {
+        "question_count": 100,
+        "difficulty_distribution": {
+          "Basic": 50,
+          "Intermediate": 35,
+          "Advanced": 15
+        },
+        "chapter_or_topic_count": 12
+      },
+      "4": {
+        "question_count": 100,
+        "difficulty_distribution": {
+          "Basic": 40,
+          "Intermediate": 45,
+          "Advanced": 15
+        },
+        "chapter_or_topic_count": 10
+      },
+      "5": {
+        "question_count": 100,
+        "difficulty_distribution": {
+          "Basic": 40,
+          "Intermediate": 45,
+          "Advanced": 15
+        },
+        "chapter_or_topic_count": 10
+      }
+    },
+    "validation": {
+      "total_questions": 500,
+      "global_unique_ids": true,
+      "four_options_each": true,
+      "correct_option_matches_english_answer": true,
+      "bilingual_fields_complete": true,
+      "cross_class_exact_prompt_duplicates": 0,
+      "passed": true
+    }
+  },
+  "questions": [
+    {
+      "id": "EVS1-001",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which part of your body helps you see?",
+        "hi": "आपके शरीर का कौन-सा अंग देखने में मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Ears",
+          "hi": "कान"
+        },
+        {
+          "id": "B",
+          "en": "Eyes",
+          "hi": "आँखें"
+        },
+        {
+          "id": "C",
+          "en": "Nose",
+          "hi": "नाक"
+        },
+        {
+          "id": "D",
+          "en": "Hands",
+          "hi": "हाथ"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Eyes",
+        "hi": "आँखें"
+      },
+      "explanation": {
+        "en": "Eyes help us see people, colours and things around us.",
+        "hi": "आँखें हमें लोगों, रंगों और आसपास की वस्तुओं को देखने में मदद करती हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-002",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which body part helps you hear sounds?",
+        "hi": "कौन-सा अंग हमें आवाज़ें सुनने में मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Eyes",
+          "hi": "आँखें"
+        },
+        {
+          "id": "B",
+          "en": "Ears",
+          "hi": "कान"
+        },
+        {
+          "id": "C",
+          "en": "Feet",
+          "hi": "पैर"
+        },
+        {
+          "id": "D",
+          "en": "Tongue",
+          "hi": "जीभ"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Ears",
+        "hi": "कान"
+      },
+      "explanation": {
+        "en": "Our ears help us hear sounds such as music and a bell.",
+        "hi": "हमारे कान संगीत और घंटी जैसी आवाज़ें सुनने में मदद करते हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-003",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which body part helps you smell a flower?",
+        "hi": "फूल की खुशबू सूँघने में कौन-सा अंग मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Nose",
+          "hi": "नाक"
+        },
+        {
+          "id": "B",
+          "en": "Ear",
+          "hi": "कान"
+        },
+        {
+          "id": "C",
+          "en": "Elbow",
+          "hi": "कोहनी"
+        },
+        {
+          "id": "D",
+          "en": "Knee",
+          "hi": "घुटना"
+        }
+      ],
+      "correct_option": "A",
+      "answer": {
+        "en": "Nose",
+        "hi": "नाक"
+      },
+      "explanation": {
+        "en": "The nose helps us smell different things.",
+        "hi": "नाक हमें अलग-अलग चीज़ों की गंध पहचानने में मदद करती है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-004",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which part helps us taste food?",
+        "hi": "भोजन का स्वाद चखने में कौन-सा अंग मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Hair",
+          "hi": "बाल"
+        },
+        {
+          "id": "B",
+          "en": "Tongue",
+          "hi": "जीभ"
+        },
+        {
+          "id": "C",
+          "en": "Nails",
+          "hi": "नाखून"
+        },
+        {
+          "id": "D",
+          "en": "Shoulder",
+          "hi": "कंधा"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Tongue",
+        "hi": "जीभ"
+      },
+      "explanation": {
+        "en": "The tongue helps us taste sweet, sour, salty and bitter foods.",
+        "hi": "जीभ मीठा, खट्टा, नमकीन और कड़वा स्वाद पहचानने में मदद करती है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-005",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "How many hands does a person usually have?",
+        "hi": "एक व्यक्ति के सामान्यतः कितने हाथ होते हैं?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "One",
+          "hi": "एक"
+        },
+        {
+          "id": "B",
+          "en": "Two",
+          "hi": "दो"
+        },
+        {
+          "id": "C",
+          "en": "Three",
+          "hi": "तीन"
+        },
+        {
+          "id": "D",
+          "en": "Four",
+          "hi": "चार"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Two",
+        "hi": "दो"
+      },
+      "explanation": {
+        "en": "Most people have two hands, which help them hold and use things.",
+        "hi": "अधिकांश लोगों के दो हाथ होते हैं, जिनसे वे चीज़ें पकड़ते और काम करते हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-006",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which body part helps you walk?",
+        "hi": "चलने में शरीर का कौन-सा भाग मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Ears",
+          "hi": "कान"
+        },
+        {
+          "id": "B",
+          "en": "Legs",
+          "hi": "टाँगें"
+        },
+        {
+          "id": "C",
+          "en": "Teeth",
+          "hi": "दाँत"
+        },
+        {
+          "id": "D",
+          "en": "Hair",
+          "hi": "बाल"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Legs",
+        "hi": "टाँगें"
+      },
+      "explanation": {
+        "en": "Our legs help us stand, walk, run and jump.",
+        "hi": "हमारी टाँगें खड़े होने, चलने, दौड़ने और कूदने में मदद करती हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-007",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "What should you do before eating?",
+        "hi": "खाना खाने से पहले आपको क्या करना चाहिए?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Play in mud",
+          "hi": "मिट्टी में खेलना"
+        },
+        {
+          "id": "B",
+          "en": "Wash your hands",
+          "hi": "हाथ धोना"
+        },
+        {
+          "id": "C",
+          "en": "Touch the floor",
+          "hi": "फर्श छूना"
+        },
+        {
+          "id": "D",
+          "en": "Wipe hands on clothes",
+          "hi": "कपड़ों से हाथ पोंछना"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Wash your hands",
+        "hi": "हाथ धोने चाहिए"
+      },
+      "explanation": {
+        "en": "Washing hands with soap helps remove germs and dirt.",
+        "hi": "साबुन से हाथ धोने पर गंदगी और कई रोगाणु हटाने में मदद मिलती है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-008",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which sense helps you feel that ice is cold?",
+        "hi": "बर्फ ठंडी है, यह किस इंद्रिय से महसूस होता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Sight",
+          "hi": "दृष्टि"
+        },
+        {
+          "id": "B",
+          "en": "Hearing",
+          "hi": "सुनना"
+        },
+        {
+          "id": "C",
+          "en": "Touch",
+          "hi": "स्पर्श"
+        },
+        {
+          "id": "D",
+          "en": "Smell",
+          "hi": "सूँघना"
+        }
+      ],
+      "correct_option": "C",
+      "answer": {
+        "en": "Touch",
+        "hi": "स्पर्श"
+      },
+      "explanation": {
+        "en": "Our skin helps us feel hot, cold, soft and rough things.",
+        "hi": "हमारी त्वचा गर्म, ठंडी, मुलायम और खुरदरी चीज़ों का एहसास कराती है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-009",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "You hear a fire alarm. Which sense helps you notice it?",
+        "hi": "आपको आग का अलार्म सुनाई देता है। कौन-सी इंद्रिय इसे पहचानती है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Taste",
+          "hi": "स्वाद"
+        },
+        {
+          "id": "B",
+          "en": "Hearing",
+          "hi": "श्रवण"
+        },
+        {
+          "id": "C",
+          "en": "Smell",
+          "hi": "गंध"
+        },
+        {
+          "id": "D",
+          "en": "Touch",
+          "hi": "स्पर्श"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Hearing",
+        "hi": "श्रवण"
+      },
+      "explanation": {
+        "en": "The ears detect the alarm sound and warn us about danger.",
+        "hi": "कान अलार्म की आवाज़ सुनते हैं और हमें खतरे के प्रति सचेत करते हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-010",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Myself & Body",
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "Why should we not put small objects into our ears?",
+        "hi": "हमें कानों में छोटी वस्तुएँ क्यों नहीं डालनी चाहिए?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "They make us taller",
+          "hi": "वे हमें लंबा बनाती हैं"
+        },
+        {
+          "id": "B",
+          "en": "They can hurt the ear",
+          "hi": "वे कान को चोट पहुँचा सकती हैं"
+        },
+        {
+          "id": "C",
+          "en": "They improve hearing",
+          "hi": "वे सुनने की शक्ति बढ़ाती हैं"
+        },
+        {
+          "id": "D",
+          "en": "They clean the ear",
+          "hi": "वे कान साफ़ करती हैं"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "They can hurt the ear",
+        "hi": "वे कान को चोट पहुँचा सकती हैं"
+      },
+      "explanation": {
+        "en": "Small objects can injure the delicate parts inside the ear.",
+        "hi": "छोटी वस्तुएँ कान के अंदर के नाज़ुक भागों को चोट पहुँचा सकती हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "myself-body"
+      ]
+    },
+    {
+      "id": "EVS1-011",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which of these is a fruit?",
+        "hi": "इनमें से कौन-सा फल है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Potato",
+          "hi": "आलू"
+        },
+        {
+          "id": "B",
+          "en": "Mango",
+          "hi": "आम"
+        },
+        {
+          "id": "C",
+          "en": "Rice",
+          "hi": "चावल"
+        },
+        {
+          "id": "D",
+          "en": "Spinach",
+          "hi": "पालक"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Mango",
+        "hi": "आम"
+      },
+      "explanation": {
+        "en": "Mango is a fruit that grows on a tree.",
+        "hi": "आम एक फल है जो पेड़ पर उगता है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-012",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which of these is a vegetable?",
+        "hi": "इनमें से कौन-सी सब्ज़ी है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Apple",
+          "hi": "सेब"
+        },
+        {
+          "id": "B",
+          "en": "Carrot",
+          "hi": "गाजर"
+        },
+        {
+          "id": "C",
+          "en": "Milk",
+          "hi": "दूध"
+        },
+        {
+          "id": "D",
+          "en": "Wheat",
+          "hi": "गेहूँ"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Carrot",
+        "hi": "गाजर"
+      },
+      "explanation": {
+        "en": "Carrot is an edible root vegetable.",
+        "hi": "गाजर खाने योग्य जड़ वाली सब्ज़ी है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-013",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which food do we get from a cow?",
+        "hi": "हमें गाय से कौन-सा भोजन मिलता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Rice",
+          "hi": "चावल"
+        },
+        {
+          "id": "B",
+          "en": "Milk",
+          "hi": "दूध"
+        },
+        {
+          "id": "C",
+          "en": "Carrot",
+          "hi": "गाजर"
+        },
+        {
+          "id": "D",
+          "en": "Wheat",
+          "hi": "गेहूँ"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Milk",
+        "hi": "दूध"
+      },
+      "explanation": {
+        "en": "A cow gives us milk, which can be used to make curd and butter.",
+        "hi": "गाय हमें दूध देती है, जिससे दही और मक्खन बनाए जा सकते हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-014",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which of these is a grain?",
+        "hi": "इनमें से कौन-सा अनाज है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Orange",
+          "hi": "संतरा"
+        },
+        {
+          "id": "B",
+          "en": "Wheat",
+          "hi": "गेहूँ"
+        },
+        {
+          "id": "C",
+          "en": "Potato",
+          "hi": "आलू"
+        },
+        {
+          "id": "D",
+          "en": "Milk",
+          "hi": "दूध"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Wheat",
+        "hi": "गेहूँ"
+      },
+      "explanation": {
+        "en": "Wheat is a grain used to make flour and chapatis.",
+        "hi": "गेहूँ एक अनाज है जिससे आटा और रोटी बनाई जाती है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-015",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which drink helps us when we are thirsty?",
+        "hi": "प्यास लगने पर कौन-सा पेय हमारी मदद करता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Ink",
+          "hi": "स्याही"
+        },
+        {
+          "id": "B",
+          "en": "Water",
+          "hi": "पानी"
+        },
+        {
+          "id": "C",
+          "en": "Paint",
+          "hi": "रंग"
+        },
+        {
+          "id": "D",
+          "en": "Oil",
+          "hi": "तेल"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Water",
+        "hi": "पानी"
+      },
+      "explanation": {
+        "en": "Clean water helps our body stay hydrated.",
+        "hi": "स्वच्छ पानी हमारे शरीर में पानी की कमी नहीं होने देता।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-016",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which food is commonly made from milk?",
+        "hi": "दूध से सामान्यतः कौन-सा खाद्य पदार्थ बनाया जाता है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Rice",
+          "hi": "चावल"
+        },
+        {
+          "id": "B",
+          "en": "Curd",
+          "hi": "दही"
+        },
+        {
+          "id": "C",
+          "en": "Salad leaves",
+          "hi": "सलाद के पत्ते"
+        },
+        {
+          "id": "D",
+          "en": "Lemon",
+          "hi": "नींबू"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "Curd",
+        "hi": "दही"
+      },
+      "explanation": {
+        "en": "Milk can be changed into curd with the help of curd culture.",
+        "hi": "दूध में जामन डालकर दही बनाया जा सकता है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-017",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "Which is a healthy choice for a snack?",
+        "hi": "नाश्ते के लिए कौन-सा विकल्प अच्छा है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Fresh banana",
+          "hi": "ताज़ा केला"
+        },
+        {
+          "id": "B",
+          "en": "Only sweets",
+          "hi": "केवल मिठाई"
+        },
+        {
+          "id": "C",
+          "en": "Very salty chips",
+          "hi": "बहुत नमकीन चिप्स"
+        },
+        {
+          "id": "D",
+          "en": "Sugary soda",
+          "hi": "मीठा सोडा"
+        }
+      ],
+      "correct_option": "A",
+      "answer": {
+        "en": "Fresh banana",
+        "hi": "ताज़ा केला"
+      },
+      "explanation": {
+        "en": "A banana provides energy and useful nutrients; varied fresh foods are good choices.",
+        "hi": "केला ऊर्जा और उपयोगी पोषक तत्व देता है; अलग-अलग ताज़े खाद्य पदार्थ अच्छे विकल्प हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-018",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Basic",
+      "question": {
+        "en": "What should we do with food that is still good to eat?",
+        "hi": "जो भोजन अभी खाने योग्य है, उसके साथ हमें क्या करना चाहिए?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "Throw it on the road",
+          "hi": "सड़क पर फेंक दें"
+        },
+        {
+          "id": "B",
+          "en": "Waste it",
+          "hi": "बर्बाद करें"
+        },
+        {
+          "id": "C",
+          "en": "Keep it safely for later or share it",
+          "hi": "सुरक्षित रखकर बाद में खाएँ या बाँटें"
+        },
+        {
+          "id": "D",
+          "en": "Stamp on it",
+          "hi": "उस पर पैर रखें"
+        }
+      ],
+      "correct_option": "C",
+      "answer": {
+        "en": "Keep it safely for later or share it",
+        "hi": "उसे सुरक्षित रखकर बाद में खाएँ या बाँटें"
+      },
+      "explanation": {
+        "en": "Safe storage and sharing help prevent food waste.",
+        "hi": "भोजन को सुरक्षित रखना और बाँटना उसकी बर्बादी रोकने में मदद करता है।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-019",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "A lunch box has roti, dal and vegetables. Why is this a better meal than only sweets?",
+        "hi": "टिफिन में रोटी, दाल और सब्ज़ियाँ हैं। यह केवल मिठाई से बेहतर भोजन क्यों है?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "en": "It has only sugar",
+          "hi": "इसमें केवल चीनी है"
+        },
+        {
+          "id": "B",
+          "en": "It gives different nutrients",
+          "hi": "यह अलग-अलग पोषक तत्व देता है"
+        },
+        {
+          "id": "C",
+          "en": "It has no food value",
+          "hi": "इसमें पोषण नहीं है"
+        },
+        {
+          "id": "D",
+          "en": "It is not food",
+          "hi": "यह भोजन नहीं है"
+        }
+      ],
+      "correct_option": "B",
+      "answer": {
+        "en": "It gives different nutrients",
+        "hi": "यह अलग-अलग पोषक तत्व देता है"
+      },
+      "explanation": {
+        "en": "A variety of foods supplies different nutrients needed for growth and health.",
+        "hi": "विभिन्न प्रकार के भोजन से शरीर की वृद्धि और स्वास्थ्य के लिए अलग-अलग पोषक तत्व मिलते हैं।"
+      },
+      "tags": [
+        "NCF-FS-2022",
+        "foundational-stage",
+        "bilingual",
+        "food-nutrition"
+      ]
+    },
+    {
+      "id": "EVS1-020",
+      "class": 1,
+      "subject": "Integrated Environmental Awareness",
+      "topic": "Food & Nutrition",
+      "difficulty": "Intermediate",
+      "question": {
+        "en": "What should we do to fresh produce before eating it?",
+        "hi": "खाने से पहले ताज़ी सब्जियों और फलों के साथ क्या करना चाहिए?"
