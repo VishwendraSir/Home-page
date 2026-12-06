@@ -30,6 +30,7 @@ for path in sorted(ROOT.rglob("*.html")):
     except OSError:
         continue
     is_owner_dashboard = rel.as_posix() == "owner-dashboard.html"
+    is_public_page = rel.as_posix() == "EVS_Explorer_2026_27.html"
 
     relative_root = os.path.relpath(ROOT, path.parent).replace(os.sep, "/")
     prefix = "./" if relative_root == "." else relative_root.rstrip("/") + "/"
@@ -39,7 +40,7 @@ for path in sorted(ROOT.rglob("*.html")):
 
     # The owner dashboard belongs in the catalogue but must not receive the
     # shared display-lock loader: it is the control surface for that lock.
-    if is_owner_dashboard:
+    if is_owner_dashboard or is_public_page:
         continue
 
     if "site-lock.js" not in source:
