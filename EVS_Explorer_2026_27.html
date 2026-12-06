@@ -314,6 +314,10 @@
     .ws-q-block { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #cbd5e1; }
     .ws-answer-line { margin-top: 5px; padding: 6px 10px; background: #f0fdf4; border-left: 3px solid #16a34a; font-size: 0.82rem; }
 
+    .share-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0; }
+    .share-action { min-height:44px; border:1px solid var(--border); border-radius:12px; background:var(--bg-subtle); color:var(--text-main); font-weight:800; cursor:pointer; padding:10px; }
+    .share-url { width:100%; padding:11px; border:1px solid var(--border); border-radius:10px; background:var(--bg-page); color:var(--text-main); font-size:.82rem; }
+    .share-qr { display:block; width:180px; height:180px; max-width:100%; margin:12px auto; border:8px solid white; border-radius:10px; }
     #toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -368,6 +372,7 @@
         </div>
         <button type="button" class="pill-btn" id="btn-lang-toggle">🌐 <span id="ui-lang-label">हिंदी में देखें</span></button>
         <button type="button" class="pill-btn" id="btn-fullscreen">⛶ <span id="ui-fs-label">Fullscreen</span></button>
+        <button type="button" class="pill-btn primary" id="btn-share-page">🔗 <span>Share Page</span></button>
       </div>
     </header>
 
@@ -618,6 +623,32 @@
   </div>
 
   <!-- WORKSHEET MODAL -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <strong id="share-title">🔗 Share EVS Explorer</strong>
+        <button type="button" class="pill-btn" id="btn-close-share" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-weight:800;margin-bottom:6px;">SCIENCE CENTRE LEARNING HUB</p>
+        <p style="font-size:.88rem;color:var(--text-muted);">Guided by Vishwendra Sir • Free access for everyone • कोई पासवर्ड नहीं</p>
+        <label for="share-page-url" style="display:block;font-weight:800;margin:14px 0 6px;">Live Page Link</label>
+        <input id="share-page-url" class="share-url" type="text" readonly value="https://vishwendrasir.github.io/Home-page/EVS_Explorer_2026_27.html">
+        <div class="share-grid">
+          <button type="button" class="share-action" id="share-copy">📋 Copy Link</button>
+          <button type="button" class="share-action" id="share-native">📲 Share…</button>
+          <button type="button" class="share-action" id="share-whatsapp">🟢 WhatsApp</button>
+          <button type="button" class="share-action" id="share-facebook">🔵 Facebook</button>
+          <button type="button" class="share-action" id="share-telegram">✈️ Telegram</button>
+          <button type="button" class="share-action" id="share-instagram">📸 Instagram</button>
+        </div>
+        <p style="text-align:center;font-size:.82rem;font-weight:700;">Scan QR Code to open the app</p>
+        <img class="share-qr" id="share-qr-image" alt="QR code for EVS Explorer page" loading="lazy">
+        <p style="font-size:.76rem;color:var(--text-muted);text-align:center;">Instagram पर direct link sharing उपलब्ध नहीं है; link copy करके Instagram bio/story/message में paste करें।</p>
+      </div>
+    </div>
+  </div>
+
   <div id="worksheet-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header no-print">
@@ -1154,6 +1185,24 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
+    function openSharePage() {
+      const url = window.location.href.split("#")[0];
+      document.getElementById("share-page-url").value = url;
+      document.getElementById("share-qr-image").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(url);
+      document.getElementById("share-modal").classList.remove("hidden");
+    }
+    function shareExternal(platform) {
+      const url = window.location.href.split("#")[0];
+      const text = "Explore bilingual EVS learning, practice quizzes and worksheets. Free access for everyone!";
+      const targets = {
+        whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
+        facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url),
+        telegram: "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text)
+      };
+      if (targets[platform]) window.open(targets[platform], "_blank", "noopener,noreferrer");
+    }
+
     function triggerConfetti() {
       const canvas = document.getElementById("celebration-canvas");
       const ctx = canvas.getContext("2d");
@@ -1646,6 +1695,30 @@
     document.getElementById("btn-fullscreen").onclick = () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
+    };
+    document.getElementById("btn-share-page").onclick = openSharePage;
+    document.getElementById("btn-close-share").onclick = () => document.getElementById("share-modal").classList.add("hidden");
+    document.getElementById("share-modal").addEventListener("click", e => {
+      if (e.target.id === "share-modal") e.currentTarget.classList.add("hidden");
+    });
+    document.getElementById("share-copy").onclick = async () => {
+      const url = document.getElementById("share-page-url").value;
+      try { await navigator.clipboard.writeText(url); showToast("Page link copied!"); }
+      catch (e) { const field = document.getElementById("share-page-url"); field.select(); document.execCommand("copy"); showToast("Page link copied!"); }
+    };
+    document.getElementById("share-native").onclick = async () => {
+      const url = document.getElementById("share-page-url").value;
+      const data = { title:"EVS Explorer — 2026-27", text:"Free bilingual EVS learning by Science Centre Learning Hub", url };
+      if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e.name !== "AbortError") showToast("Sharing unavailable on this device"); } }
+      else { document.getElementById("share-copy").click(); }
+    };
+    document.getElementById("share-whatsapp").onclick = () => shareExternal("whatsapp");
+    document.getElementById("share-facebook").onclick = () => shareExternal("facebook");
+    document.getElementById("share-telegram").onclick = () => shareExternal("telegram");
+    document.getElementById("share-instagram").onclick = () => {
+      document.getElementById("share-copy").click();
+      window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+      showToast("Link copied — paste it on Instagram");
     };
 
     document.getElementById("btn-bookmark").onclick = () => {
