@@ -320,6 +320,15 @@
       font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 10000;
     }
 
+    /* Quiz focus mode fallback for browsers that block the Fullscreen API */
+    body.quiz-focus-mode { overflow: hidden; background: var(--bg); }
+    body.quiz-focus-mode header,
+    body.quiz-focus-mode .visual-gallery,
+    body.quiz-focus-mode #view-setup { display: none !important; }
+    body.quiz-focus-mode .app-container { width: 100%; max-width: 100%; margin: 0; padding: 8px; }
+    body.quiz-focus-mode #view-quiz { display: block !important; min-height: 100dvh; margin: 0; border-radius: 0; }
+    body.quiz-focus-mode #view-quiz .quiz-footer { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); z-index: 5; }
+    #btn-next-question { transition: opacity .2s ease; }
     #toast.show { opacity: 1; }
     @media print {
       body * { visibility: hidden; }
@@ -1072,6 +1081,7 @@
       userAnswers: [],
       timerSeconds: 0,
       timerInterval: null,
+      autoNextTimer: null,
       stats: { totalAnswered: 0, totalCorrect: 0, bestStreak: 0, masteredIds: [], bookmarks: [] }
     };
 
@@ -1269,7 +1279,35 @@
       return `${m}:${s}`;
     }
 
+    function enterQuizFullscreen() {
+      document.body.classList.add("quiz-focus-mode");
+      const root = document.documentElement;
+      if (root.requestFullscreen) {
+        try {
+          const request = root.requestFullscreen();
+          if (request && typeof request.then === "function") {
+            request.then(() => document.body.classList.remove("quiz-focus-mode"))
+              .catch(() => document.body.classList.add("quiz-focus-mode"));
+          }
+        } catch (err) {
+          document.body.classList.add("quiz-focus-mode");
+        }
+      }
+    }
+
+    function leaveQuizFullscreen() {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+      document.body.classList.remove("quiz-focus-mode");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
     function startQuiz(customItems = null) {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+      enterQuizFullscreen();
       let pool = customItems || getFilteredPool();
       if (!pool.length) {
         showToast(state.lang === "hi" ? "मिलान प्रश्न लोड हो रहे हैं..." : "No exact matches — loading all matching questions!");
@@ -1303,6 +1341,8 @@
     }
 
     function renderQuestion() {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
       const item = state.quizItems[state.currentIndex];
       const total = state.quizItems.length;
       const themeObj = THEMES.find(t => t.id === state.selectedTheme) || THEMES[0];
@@ -1381,9 +1421,20 @@
       const s = UI_STRINGS[state.lang];
       nextBtn.textContent = state.currentIndex === state.quizItems.length - 1 ? s.finishResults : s.nextQuestion;
       nextBtn.classList.remove("hidden");
+      if (state.currentIndex === state.quizItems.length - 1) {
+        state.autoNextTimer = setTimeout(() => finishQuiz(), 2400);
+      } else {
+        state.autoNextTimer = setTimeout(() => {
+          state.currentIndex += 1;
+          renderQuestion();
+        }, 2400);
+      }
     }
 
     function finishQuiz() {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+      leaveQuizFullscreen();
       clearInterval(state.timerInterval);
       document.getElementById("view-quiz").classList.add("hidden");
       document.getElementById("view-results").classList.remove("hidden");
@@ -1559,12 +1610,15 @@
 
     document.getElementById("btn-start-quiz").onclick = () => startQuiz();
     document.getElementById("btn-next-question").onclick = () => {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
       state.currentIndex += 1;
       if (state.currentIndex < state.quizItems.length) renderQuestion();
       else finishQuiz();
     };
 
     document.getElementById("btn-quit-quiz").onclick = () => {
+      leaveQuizFullscreen();
       clearInterval(state.timerInterval);
       document.getElementById("view-quiz").classList.add("hidden");
       document.getElementById("view-setup").classList.remove("hidden");
