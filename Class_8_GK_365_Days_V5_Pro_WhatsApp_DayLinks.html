@@ -1405,7 +1405,7 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
     }
 
     function getQuestionSignature(q) {
-      return `${q.subjectKey}::${q.qEn.slice(0, 60)}`;
+      return String(q.qEn || "").trim().toLowerCase().replace(/\s+/g," ");
     }
 
     function getDayCurriculum(dayNum) {
@@ -1555,11 +1555,11 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
         const seen = new Set();
         next.classQuestionBanks[String(cls)] = rows.filter(q => {
           if (!q || !SUBJECT_KEYS.includes(q.subjectKey) || typeof q.qEn !== "string" || !q.qEn.trim() || typeof q.qHi !== "string" || !q.qHi.trim() || !Array.isArray(q.optionsEn) || q.optionsEn.length !== 4 || !Array.isArray(q.optionsHi) || q.optionsHi.length !== 4 || !q.optionsEn.every(v => typeof v === "string" && v.trim()) || !q.optionsHi.every(v => typeof v === "string" && v.trim()) || !Number.isInteger(Number(q.correct)) || Number(q.correct) < 0 || Number(q.correct) > 3) return false;
-          const sig = q.subjectKey + "::" + q.qEn.trim().toLocaleLowerCase();
+          const sig = q.qEn.trim().toLowerCase().replace(/\s+/g," ");
           if (seen.has(sig)) return false;
           seen.add(sig);
           return true;
-        }).slice(0, 1000).map(q => ({subjectKey:q.subjectKey,qEn:q.qEn.trim().slice(0,500),qHi:q.qHi.trim().slice(0,500),optionsEn:q.optionsEn.map(v=>v.trim().slice(0,250)),optionsHi:q.optionsHi.map(v=>v.trim().slice(0,250)),correct:Number(q.correct),expEn:String(q.expEn||"").slice(0,1000),expHi:String(q.expHi||q.expEn||"").slice(0,1000)}));
+        }).slice(0, 7300).map(q => ({subjectKey:q.subjectKey,qEn:q.qEn.trim().slice(0,500),qHi:q.qHi.trim().slice(0,500),optionsEn:q.optionsEn.map(v=>v.trim().slice(0,250)),optionsHi:q.optionsHi.map(v=>v.trim().slice(0,250)),correct:Number(q.correct),expEn:String(q.expEn||"").slice(0,1000),expHi:String(q.expHi||q.expEn||"").slice(0,1000)}));
       }
       next.bookmarks = [...new Set((Array.isArray(next.bookmarks) ? next.bookmarks : []).filter(v => typeof v === "string").slice(0, 5000))];
       next.missedSignatures = [...new Set((Array.isArray(next.missedSignatures) ? next.missedSignatures : []).filter(v => typeof v === "string").slice(0, 5000))];
