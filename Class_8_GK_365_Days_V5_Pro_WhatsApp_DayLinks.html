@@ -2855,14 +2855,16 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
         document.getElementById("categoryFilterBar").innerHTML = "";
         document.getElementById("questionPills").innerHTML = "";
         document.getElementById("completionCard").classList.add("hidden");
+        const firstAvailableDay = fullDays > 0 ? 1 : (partialQuestions > 0 ? 1 : 0);
         document.getElementById("quizContainer").innerHTML =
           '<div class="theme-surface border rounded-2xl p-6 text-center space-y-3">' +
           '<div class="text-3xl">📚</div>' +
           '<h3 class="font-extrabold text-lg">Day '+requestedDay+' questions are not in the Class '+getSelectedClass()+' bank yet</h3>' +
           '<p class="text-sm opacity-75">This shared link is valid and Day '+requestedDay+' is selected. The question bank currently contains '+availableCount+' unique questions.</p>' +
           '<p class="text-sm font-bold">Available: '+fullDays+' complete days of 20 questions'+(partialQuestions ? ' + '+partialQuestions+' additional questions' : '')+'.</p>' +
-          '<p class="text-xs opacity-75">Add verified, unique bilingual questions to unlock this day. Existing questions will not be repeated or invented.</p>' +
-          '<button type="button" class="theme-accent-btn rounded-xl px-4 py-3 font-bold" onclick="openEducatorQuestionStudio()">Open Educator Question Studio</button>' +
+          (firstAvailableDay ? '<button type="button" class="theme-accent-btn rounded-xl px-4 py-3 font-bold" onclick="selectDayNumber('+firstAvailableDay+')">▶ Open Day 1 — Start Questions</button>' : '') +
+          '<p class="text-xs opacity-75">Add verified, unique bilingual questions to unlock later days. Existing questions will not be repeated or invented.</p>' +
+          '<button type="button" class="theme-accent-soft rounded-xl px-4 py-3 font-bold" onclick="openEducatorQuestionStudio()">Open Educator Question Studio</button>' +
           '</div>';
         return;
       }
@@ -3410,6 +3412,14 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       initializeGKPortal();
     }
     window.addEventListener("load", initializeGKPortal, { once: true });
+    window.addEventListener("pageshow", function () {
+      const cls = getSelectedClass();
+      const select = document.getElementById("classSelect");
+      const tag = document.getElementById("selectedClassTag");
+      if (select) select.value = String(cls);
+      if (tag) tag.textContent = "Class " + cls + " selected";
+      updateClassBankCount();
+    });
   </script>
 </body>
 </html>
