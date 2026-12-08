@@ -1363,7 +1363,12 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
 
     function updateClassBankCount() {
       const tag=document.getElementById("classBankCountTag");
-      if(tag) tag.textContent=getClassQuestionBank().length+" / 1,000 questions";
+      if(!tag) return;
+      const count=getClassQuestionBank().length;
+      const fullDays=Math.floor(count/20);
+      const extra=count%20;
+      tag.textContent=count+" unique questions • "+fullDays+" full days"+(extra?" + "+extra+" extra":"")+" (target 1,000)";
+      tag.title="Class "+getSelectedClass()+": "+count+" unique questions currently available. "+fullDays+" complete 20-question days"+(extra?" and "+extra+" additional questions":"")+".";
     }
 
     function importClassQuestionBank(event) {
@@ -2704,7 +2709,15 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
 
     function renderThoughtBanner() {
       const curr = getDayCurriculum(appState.currentDay);
-      const t = curr.thought;
+      const rawThought = curr && curr.thought ? curr.thought : {};
+      const t = {
+        qEn: rawThought.qEn || "Keep learning every day; small steps create great progress.",
+        qHi: rawThought.qHi || "हर दिन सीखते रहें; छोटे कदम बड़ी प्रगति बनाते हैं।",
+        aEn: rawThought.aEn || "Science Centre Learning Hub",
+        aHi: rawThought.aHi || "साइंस सेंटर लर्निंग हब",
+        rEn: rawThought.rEn || "Read, practise and revise a little every day.",
+        rHi: rawThought.rHi || "हर दिन थोड़ा पढ़ें, अभ्यास करें और दोहराएँ।"
+      };
 
       const dayLabel = formatAcademicDayLabel(curr.dayNum);
       document.getElementById("thoughtDayTag").textContent = `💡 ${dayLabel} • आज का विचार`;
@@ -3370,6 +3383,10 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       refreshHeaderProfileUI();
       document.getElementById("speechRateSelect").value = String(appState.speechRate);
       setLanguageMode(appState.langMode);
+      // Explicit first paint for the day banner and quiz after state + URL restoration.
+      populateDay365Dropdown();
+      renderThoughtBanner();
+      renderQuizUI();
 
       if ("speechSynthesis" in window) {
         window.speechSynthesis.getVoices();
