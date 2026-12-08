@@ -1480,6 +1480,12 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       return `Day ${dayNum} (${dateStr})`;
     }
 
+    // Global class accessor: keep available to all portal helpers and inline handlers.
+    window.getSelectedClass = function getSelectedClassGlobal() {
+      const state = window.appState || appState;
+      return Math.min(10, Math.max(1, Number(state && state.selectedClass) || 8));
+    };
+
     let appState = {
       theme: "blue",
       selectedClass: 8,
