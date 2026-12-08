@@ -2149,9 +2149,9 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       });
 
       const sub = document.getElementById("headerSubtitle");
-      if (mode === "en") sub.textContent = "365-Day Academic Year • 250+ Bilingual Qs";
-      else if (mode === "hi") sub.textContent = "365-दिवसीय शैक्षणिक वर्ष • 250+ द्विभाषी प्रश्न";
-      else sub.textContent = "365-Day Program • 250+ Bilingual Qs";
+      if (mode === "en") sub.textContent = "365-Day Academic Year • Class-wise question bank";
+      else if (mode === "hi") sub.textContent = "365-दिवसीय शैक्षणिक वर्ष • कक्षा-वार प्रश्न बैंक";
+      else sub.textContent = "365-Day Program • Class-wise question bank";
 
       populateDay365Dropdown();
       renderThoughtBanner();
@@ -2825,13 +2825,26 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       const revealAnswers = !isExamMode || isExamDone;
 
       if (!curr.questions.length) {
+        const availableBank = getClassQuestionBank();
+        const availableCount = availableBank.length;
+        const fullDays = Math.floor(availableCount / 20);
+        const partialQuestions = availableCount % 20;
+        const requestedDay = appState.currentDay > 0 ? appState.currentDay : 1;
         document.getElementById("progressText").textContent = "Progress: 0 / 0";
-        document.getElementById("scoreBadge").textContent = "Question bank empty";
+        document.getElementById("scoreBadge").textContent = "Questions not available";
         document.getElementById("progressBarFill").style.width = "0%";
         document.getElementById("categoryFilterBar").innerHTML = "";
         document.getElementById("questionPills").innerHTML = "";
         document.getElementById("completionCard").classList.add("hidden");
-        document.getElementById("quizContainer").innerHTML = '<div class="theme-surface border rounded-2xl p-6 text-center space-y-2"><div class="text-3xl">📚</div><h3 class="font-extrabold text-lg">Class '+getSelectedClass()+' question bank is empty or exhausted</h3><p class="text-sm opacity-75">Import unique bilingual questions for this class. Old questions will not repeat.</p><p class="text-xs font-bold opacity-70">Target: 1,000 unique questions • 20 per day • 50 days</p></div>';
+        document.getElementById("quizContainer").innerHTML =
+          '<div class="theme-surface border rounded-2xl p-6 text-center space-y-3">' +
+          '<div class="text-3xl">📚</div>' +
+          '<h3 class="font-extrabold text-lg">Day '+requestedDay+' questions are not in the Class '+getSelectedClass()+' bank yet</h3>' +
+          '<p class="text-sm opacity-75">This shared link is valid and Day '+requestedDay+' is selected. The question bank currently contains '+availableCount+' unique questions.</p>' +
+          '<p class="text-sm font-bold">Available: '+fullDays+' complete days of 20 questions'+(partialQuestions ? ' + '+partialQuestions+' additional questions' : '')+'.</p>' +
+          '<p class="text-xs opacity-75">Add verified, unique bilingual questions to unlock this day. Existing questions will not be repeated or invented.</p>' +
+          '<button type="button" class="theme-accent-btn rounded-xl px-4 py-3 font-bold" onclick="openEducatorQuestionStudio()">Open Educator Question Studio</button>' +
+          '</div>';
         return;
       }
       // Score & Progress
@@ -3331,7 +3344,11 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       toastTimer = setTimeout(() => banner.classList.add("hidden"), 2800);
     }
 
-    window.onload = function () {
+    let portalInitialized = false;
+    function initializeGKPortal() {
+      if (portalInitialized) return;
+      portalInitialized = true;
+      try {
       loadState();
       const classParam = Number(new URLSearchParams(window.location.search).get("class"));
       if (Number.isInteger(classParam) && classParam >= 1 && classParam <= 10) appState.selectedClass = classParam;
@@ -3357,7 +3374,19 @@ function getClassQuestionBank(classNum = getSelectedClass()) {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.getVoices();
       }
-    };
+      } catch (error) {
+        console.error("GK Portal initialization failed:", error);
+        const host = document.getElementById("quizContainer");
+        if (host) host.innerHTML = '<div class="theme-surface border rounded-2xl p-5 text-center"><h3 class="font-bold text-lg">Portal could not finish loading</h3><p class="text-sm opacity-75">Please refresh the page. If the problem continues, clear this site\'s saved data or restore your JSON backup.</p><p class="text-xs opacity-60">'+escapeHTML(error && error.message ? error.message : "Unknown initialization error")+'</p></div>';
+      }
+    }
+    // Run after the DOM exists and keep a load fallback for browsers that restore pages from cache.
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initializeGKPortal, { once: true });
+    } else {
+      initializeGKPortal();
+    }
+    window.addEventListener("load", initializeGKPortal, { once: true });
   </script>
 </body>
 </html>
