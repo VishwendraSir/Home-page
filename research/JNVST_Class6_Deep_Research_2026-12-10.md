@@ -113,3 +113,43 @@ Key sections and page references:
 - NVS website: https://navodaya.gov.in/
 
 The prior research draft cited a third-party mirror for the 2027 prospectus. This addendum supersedes that source note: the official NVS-hosted PDF has now been accessed directly. The 2026 session details remain session-specific and should be checked against the official 2026 prospectus before any use.
+
+
+## GitHub implementation and data-cleanup addendum — 10 December 2026
+
+The workbook and data exports have now been updated.
+
+### Conservative duplicate cleanup
+- Original embedded bank: 1,340 records.
+- Exact normalized text + ordered-options duplicate rows identified: 229 across 103 groups.
+- Rows removed: 217, only where the duplicate records had the same stored answer index.
+- Two duplicate groups (14 records) had conflicting answer indices. All 14 were retained and tagged `answer_conflict_same_stem_options`; these are excluded from the active mock test.
+- Clean active bank: 1,123 records.
+- Near-duplicates were not auto-removed; semantic review is still required.
+
+### Explanation completion
+- 60 arithmetic explanations were added only when the parsed arithmetic expression produced an option matching the existing stored answer index.
+- 367 remaining records have blank explanations and are exported to the explanation-review queue.
+- No generic explanations were fabricated for language comprehension or visual MAT questions where the source passage/figure logic could not be independently reconstructed.
+- The added arithmetic explanations are calculation checks against the stored answer, not independent official NVS answer-key certification.
+
+### Clean bank distribution
+- Arithmetic: 498
+- Language: 475
+- MAT: 37
+- Hindi: 68
+- EVS: 45
+
+### Active 2027–28 mock
+A session-labelled randomized practice mock is now integrated into the HTML: 20 MAT + 20 EVS + 20 Arithmetic + 20 Language. The combined MAT+EVS section has 60 minutes; Arithmetic 30 minutes; Language 30 minutes. The mock excludes the 14 conflict-flagged records. It is a practice mock built from the legacy source bank, not an official NVS paper.
+
+### Files
+- Clean bank JSON: `data/JNVST_Class6_Question_Bank_1123_Clean.json`
+- Clean bank CSV: `data/JNVST_Class6_Question_Bank_1123_Clean.csv`
+- Duplicate resolution: `data/JNVST_Class6_Duplicate_Resolution_Report.json`
+- Explanation queue: `data/JNVST_Class6_Explanation_Review_Queue.json`
+- 2027–28 mock blueprint: `data/JNVST_Class6_2027_28_Mock_Blueprint.json`
+- Active app: `wonder-world-navodaya-class6-master-workbook-v5.html`
+
+### Final technical verification
+The fetched active HTML contains 1,123 question objects, has zero external script tags and zero iframes, and its inline JavaScript passes a syntax parse check. GitHub Pages runtime behavior has not been browser-tested in this audit; this verifies the committed source file only.
