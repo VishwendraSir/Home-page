@@ -1,0 +1,42 @@
+{
+  "session": "2027-28",
+  "durationMinutes": 120,
+  "totalQuestions": 80,
+  "totalMarks": 100,
+  "marksPerCorrect": 1.25,
+  "negativeMarking": false,
+  "sections": [
+    {
+      "subject": "MAT",
+      "questions": 20,
+      "marks": 25,
+      "timeMinutes": 30
+    },
+    {
+      "subject": "EVS",
+      "questions": 20,
+      "marks": 25,
+      "timeMinutes": 30
+    },
+    {
+      "subject": "Arithmetic",
+      "questions": 20,
+      "marks": 25,
+      "timeMinutes": 30
+    },
+    {
+      "subject": "Language",
+      "questions": 20,
+      "marks": 25,
+      "timeMinutes": 30
+    }
+  ],
+  "availablePools": {
+    "MAT": 33,
+    "EVS": 45,
+    "Arithmetic": 498,
+    "Language": 465
+  },
+  "selection": "Random 20 per section at test start; conflict-flagged questions excluded.",
+  "status": "Practice blueprint; confirm all rules against the official NVS prospectus."
+}
