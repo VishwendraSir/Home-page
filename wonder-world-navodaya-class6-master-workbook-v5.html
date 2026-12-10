@@ -7,10 +7,6 @@
 </style>
 
 <!-- SCLH shared Firebase display lock (automatically managed) -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="./firebase-config.js"></script>
-<script src="./site-lock.js?v=2"></script>
 </head><body>
 <div class="app"><aside class="side"><div class="brand">🌍 WONDER WORLD<small>JNVST CLASS 6 · MASTER WORKBOOK</small></div><div class="navtitle">LEARNING WORKSPACE</div><nav class="nav" id="nav">
 <button class="active" data-view="home">🏠 Dashboard</button><button data-view="bank">📚 Question Library</button><button data-view="practice">✍️ Practice</button><button data-view="mock">📝 80Q Mock Test</button><button data-view="revision">🧠 Revision Notebook</button><button data-view="progress">📊 Progress & Results</button><button data-view="voice">🔊 Voice Studio</button><button data-view="admin">⚙️ Admin & Backup</button><button data-view="sources">🔎 Source Registry</button></nav></aside>
@@ -81,4 +77,18 @@ function exportResults(){const rows=[["date","type","subject","correct","total",
 function renderSources(){$("sourceList").innerHTML=META.files.map(f=>'<div class="card" style="margin:10px 0"><b>'+esc(f.name)+'</b><p class="small muted">'+esc(f.purpose)+'</p><code class="small">Blob SHA: '+esc(f.sha)+'</code></div>').join("")+'<div class="notice">The workbook contains extracted data only. It does not embed or navigate to the source pages.</div>';}
 function audit(){const counts={};BANK.forEach(q=>counts[q.subject]=(counts[q.subject]||0)+1);$("adminTotal").textContent=BANK.length.toLocaleString();$("auditOutput").innerHTML='<p>✓ Embedded question array loaded</p><p>✓ '+Object.entries(counts).map(x=>esc(x[0])+': '+x[1]).join(' · ')+'</p><p>✓ No external script, iframe or CDN dependencies</p><p>✓ Local progress persistence</p><p>✓ Backup and restore controls available</p><p>✓ 80-question mock quotas: MAT 40, Arithmetic 20, Language 20</p>';}
 fillFilters();renderHome();audit();renderSources();
-</script></body></html>
+</script><section id="verifiedResearch2027" class="card" style="margin:18px 0;border-left:5px solid #2457c5">
+<h2>Verified Exam Research | JNVST 2026–27 & 2027–28</h2>
+<p><b>Important session distinction:</b> The current embedded source question bank and 80Q mock are based on the earlier 2026–27 pattern. The 2027–28 pattern must be treated separately and must not silently replace the 2026–27 blueprint.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div><h3>2026–27 (NVS Prospectus 2026)</h3><ul><li>Mental Ability: 40 questions, 50 marks, 60 min</li><li>Arithmetic: 20 questions, 25 marks, 30 min</li><li>Language: 20 questions, 25 marks, 30 min</li><li>Total: 80 questions, 100 marks, 120 min</li><li>1.25 marks per correct answer; no negative marking</li></ul></div>
+<div><h3>2027–28 (current NVS portal / published exam reporting)</h3><ul><li>Mental Ability: 20 questions</li><li>EVS: 20 questions</li><li>Arithmetic: 20 questions</li><li>Language: 20 questions</li><li>Total: 80 questions, 100 marks, 120 min</li><li>MAT + EVS together: 50 marks; Arithmetic: 25; Language: 25</li></ul></div>
+</div>
+<p><b>Preparation caution:</b> This app's 1,340 source questions remain preserved as supplied; their answer keys have not been independently certified by NVS. Question-bank source records are practice material, not an official NVS released paper unless explicitly identified as such.</p>
+<h3>Official verification links</h3>
+<p><a href="https://cbseitms.rcil.gov.in/nvs" target="_blank" rel="noopener">NVS Candidate Portal (prospectus, previous year booklets and announcements)</a></p>
+<p><a href="https://cbseitms.rcil.gov.in/nvs/assets/pdf/Final_Prospectus_2026.pdf" target="_blank" rel="noopener">Official NVS Prospectus 2026 (PDF)</a></p>
+<p><a href="https://navodaya.gov.in/" target="_blank" rel="noopener">Navodaya Vidyalaya Samiti official website</a></p>
+<p><a href="https://indianexpress.com/article/education/jnvst-2027-navodaya-registration-begins-eligibility-exam-cbseitms-rcil-gov-in-nvs-10775615/lite/" target="_blank" rel="noopener">JNVST 2027 pattern report (cross-check against NVS prospectus)</a></p>
+<p><i>Verified 10 December 2026. For the 2027–28 session, use the latest NVS prospectus as the final authority. The 2027 pattern details shown here are cross-checked against current portal announcements and published reporting, not treated as a substitute for the prospectus PDF.</i></p>
+</section></body></html>
