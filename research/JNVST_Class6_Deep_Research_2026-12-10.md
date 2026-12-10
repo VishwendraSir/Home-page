@@ -82,3 +82,34 @@ The two detailed prospectus extracts were read via third-party document mirrors;
 7. Keep official facts linked to dated prospectus pages and avoid projecting future-session rules.
 
 **No full expert answer-key validation is claimed.**
+
+
+## Official NVS source verification addendum — 10 December 2026
+
+The official NVS-hosted 2027 prospectus PDF is now directly verified:
+https://cbseitms.rcil.gov.in/nvs/assets/pdf/Final_Prospectus_2027.pdf
+
+Key sections and page references:
+- Cover / key dates and eligibility summary: PDF pages 1–2.
+- Application instructions, dates, admit card, results and vacancy process: prospectus sections 1.2 and 2.2–2.3, PDF pages 3–4.
+- District-specific eligibility and DOB band: sections 4.1–4.3, PDF pages 5–6.
+- Rural/urban classification and quota: section 4, PDF pages 6–7.
+- Reservation: section 4, PDF page 7.
+- Test composition: section 5, PDF page 8.
+- OMR, scoring, no negative marking and qualifying marks: sections 6–7, PDF pages 8–9.
+- MAT + EVS syllabus and sample questions: Nature of the Test, section 1, PDF pages 9 onward.
+
+**Official 2027–28 pattern:** NVS explicitly describes three test sections: (1) MAT and EVS together — 20 MAT + 20 EVS questions, 25 + 25 marks, 60 minutes combined; (2) Arithmetic — 20 questions, 25 marks, 30 minutes; (3) Language — 20 questions, 25 marks, 30 minutes. Total 80 questions, 100 marks, two hours. The prospectus does not assign separate 30-minute sub-timers to MAT and EVS; the combined section has 60 minutes.
+
+**Important qualifying marks:** minimum 14 marks in the combined MAT+EVS section, 7 in Arithmetic and 7 in Language are specified in the prospectus. Additional 40 minutes are allowed for Divyang candidates.
+
+**EVS syllabus from the official prospectus:** Natural world (transportation, rivers, mountains, plants/animals on land and water, natural disasters, houses/shelters, water cycle); Human body (food/nutrients, hygiene/cleanliness, super senses, basic digestive/circulatory/respiratory systems); Science in daily life (food preservation, water/air pollution, water/soil conservation); Social surroundings (India superlatives, states/capitals, national symbols, landscapes, festivals, seasons, forests, crops, clothes/fibres). The prospectus says 20 EVS questions include 15 MCQs and one passage followed by 5 questions.
+
+**District exception:** a Class V school in a neighbouring district may be accepted only where the candidate is bona fide resident in the district of the JNV sought and the school is within 10 km radial distance of actual residence, subject to NVS verification; application remains for district of residence. Rural/urban quota is determined by the classification of the school where Classes III, IV and V were studied. A single day of urban-school attendance in any of those classes makes the candidate urban under the prospectus.
+
+**Official source link and portal:**
+- NVS 2027 prospectus PDF: https://cbseitms.rcil.gov.in/nvs/assets/pdf/Final_Prospectus_2027.pdf
+- NVS admission portal: https://cbseitms.rcil.gov.in/nvs
+- NVS website: https://navodaya.gov.in/
+
+The prior research draft cited a third-party mirror for the 2027 prospectus. This addendum supersedes that source note: the official NVS-hosted PDF has now been accessed directly. The 2026 session details remain session-specific and should be checked against the official 2026 prospectus before any use.
