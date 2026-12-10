@@ -7,28 +7,39 @@
   "negativeMarking": false,
   "sections": [
     {
-      "subject": "MAT",
-      "questions": 20,
-      "marks": 25,
-      "timeMinutes": 30
+      "section": "MAT + EVS combined",
+      "components": [
+        {
+          "subject": "MAT",
+          "questions": 20,
+          "marks": 25
+        },
+        {
+          "subject": "EVS",
+          "questions": 20,
+          "marks": 25
+        }
+      ],
+      "questions": 40,
+      "marks": 50,
+      "timeMinutes": 60,
+      "minimumQualifyingMarks": 14
     },
     {
-      "subject": "EVS",
-      "questions": 20,
-      "marks": 25,
-      "timeMinutes": 30
-    },
-    {
+      "section": "Arithmetic",
       "subject": "Arithmetic",
       "questions": 20,
       "marks": 25,
-      "timeMinutes": 30
+      "timeMinutes": 30,
+      "minimumQualifyingMarks": 7
     },
     {
+      "section": "Language",
       "subject": "Language",
       "questions": 20,
       "marks": 25,
-      "timeMinutes": 30
+      "timeMinutes": 30,
+      "minimumQualifyingMarks": 7
     }
   ],
   "availablePools": {
@@ -38,5 +49,13 @@
     "Language": 465
   },
   "selection": "Random 20 per section at test start; conflict-flagged questions excluded.",
-  "status": "Practice blueprint; confirm all rules against the official NVS prospectus."
+  "status": "Practice blueprint; confirm all rules against the official NVS prospectus.",
+  "additionalTimeForDivyangMinutes": 40,
+  "officialSource": {
+    "title": "NVS Prospectus Cum Notification for JNVST 2027",
+    "url": "https://cbseitms.rcil.gov.in/nvs/assets/pdf/Final_Prospectus_2027.pdf",
+    "sections": "Sections 5–7; PDF pages 8–9",
+    "verified": "2026-12-10"
+  },
+  "note": "MAT and EVS form one combined 60-minute section. NVS does not allocate separate 30-minute timers to MAT and EVS."
 }
