@@ -1,0 +1,4778 @@
+{
+  "cutoff": "2026-12-10",
+  "status": "Needs expert explanation review",
+  "count": 367,
+  "items": [
+    {
+      "id": "V25-0031",
+      "subject": "Arithmetic",
+      "text": "What is 1/3 of 6? / 6 का 1/3 भाग कितना होगा?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0032",
+      "subject": "Arithmetic",
+      "text": "What is 2/4 of 12? / 12 का 2/4 भाग कितना होगा?",
+      "options": [
+        "5",
+        "6",
+        "12",
+        "9"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0033",
+      "subject": "Arithmetic",
+      "text": "What is 3/5 of 20? / 20 का 3/5 भाग कितना होगा?",
+      "options": [
+        "11",
+        "16",
+        "12",
+        "20"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0034",
+      "subject": "Arithmetic",
+      "text": "What is 4/6 of 30? / 30 का 4/6 भाग कितना होगा?",
+      "options": [
+        "30",
+        "19",
+        "25",
+        "20"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0035",
+      "subject": "Arithmetic",
+      "text": "What is 5/7 of 42? / 42 का 5/7 भाग कितना होगा?",
+      "options": [
+        "42",
+        "36",
+        "29",
+        "30"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0036",
+      "subject": "Arithmetic",
+      "text": "What is 6/8 of 16? / 16 का 6/8 भाग कितना होगा?",
+      "options": [
+        "12",
+        "11",
+        "16",
+        "14"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0037",
+      "subject": "Arithmetic",
+      "text": "What is 7/9 of 27? / 27 का 7/9 भाग कितना होगा?",
+      "options": [
+        "24",
+        "27",
+        "21",
+        "20"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0038",
+      "subject": "Arithmetic",
+      "text": "What is 8/10 of 40? / 40 का 8/10 भाग कितना होगा?",
+      "options": [
+        "36",
+        "31",
+        "40",
+        "32"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0039",
+      "subject": "Arithmetic",
+      "text": "What is 1/3 of 15? / 15 का 1/3 भाग कितना होगा?",
+      "options": [
+        "10",
+        "5",
+        "4",
+        "15"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0040",
+      "subject": "Arithmetic",
+      "text": "What is 1/4 of 24? / 24 का 1/4 भाग कितना होगा?",
+      "options": [
+        "6",
+        "12",
+        "18",
+        "5"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0041",
+      "subject": "Arithmetic",
+      "text": "What is 3/5 of 10? / 10 का 3/5 भाग कितना होगा?",
+      "options": [
+        "5",
+        "8",
+        "6",
+        "10"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0042",
+      "subject": "Arithmetic",
+      "text": "What is 2/6 of 18? / 18 का 2/6 भाग कितना होगा?",
+      "options": [
+        "5",
+        "12",
+        "6",
+        "9"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0043",
+      "subject": "Arithmetic",
+      "text": "What is 1/7 of 28? / 28 का 1/7 भाग कितना होगा?",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "12"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0044",
+      "subject": "Arithmetic",
+      "text": "What is 7/8 of 40? / 40 का 7/8 भाग कितना होगा?",
+      "options": [
+        "40",
+        "45",
+        "35",
+        "34"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0045",
+      "subject": "Arithmetic",
+      "text": "What is 7/9 of 54? / 54 का 7/9 भाग कितना होगा?",
+      "options": [
+        "54",
+        "41",
+        "42",
+        "48"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0046",
+      "subject": "Arithmetic",
+      "text": "What is 7/10 of 20? / 20 का 7/10 भाग कितना होगा?",
+      "options": [
+        "14",
+        "13",
+        "18",
+        "16"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0047",
+      "subject": "Arithmetic",
+      "text": "What is 1/3 of 9? / 9 का 1/3 भाग कितना होगा?",
+      "options": [
+        "2",
+        "6",
+        "3",
+        "9"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0048",
+      "subject": "Arithmetic",
+      "text": "What is 3/4 of 16? / 16 का 3/4 भाग कितना होगा?",
+      "options": [
+        "16",
+        "20",
+        "12",
+        "11"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0049",
+      "subject": "Arithmetic",
+      "text": "What is 3/5 of 25? / 25 का 3/5 भाग कितना होगा?",
+      "options": [
+        "20",
+        "25",
+        "15",
+        "14"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0050",
+      "subject": "Arithmetic",
+      "text": "What is 5/6 of 36? / 36 का 5/6 भाग कितना होगा?",
+      "options": [
+        "36",
+        "42",
+        "30",
+        "29"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0051",
+      "subject": "Arithmetic",
+      "text": "What is 3/7 of 14? / 14 का 3/7 भाग कितना होगा?",
+      "options": [
+        "6",
+        "10",
+        "5",
+        "8"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0052",
+      "subject": "Arithmetic",
+      "text": "What is 1/8 of 24? / 24 का 1/8 भाग कितना होगा?",
+      "options": [
+        "9",
+        "6",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0053",
+      "subject": "Arithmetic",
+      "text": "What is 7/9 of 36? / 36 का 7/9 भाग कितना होगा?",
+      "options": [
+        "32",
+        "36",
+        "27",
+        "28"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0054",
+      "subject": "Arithmetic",
+      "text": "What is 6/10 of 50? / 50 का 6/10 भाग कितना होगा?",
+      "options": [
+        "40",
+        "30",
+        "29",
+        "35"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0055",
+      "subject": "Arithmetic",
+      "text": "What is 1/3 of 18? / 18 का 1/3 भाग कितना होगा?",
+      "options": [
+        "5",
+        "18",
+        "12",
+        "6"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0056",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹12.25. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹12.25 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹24.50",
+        "₹24.00",
+        "₹25.50",
+        "₹26.50"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0057",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹15.35. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹15.35 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹30.70",
+        "₹32.70",
+        "₹31.70",
+        "₹30.20"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0058",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹18.45. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹18.45 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹37.90",
+        "₹36.90",
+        "₹36.40",
+        "₹38.90"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0059",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹21.55. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹21.55 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹44.10",
+        "₹45.10",
+        "₹43.10",
+        "₹42.60"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0060",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹24.25. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹24.25 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹48.50",
+        "₹48.00",
+        "₹50.50",
+        "₹49.50"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0061",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹27.35. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹27.35 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹56.70",
+        "₹54.20",
+        "₹54.70",
+        "₹55.70"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0062",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹30.45. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹30.45 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹62.90",
+        "₹60.90",
+        "₹60.40",
+        "₹61.90"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0063",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹33.55. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹33.55 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹68.10",
+        "₹67.10",
+        "₹69.10",
+        "₹66.60"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0064",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹36.25. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹36.25 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹74.50",
+        "₹73.50",
+        "₹72.50",
+        "₹72.00"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0065",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹39.35. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹39.35 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹78.20",
+        "₹79.70",
+        "₹78.70",
+        "₹80.70"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0066",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹42.45. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹42.45 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹84.90",
+        "₹85.90",
+        "₹84.40",
+        "₹86.90"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0067",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹45.55. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹45.55 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹92.10",
+        "₹91.10",
+        "₹90.60",
+        "₹93.10"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0068",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹48.25. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹48.25 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹96.00",
+        "₹96.50",
+        "₹98.50",
+        "₹97.50"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0069",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹51.35. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹51.35 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹104.70",
+        "₹103.70",
+        "₹102.20",
+        "₹102.70"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0070",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹54.45. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹54.45 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹110.90",
+        "₹108.90",
+        "₹109.90",
+        "₹108.40"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0071",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹57.55. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹57.55 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹115.10",
+        "₹116.10",
+        "₹117.10",
+        "₹114.60"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0072",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹60.25. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹60.25 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹121.50",
+        "₹120.50",
+        "₹122.50",
+        "₹120.00"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0073",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹63.35. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹63.35 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹126.70",
+        "₹126.20",
+        "₹128.70",
+        "₹127.70"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0074",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹66.45. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹66.45 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹132.90",
+        "₹132.40",
+        "₹133.90",
+        "₹134.90"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0075",
+      "subject": "Arithmetic",
+      "text": "A notebook costs ₹69.55. What is the cost of 2 notebooks? / एक कॉपी की कीमत ₹69.55 है। ऐसी 2 कॉपियों की कीमत कितनी होगी?",
+      "options": [
+        "₹139.10",
+        "₹141.10",
+        "₹140.10",
+        "₹138.60"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0076",
+      "subject": "Arithmetic",
+      "text": "What is the LCM of 6 and 4? / What is the LCM of 6 and 4?",
+      "options": [
+        "12",
+        "11",
+        "14",
+        "13"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0077",
+      "subject": "Arithmetic",
+      "text": "What is the HCF of 8 and 6? / What is the HCF of 8 and 6?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0078",
+      "subject": "Arithmetic",
+      "text": "Which number is the third multiple of 10? / Which number is the third multiple of 10?",
+      "options": [
+        "31",
+        "32",
+        "29",
+        "30"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0079",
+      "subject": "Arithmetic",
+      "text": "Which of these is a factor of 120? / Which of these is a factor of 120?",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "11"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0080",
+      "subject": "Arithmetic",
+      "text": "What is the LCM of 14 and 12? / What is the LCM of 14 and 12?",
+      "options": [
+        "86",
+        "84",
+        "85",
+        "83"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0081",
+      "subject": "Arithmetic",
+      "text": "What is the HCF of 16 and 14? / What is the HCF of 16 and 14?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0082",
+      "subject": "Arithmetic",
+      "text": "Which number is the third multiple of 18? / Which number is the third multiple of 18?",
+      "options": [
+        "56",
+        "55",
+        "54",
+        "53"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0083",
+      "subject": "Arithmetic",
+      "text": "Which of these is a factor of 80? / Which of these is a factor of 80?",
+      "options": [
+        "22",
+        "20",
+        "21",
+        "19"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0084",
+      "subject": "Arithmetic",
+      "text": "What is the LCM of 22 and 6? / What is the LCM of 22 and 6?",
+      "options": [
+        "68",
+        "67",
+        "65",
+        "66"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0085",
+      "subject": "Arithmetic",
+      "text": "What is the HCF of 24 and 8? / What is the HCF of 24 and 8?",
+      "options": [
+        "10",
+        "9",
+        "8",
+        "7"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0086",
+      "subject": "Arithmetic",
+      "text": "Which number is the third multiple of 26? / Which number is the third multiple of 26?",
+      "options": [
+        "78",
+        "79",
+        "77",
+        "80"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0087",
+      "subject": "Arithmetic",
+      "text": "Which of these is a factor of 336? / Which of these is a factor of 336?",
+      "options": [
+        "30",
+        "27",
+        "28",
+        "29"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0088",
+      "subject": "Arithmetic",
+      "text": "What is the LCM of 30 and 14? / What is the LCM of 30 and 14?",
+      "options": [
+        "209",
+        "210",
+        "211",
+        "212"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0089",
+      "subject": "Arithmetic",
+      "text": "What is the HCF of 32 and 16? / What is the HCF of 32 and 16?",
+      "options": [
+        "18",
+        "17",
+        "15",
+        "16"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0090",
+      "subject": "Arithmetic",
+      "text": "Which number is the third multiple of 34? / Which number is the third multiple of 34?",
+      "options": [
+        "103",
+        "104",
+        "101",
+        "102"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0091",
+      "subject": "Arithmetic",
+      "text": "Which of these is a factor of 216? / Which of these is a factor of 216?",
+      "options": [
+        "36",
+        "38",
+        "35",
+        "37"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0092",
+      "subject": "Arithmetic",
+      "text": "What is the LCM of 38 and 8? / What is the LCM of 38 and 8?",
+      "options": [
+        "153",
+        "152",
+        "154",
+        "151"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0093",
+      "subject": "Arithmetic",
+      "text": "What is the HCF of 40 and 10? / What is the HCF of 40 and 10?",
+      "options": [
+        "12",
+        "11",
+        "10",
+        "9"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0094",
+      "subject": "Arithmetic",
+      "text": "Which number is the third multiple of 42? / Which number is the third multiple of 42?",
+      "options": [
+        "126",
+        "125",
+        "128",
+        "127"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0095",
+      "subject": "Arithmetic",
+      "text": "Which of these is a factor of 616? / Which of these is a factor of 616?",
+      "options": [
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0096",
+      "subject": "Arithmetic",
+      "text": "Convert 2 km into metres. / 2 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "200 m",
+        "2000 m",
+        "2100 m",
+        "20000 m"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0097",
+      "subject": "Arithmetic",
+      "text": "Convert 3 km into metres. / 3 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "3100 m",
+        "30000 m",
+        "300 m",
+        "3000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0098",
+      "subject": "Arithmetic",
+      "text": "Convert 4 km into metres. / 4 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "400 m",
+        "4000 m",
+        "4100 m",
+        "40000 m"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0099",
+      "subject": "Arithmetic",
+      "text": "Convert 5 km into metres. / 5 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "5000 m",
+        "5100 m",
+        "500 m",
+        "50000 m"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0100",
+      "subject": "Arithmetic",
+      "text": "Convert 6 km into metres. / 6 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "6100 m",
+        "6000 m",
+        "60000 m",
+        "600 m"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0101",
+      "subject": "Arithmetic",
+      "text": "Convert 7 km into metres. / 7 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "7100 m",
+        "70000 m",
+        "700 m",
+        "7000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0102",
+      "subject": "Arithmetic",
+      "text": "Convert 8 km into metres. / 8 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "800 m",
+        "8100 m",
+        "8000 m",
+        "80000 m"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0103",
+      "subject": "Arithmetic",
+      "text": "Convert 9 km into metres. / 9 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "900 m",
+        "90000 m",
+        "9000 m",
+        "9100 m"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0104",
+      "subject": "Arithmetic",
+      "text": "Convert 10 km into metres. / 10 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "100000 m",
+        "10100 m",
+        "1000 m",
+        "10000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0105",
+      "subject": "Arithmetic",
+      "text": "Convert 11 km into metres. / 11 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "110000 m",
+        "1100 m",
+        "11100 m",
+        "11000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0106",
+      "subject": "Arithmetic",
+      "text": "Convert 12 km into metres. / 12 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "12100 m",
+        "120000 m",
+        "12000 m",
+        "1200 m"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0107",
+      "subject": "Arithmetic",
+      "text": "Convert 13 km into metres. / 13 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "13100 m",
+        "130000 m",
+        "1300 m",
+        "13000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0108",
+      "subject": "Arithmetic",
+      "text": "Convert 14 km into metres. / 14 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "1400 m",
+        "14100 m",
+        "140000 m",
+        "14000 m"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0109",
+      "subject": "Arithmetic",
+      "text": "Convert 15 km into metres. / 15 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "150000 m",
+        "15100 m",
+        "15000 m",
+        "1500 m"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0110",
+      "subject": "Arithmetic",
+      "text": "Convert 16 km into metres. / 16 किलोमीटर को मीटर में बदलिए।",
+      "options": [
+        "1600 m",
+        "160000 m",
+        "16000 m",
+        "16100 m"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0111",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 5 cm and breadth 3 cm. / 5 सेमी लंबाई और 3 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "14 cm",
+        "18 cm",
+        "20 cm",
+        "16 cm"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0112",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 6 cm and breadth 4 cm. / 6 सेमी लंबाई और 4 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "28 cm²",
+        "24 cm²",
+        "22 cm²",
+        "26 cm²"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0113",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 7 cm and breadth 5 cm. / 7 सेमी लंबाई और 5 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "28 cm",
+        "24 cm",
+        "26 cm",
+        "22 cm"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0114",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 8 cm and breadth 6 cm. / 8 सेमी लंबाई और 6 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "52 cm²",
+        "48 cm²",
+        "50 cm²",
+        "46 cm²"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0115",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 9 cm and breadth 7 cm. / 9 सेमी लंबाई और 7 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "32 cm",
+        "34 cm",
+        "30 cm",
+        "36 cm"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0116",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 10 cm and breadth 8 cm. / 10 सेमी लंबाई और 8 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "84 cm²",
+        "78 cm²",
+        "82 cm²",
+        "80 cm²"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0117",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 11 cm and breadth 3 cm. / 11 सेमी लंबाई और 3 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "28 cm",
+        "26 cm",
+        "30 cm",
+        "32 cm"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0118",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 12 cm and breadth 4 cm. / 12 सेमी लंबाई और 4 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "48 cm²",
+        "52 cm²",
+        "46 cm²",
+        "50 cm²"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0119",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 13 cm and breadth 5 cm. / 13 सेमी लंबाई और 5 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "34 cm",
+        "40 cm",
+        "38 cm",
+        "36 cm"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0120",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 14 cm and breadth 6 cm. / 14 सेमी लंबाई और 6 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "82 cm²",
+        "84 cm²",
+        "88 cm²",
+        "86 cm²"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0121",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 15 cm and breadth 7 cm. / 15 सेमी लंबाई और 7 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "48 cm",
+        "44 cm",
+        "46 cm",
+        "42 cm"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0122",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 16 cm and breadth 8 cm. / 16 सेमी लंबाई और 8 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "132 cm²",
+        "128 cm²",
+        "130 cm²",
+        "126 cm²"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0123",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 17 cm and breadth 3 cm. / 17 सेमी लंबाई और 3 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "40 cm",
+        "42 cm",
+        "38 cm",
+        "44 cm"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0124",
+      "subject": "Arithmetic",
+      "text": "Find the area of a rectangle of length 18 cm and breadth 4 cm. / 18 सेमी लंबाई और 4 सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "72 cm²",
+        "76 cm²",
+        "74 cm²",
+        "70 cm²"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0125",
+      "subject": "Arithmetic",
+      "text": "Find the perimeter of a rectangle of length 19 cm and breadth 5 cm. / 19 सेमी लंबाई और 5 सेमी चौड़ाई वाले आयत का परिमाप ज्ञात कीजिए।",
+      "options": [
+        "52 cm",
+        "50 cm",
+        "46 cm",
+        "48 cm"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0126",
+      "subject": "Arithmetic",
+      "text": "There are 8 boxes with 4 pencils in each. How many pencils are there? / 8 डिब्बों में प्रत्येक में 4 पेंसिल हैं। कुल कितनी पेंसिल हैं?",
+      "options": [
+        "42",
+        "22",
+        "32",
+        "52"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0127",
+      "subject": "Arithmetic",
+      "text": "₹130 is shared equally among 5 children. How much does each get? / ₹130 को 5 बच्चों में बराबर बाँटा गया। प्रत्येक को कितने रुपये मिलेंगे?",
+      "options": [
+        "46",
+        "26",
+        "36",
+        "16"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0128",
+      "subject": "Arithmetic",
+      "text": "A bus travels at 34 km per hour for 4 hours. Find the distance. / एक बस 34 किमी प्रति घंटे की गति से 4 घंटे चलती है। दूरी ज्ञात कीजिए।",
+      "options": [
+        "146",
+        "156",
+        "136",
+        "126"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0129",
+      "subject": "Arithmetic",
+      "text": "There are 11 boxes with 7 pencils in each. How many pencils are there? / 11 डिब्बों में प्रत्येक में 7 पेंसिल हैं। कुल कितनी पेंसिल हैं?",
+      "options": [
+        "97",
+        "77",
+        "67",
+        "87"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0130",
+      "subject": "Arithmetic",
+      "text": "₹160 is shared equally among 8 children. How much does each get? / ₹160 को 8 बच्चों में बराबर बाँटा गया। प्रत्येक को कितने रुपये मिलेंगे?",
+      "options": [
+        "10",
+        "40",
+        "30",
+        "20"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0131",
+      "subject": "Arithmetic",
+      "text": "A bus travels at 40 km per hour for 3 hours. Find the distance. / एक बस 40 किमी प्रति घंटे की गति से 3 घंटे चलती है। दूरी ज्ञात कीजिए।",
+      "options": [
+        "140",
+        "120",
+        "130",
+        "110"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0132",
+      "subject": "Arithmetic",
+      "text": "There are 14 boxes with 5 pencils in each. How many pencils are there? / 14 डिब्बों में प्रत्येक में 5 पेंसिल हैं। कुल कितनी पेंसिल हैं?",
+      "options": [
+        "60",
+        "70",
+        "90",
+        "80"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0133",
+      "subject": "Arithmetic",
+      "text": "₹190 is shared equally among 6 children. How much does each get? / ₹190 को 6 बच्चों में बराबर बाँटा गया। प्रत्येक को कितने रुपये मिलेंगे?",
+      "options": [
+        "51",
+        "31",
+        "21",
+        "41"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0134",
+      "subject": "Arithmetic",
+      "text": "A bus travels at 46 km per hour for 2 hours. Find the distance. / एक बस 46 किमी प्रति घंटे की गति से 2 घंटे चलती है। दूरी ज्ञात कीजिए।",
+      "options": [
+        "82",
+        "102",
+        "92",
+        "112"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0135",
+      "subject": "Arithmetic",
+      "text": "There are 17 boxes with 8 pencils in each. How many pencils are there? / 17 डिब्बों में प्रत्येक में 8 पेंसिल हैं। कुल कितनी पेंसिल हैं?",
+      "options": [
+        "136",
+        "156",
+        "126",
+        "146"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0136",
+      "subject": "Arithmetic",
+      "text": "₹220 is shared equally among 4 children. How much does each get? / ₹220 को 4 बच्चों में बराबर बाँटा गया। प्रत्येक को कितने रुपये मिलेंगे?",
+      "options": [
+        "75",
+        "65",
+        "45",
+        "55"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0137",
+      "subject": "Arithmetic",
+      "text": "A bus travels at 52 km per hour for 5 hours. Find the distance. / एक बस 52 किमी प्रति घंटे की गति से 5 घंटे चलती है। दूरी ज्ञात कीजिए।",
+      "options": [
+        "250",
+        "260",
+        "280",
+        "270"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0138",
+      "subject": "Arithmetic",
+      "text": "There are 20 boxes with 6 pencils in each. How many pencils are there? / 20 डिब्बों में प्रत्येक में 6 पेंसिल हैं। कुल कितनी पेंसिल हैं?",
+      "options": [
+        "110",
+        "120",
+        "140",
+        "130"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0139",
+      "subject": "Arithmetic",
+      "text": "₹250 is shared equally among 7 children. How much does each get? / ₹250 को 7 बच्चों में बराबर बाँटा गया। प्रत्येक को कितने रुपये मिलेंगे?",
+      "options": [
+        "45",
+        "35",
+        "25",
+        "55"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0140",
+      "subject": "Arithmetic",
+      "text": "A bus travels at 58 km per hour for 4 hours. Find the distance. / एक बस 58 किमी प्रति घंटे की गति से 4 घंटे चलती है। दूरी ज्ञात कीजिए।",
+      "options": [
+        "222",
+        "242",
+        "252",
+        "232"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0141",
+      "subject": "Arithmetic",
+      "text": "Find 10% of 100. / 100 का 10% ज्ञात कीजिए।",
+      "options": [
+        "20",
+        "5",
+        "10",
+        "15"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0142",
+      "subject": "Arithmetic",
+      "text": "Divide 39 in the ratio 1:2. What is the smaller share? / 39 को 1:2 के अनुपात में बाँटने पर छोटा भाग कितना होगा?",
+      "options": [
+        "18",
+        "23",
+        "8",
+        "13"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0143",
+      "subject": "Arithmetic",
+      "text": "Find 30% of 120. / 120 का 30% ज्ञात कीजिए।",
+      "options": [
+        "46",
+        "41",
+        "31",
+        "36"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0144",
+      "subject": "Arithmetic",
+      "text": "Divide 75 in the ratio 1:4. What is the smaller share? / 75 को 1:4 के अनुपात में बाँटने पर छोटा भाग कितना होगा?",
+      "options": [
+        "20",
+        "10",
+        "25",
+        "15"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0145",
+      "subject": "Arithmetic",
+      "text": "Find 50% of 140. / 140 का 50% ज्ञात कीजिए।",
+      "options": [
+        "75",
+        "80",
+        "65",
+        "70"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0146",
+      "subject": "Arithmetic",
+      "text": "Divide 51 in the ratio 1:2. What is the smaller share? / 51 को 1:2 के अनुपात में बाँटने पर छोटा भाग कितना होगा?",
+      "options": [
+        "17",
+        "27",
+        "22",
+        "12"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0147",
+      "subject": "Arithmetic",
+      "text": "Find 20% of 160. / 160 का 20% ज्ञात कीजिए।",
+      "options": [
+        "32",
+        "37",
+        "27",
+        "42"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0148",
+      "subject": "Arithmetic",
+      "text": "Divide 95 in the ratio 1:4. What is the smaller share? / 95 को 1:4 के अनुपात में बाँटने पर छोटा भाग कितना होगा?",
+      "options": [
+        "24",
+        "29",
+        "19",
+        "14"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0149",
+      "subject": "Arithmetic",
+      "text": "Find 40% of 180. / 180 का 40% ज्ञात कीजिए।",
+      "options": [
+        "77",
+        "82",
+        "72",
+        "67"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0150",
+      "subject": "Arithmetic",
+      "text": "Divide 63 in the ratio 1:2. What is the smaller share? / 63 को 1:2 के अनुपात में बाँटने पर छोटा भाग कितना होगा?",
+      "options": [
+        "21",
+        "26",
+        "31",
+        "16"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0151",
+      "subject": "Language",
+      "text": "Passage 1: When does Rina visit the library? / गद्यांश 1: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0152",
+      "subject": "Language",
+      "text": "Passage 1: What does she borrow? / गद्यांश 1: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0153",
+      "subject": "Language",
+      "text": "Passage 1: Who arranges books on shelves? / गद्यांश 1: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0154",
+      "subject": "Language",
+      "text": "Passage 1: How long does Rina read? / गद्यांश 1: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0155",
+      "subject": "Language",
+      "text": "Passage 1: Choose the best title. / गद्यांश 1: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0156",
+      "subject": "Language",
+      "text": "Passage 2: What does the farmer use to loosen soil? / गद्यांश 2: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0157",
+      "subject": "Language",
+      "text": "Passage 2: What does he add to the soil? / गद्यांश 2: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0158",
+      "subject": "Language",
+      "text": "Passage 2: What is done after sowing? / गद्यांश 2: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0159",
+      "subject": "Language",
+      "text": "Passage 2: Why are weeds removed? / गद्यांश 2: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0160",
+      "subject": "Language",
+      "text": "Passage 2: Choose the best title. / गद्यांश 2: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0161",
+      "subject": "Language",
+      "text": "Passage 3: Where did Meena find the bird? / गद्यांश 3: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0162",
+      "subject": "Language",
+      "text": "Passage 3: What did she give the bird? / गद्यांश 3: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0163",
+      "subject": "Language",
+      "text": "Passage 3: Whom did her father contact? / गद्यांश 3: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0164",
+      "subject": "Language",
+      "text": "Passage 3: When was the bird released? / गद्यांश 3: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0165",
+      "subject": "Language",
+      "text": "Passage 3: What quality did Meena show? / गद्यांश 3: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0166",
+      "subject": "Language",
+      "text": "Passage 4: When does Rina visit the library? / गद्यांश 4: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0167",
+      "subject": "Language",
+      "text": "Passage 4: What does she borrow? / गद्यांश 4: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0168",
+      "subject": "Language",
+      "text": "Passage 4: Who arranges books on shelves? / गद्यांश 4: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0169",
+      "subject": "Language",
+      "text": "Passage 4: How long does Rina read? / गद्यांश 4: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0170",
+      "subject": "Language",
+      "text": "Passage 4: Choose the best title. / गद्यांश 4: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0171",
+      "subject": "Language",
+      "text": "Passage 5: What does the farmer use to loosen soil? / गद्यांश 5: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0172",
+      "subject": "Language",
+      "text": "Passage 5: What does he add to the soil? / गद्यांश 5: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0173",
+      "subject": "Language",
+      "text": "Passage 5: What is done after sowing? / गद्यांश 5: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0174",
+      "subject": "Language",
+      "text": "Passage 5: Why are weeds removed? / गद्यांश 5: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0175",
+      "subject": "Language",
+      "text": "Passage 5: Choose the best title. / गद्यांश 5: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0176",
+      "subject": "Language",
+      "text": "Passage 6: Where did Meena find the bird? / गद्यांश 6: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0177",
+      "subject": "Language",
+      "text": "Passage 6: What did she give the bird? / गद्यांश 6: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0178",
+      "subject": "Language",
+      "text": "Passage 6: Whom did her father contact? / गद्यांश 6: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0179",
+      "subject": "Language",
+      "text": "Passage 6: When was the bird released? / गद्यांश 6: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0180",
+      "subject": "Language",
+      "text": "Passage 6: What quality did Meena show? / गद्यांश 6: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0181",
+      "subject": "Language",
+      "text": "Passage 7: When does Rina visit the library? / गद्यांश 7: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0182",
+      "subject": "Language",
+      "text": "Passage 7: What does she borrow? / गद्यांश 7: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0183",
+      "subject": "Language",
+      "text": "Passage 7: Who arranges books on shelves? / गद्यांश 7: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0184",
+      "subject": "Language",
+      "text": "Passage 7: How long does Rina read? / गद्यांश 7: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0185",
+      "subject": "Language",
+      "text": "Passage 7: Choose the best title. / गद्यांश 7: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0186",
+      "subject": "Language",
+      "text": "Passage 8: What does the farmer use to loosen soil? / गद्यांश 8: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0187",
+      "subject": "Language",
+      "text": "Passage 8: What does he add to the soil? / गद्यांश 8: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0188",
+      "subject": "Language",
+      "text": "Passage 8: What is done after sowing? / गद्यांश 8: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0189",
+      "subject": "Language",
+      "text": "Passage 8: Why are weeds removed? / गद्यांश 8: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0190",
+      "subject": "Language",
+      "text": "Passage 8: Choose the best title. / गद्यांश 8: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0191",
+      "subject": "Language",
+      "text": "Passage 9: Where did Meena find the bird? / गद्यांश 9: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0192",
+      "subject": "Language",
+      "text": "Passage 9: What did she give the bird? / गद्यांश 9: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0193",
+      "subject": "Language",
+      "text": "Passage 9: Whom did her father contact? / गद्यांश 9: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0194",
+      "subject": "Language",
+      "text": "Passage 9: When was the bird released? / गद्यांश 9: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0195",
+      "subject": "Language",
+      "text": "Passage 9: What quality did Meena show? / गद्यांश 9: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0196",
+      "subject": "Language",
+      "text": "Passage 10: When does Rina visit the library? / गद्यांश 10: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0197",
+      "subject": "Language",
+      "text": "Passage 10: What does she borrow? / गद्यांश 10: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0198",
+      "subject": "Language",
+      "text": "Passage 10: Who arranges books on shelves? / गद्यांश 10: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0199",
+      "subject": "Language",
+      "text": "Passage 10: How long does Rina read? / गद्यांश 10: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0200",
+      "subject": "Language",
+      "text": "Passage 10: Choose the best title. / गद्यांश 10: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0201",
+      "subject": "Language",
+      "text": "Passage 11: What does the farmer use to loosen soil? / गद्यांश 11: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0202",
+      "subject": "Language",
+      "text": "Passage 11: What does he add to the soil? / गद्यांश 11: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0203",
+      "subject": "Language",
+      "text": "Passage 11: What is done after sowing? / गद्यांश 11: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0204",
+      "subject": "Language",
+      "text": "Passage 11: Why are weeds removed? / गद्यांश 11: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0205",
+      "subject": "Language",
+      "text": "Passage 11: Choose the best title. / गद्यांश 11: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0206",
+      "subject": "Language",
+      "text": "Passage 12: Where did Meena find the bird? / गद्यांश 12: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0207",
+      "subject": "Language",
+      "text": "Passage 12: What did she give the bird? / गद्यांश 12: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0208",
+      "subject": "Language",
+      "text": "Passage 12: Whom did her father contact? / गद्यांश 12: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0209",
+      "subject": "Language",
+      "text": "Passage 12: When was the bird released? / गद्यांश 12: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0210",
+      "subject": "Language",
+      "text": "Passage 12: What quality did Meena show? / गद्यांश 12: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0211",
+      "subject": "Language",
+      "text": "Passage 13: When does Rina visit the library? / गद्यांश 13: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0212",
+      "subject": "Language",
+      "text": "Passage 13: What does she borrow? / गद्यांश 13: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0213",
+      "subject": "Language",
+      "text": "Passage 13: Who arranges books on shelves? / गद्यांश 13: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0214",
+      "subject": "Language",
+      "text": "Passage 13: How long does Rina read? / गद्यांश 13: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0215",
+      "subject": "Language",
+      "text": "Passage 13: Choose the best title. / गद्यांश 13: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0216",
+      "subject": "Language",
+      "text": "Passage 14: What does the farmer use to loosen soil? / गद्यांश 14: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0217",
+      "subject": "Language",
+      "text": "Passage 14: What does he add to the soil? / गद्यांश 14: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0218",
+      "subject": "Language",
+      "text": "Passage 14: What is done after sowing? / गद्यांश 14: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0219",
+      "subject": "Language",
+      "text": "Passage 14: Why are weeds removed? / गद्यांश 14: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0220",
+      "subject": "Language",
+      "text": "Passage 14: Choose the best title. / गद्यांश 14: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0221",
+      "subject": "Language",
+      "text": "Passage 15: Where did Meena find the bird? / गद्यांश 15: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0222",
+      "subject": "Language",
+      "text": "Passage 15: What did she give the bird? / गद्यांश 15: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0223",
+      "subject": "Language",
+      "text": "Passage 15: Whom did her father contact? / गद्यांश 15: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0224",
+      "subject": "Language",
+      "text": "Passage 15: When was the bird released? / गद्यांश 15: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0225",
+      "subject": "Language",
+      "text": "Passage 15: What quality did Meena show? / गद्यांश 15: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0226",
+      "subject": "Language",
+      "text": "Synonym of 'brave' is: / ‘Brave’ का समानार्थी शब्द है:",
+      "options": [
+        "Afraid / Afraid",
+        "Lazy / Lazy",
+        "Courageous / Courageous",
+        "Weak / Weak"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0227",
+      "subject": "Language",
+      "text": "Antonym of 'ancient' is: / ‘Ancient’ का विलोम है:",
+      "options": [
+        "Modern / Modern",
+        "Old / Old",
+        "Past / Past",
+        "Historic / Historic"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0228",
+      "subject": "Language",
+      "text": "Plural of 'child' is: / ‘Child’ का बहुवचन है:",
+      "options": [
+        "Childs / Childs",
+        "Childrens / Childrens",
+        "Childes / Childes",
+        "Children / Children"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0229",
+      "subject": "Language",
+      "text": "Past tense of 'go' is: / ‘Go’ का भूतकाल है:",
+      "options": [
+        "Going / Going",
+        "Goed / Goed",
+        "Gone / Gone",
+        "Went / Went"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0230",
+      "subject": "Language",
+      "text": "Choose the correctly spelt word: / सही वर्तनी वाला शब्द चुनिए:",
+      "options": [
+        "Beautiful / Beautiful",
+        "Butiful / Butiful",
+        "Beautifull / Beautifull",
+        "Beutiful / Beutiful"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0231",
+      "subject": "Language",
+      "text": "A person who teaches is a: / पढ़ाने वाला व्यक्ति कहलाता है:",
+      "options": [
+        "Teacher / Teacher",
+        "Farmer / Farmer",
+        "Carpenter / Carpenter",
+        "Pilot / Pilot"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0232",
+      "subject": "Language",
+      "text": "Choose the opposite of 'generous': / ‘Generous’ का विलोम चुनिए:",
+      "options": [
+        "Helpful / Helpful",
+        "Kind / Kind",
+        "Giving / Giving",
+        "Stingy / Stingy"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0233",
+      "subject": "Language",
+      "text": "Complete: She ___ to school daily. / वाक्य पूरा करें: She ___ to school daily.",
+      "options": [
+        "going / going",
+        "goes / goes",
+        "go / go",
+        "gone / gone"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0234",
+      "subject": "Language",
+      "text": "Choose the correct article: ___ apple a day. / सही article चुनिए: ___ apple a day.",
+      "options": [
+        "A / A",
+        "The / The",
+        "An / An",
+        "No article / No article"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0235",
+      "subject": "Language",
+      "text": "Identify the noun: 'The bird sings.' / संज्ञा पहचानिए: 'The bird sings.'",
+      "options": [
+        "None / None",
+        "Bird / Bird",
+        "The / The",
+        "Sings / Sings"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0236",
+      "subject": "Language",
+      "text": "Choose the pronoun: 'Ravi is kind. ___ helps others.' / सर्वनाम चुनिए: 'Ravi is kind. ___ helps others.'",
+      "options": [
+        "It / It",
+        "She / She",
+        "They / They",
+        "He / He"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0237",
+      "subject": "Language",
+      "text": "Choose the adjective in: 'A tall tree fell.' / विशेषण पहचानिए: 'A tall tree fell.'",
+      "options": [
+        "Tree / Tree",
+        "Tall / Tall",
+        "Fell / Fell",
+        "A / A"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0238",
+      "subject": "Language",
+      "text": "Choose the correct preposition: The book is ___ the table. / सही संबंधसूचक शब्द चुनिए: The book is ___ the table.",
+      "options": [
+        "from / from",
+        "on / on",
+        "by / by",
+        "at / at"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0239",
+      "subject": "Language",
+      "text": "Choose the correct conjunction: I was tired ___ I finished my work. / सही संयोजक चुनिए: I was tired ___ I finished my work.",
+      "options": [
+        "if / if",
+        "but / but",
+        "because / because",
+        "or / or"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0240",
+      "subject": "Language",
+      "text": "Meaning of 'rapid' is: / ‘Rapid’ का अर्थ है:",
+      "options": [
+        "Slow / Slow",
+        "Quiet / Quiet",
+        "Fast / Fast",
+        "Weak / Weak"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0241",
+      "subject": "Language",
+      "text": "Antonym of 'expand' is: / ‘Expand’ का विलोम है:",
+      "options": [
+        "Increase / Increase",
+        "Enlarge / Enlarge",
+        "Spread / Spread",
+        "Contract / Contract"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0242",
+      "subject": "Language",
+      "text": "Plural of 'mouse' is: / ‘Mouse’ का बहुवचन है:",
+      "options": [
+        "Mices / Mices",
+        "Mice / Mice",
+        "Mouse / Mouse",
+        "Mouses / Mouses"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0243",
+      "subject": "Language",
+      "text": "Past tense of 'teach' is: / ‘Teach’ का भूतकाल है:",
+      "options": [
+        "Teached / Teached",
+        "Teaching / Teaching",
+        "Taught / Taught",
+        "Teaches / Teaches"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0244",
+      "subject": "Language",
+      "text": "Choose the correct spelling: / सही वर्तनी चुनिए:",
+      "options": [
+        "Environment / Environment",
+        "Environmant / Environmant",
+        "Enviroment / Enviroment",
+        "Envirnment / Envirnment"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0245",
+      "subject": "Language",
+      "text": "Complete: They ___ playing cricket. / वाक्य पूरा करें: They ___ playing cricket.",
+      "options": [
+        "are / are",
+        "am / am",
+        "was / was",
+        "is / is"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0246",
+      "subject": "Language",
+      "text": "Choose the correct article: He is ___ honest man. / सही article चुनिए: He is ___ honest man.",
+      "options": [
+        "the / the",
+        "no article / no article",
+        "a / a",
+        "an / an"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0247",
+      "subject": "Language",
+      "text": "Identify the verb: 'Birds fly high.' / क्रिया पहचानिए: 'Birds fly high.'",
+      "options": [
+        "Fly / Fly",
+        "None / None",
+        "Birds / Birds",
+        "High / High"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0248",
+      "subject": "Language",
+      "text": "Choose the correct pronoun: This pen belongs to Riya. It is ___. / सही सर्वनाम चुनिए: This pen belongs to Riya. It is ___.",
+      "options": [
+        "theirs / theirs",
+        "hers / hers",
+        "ours / ours",
+        "his / his"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0249",
+      "subject": "Language",
+      "text": "Choose the comparative form of 'good': / ‘Good’ की comparative degree है:",
+      "options": [
+        "Best / Best",
+        "Gooder / Gooder",
+        "More good / More good",
+        "Better / Better"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0250",
+      "subject": "Language",
+      "text": "Choose the superlative form of 'small': / ‘Small’ की superlative degree है:",
+      "options": [
+        "Smaller / Smaller",
+        "Smallest / Smallest",
+        "More small / More small",
+        "Most smaller / Most smaller"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0251",
+      "subject": "Language",
+      "text": "Choose the correctly punctuated sentence: / सही विराम-चिह्न वाला वाक्य चुनिए:",
+      "options": [
+        "Where are you. / Where are you.",
+        "Where are you! / Where are you!",
+        "Where, are you / Where, are you",
+        "Where are you? / Where are you?"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0252",
+      "subject": "Language",
+      "text": "Choose the opposite of 'victory': / ‘Victory’ का विलोम है:",
+      "options": [
+        "Defeat / Defeat",
+        "Win / Win",
+        "Triumph / Triumph",
+        "Success / Success"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0253",
+      "subject": "Language",
+      "text": "Meaning of 'assist' is: / ‘Assist’ का अर्थ है:",
+      "options": [
+        "Stop / Stop",
+        "Help / Help",
+        "Forget / Forget",
+        "Harm / Harm"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0254",
+      "subject": "Language",
+      "text": "Choose the correct verb: The sun ___ in the east. / सही क्रिया चुनिए: The sun ___ in the east.",
+      "options": [
+        "rises / rises",
+        "rise / rise",
+        "rising / rising",
+        "rose / rose"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0255",
+      "subject": "Language",
+      "text": "Choose the correct plural of 'leaf': / ‘Leaf’ का बहुवचन है:",
+      "options": [
+        "Leafes / Leafes",
+        "Leaves / Leaves",
+        "Leafs / Leafs",
+        "Leavs / Leavs"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0256",
+      "subject": "Language",
+      "text": "Which word is an adverb in 'He runs quickly.'? / ‘He runs quickly.’ में क्रिया-विशेषण कौन-सा है?",
+      "options": [
+        "None / None",
+        "He / He",
+        "Runs / Runs",
+        "Quickly / Quickly"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0257",
+      "subject": "Language",
+      "text": "Choose the synonym of 'silent': / ‘Silent’ का समानार्थी है:",
+      "options": [
+        "Noisy / Noisy",
+        "Busy / Busy",
+        "Loud / Loud",
+        "Quiet / Quiet"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0258",
+      "subject": "Language",
+      "text": "Choose the antonym of 'borrow': / ‘Borrow’ का विलोम है:",
+      "options": [
+        "Take / Take",
+        "Get / Get",
+        "Keep / Keep",
+        "Lend / Lend"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0259",
+      "subject": "Language",
+      "text": "Complete: Neither Ram nor Shyam ___ absent. / वाक्य पूरा करें: Neither Ram nor Shyam ___ absent.",
+      "options": [
+        "am / am",
+        "are / are",
+        "is / is",
+        "be / be"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0260",
+      "subject": "Language",
+      "text": "‘सूर्य’ का पर्यायवाची शब्द कौन-सा है? / ‘सूर्य’ का पर्यायवाची शब्द कौन-सा है?",
+      "options": [
+        "रात्रि / रात्रि",
+        "रवि / रवि",
+        "पवन / पवन",
+        "जल / जल"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0261",
+      "subject": "Language",
+      "text": "‘अंधकार’ का विलोम शब्द है— / ‘अंधकार’ का विलोम शब्द है—",
+      "options": [
+        "रात / रात",
+        "प्रकाश / प्रकाश",
+        "काला / काला",
+        "छाया / छाया"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0262",
+      "subject": "Language",
+      "text": "‘लड़का’ का बहुवचन है— / ‘लड़का’ का बहुवचन है—",
+      "options": [
+        "लड़की / लड़की",
+        "लड़के / लड़के",
+        "लड़का / लड़का",
+        "लड़कों / लड़कों"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0263",
+      "subject": "Language",
+      "text": "‘सुंदर’ शब्द का विलोम है— / ‘सुंदर’ शब्द का विलोम है—",
+      "options": [
+        "कुरूप / कुरूप",
+        "मनोहर / मनोहर",
+        "अच्छा / अच्छा",
+        "सुहावना / सुहावना"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0264",
+      "subject": "Language",
+      "text": "‘पुस्तक’ का समानार्थी शब्द है— / ‘पुस्तक’ का समानार्थी शब्द है—",
+      "options": [
+        "कलम / कलम",
+        "कागज / कागज",
+        "विद्यालय / विद्यालय",
+        "किताब / किताब"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0265",
+      "subject": "Language",
+      "text": "‘जो पढ़ाता है’ उसे कहते हैं— / ‘जो पढ़ाता है’ उसे कहते हैं—",
+      "options": [
+        "किसान / किसान",
+        "चिकित्सक / चिकित्सक",
+        "शिक्षक / शिक्षक",
+        "सैनिक / सैनिक"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0266",
+      "subject": "Language",
+      "text": "‘नाक कटना’ मुहावरे का अर्थ है— / ‘नाक कटना’ मुहावरे का अर्थ है—",
+      "options": [
+        "डरना / डरना",
+        "बीमार होना / बीमार होना",
+        "अपमान होना / अपमान होना",
+        "खुश होना / खुश होना"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0267",
+      "subject": "Language",
+      "text": "‘आँखों का तारा’ का अर्थ है— / ‘आँखों का तारा’ का अर्थ है—",
+      "options": [
+        "बहुत दूर / बहुत दूर",
+        "बहुत प्रिय / बहुत प्रिय",
+        "बहुत तेज / बहुत तेज",
+        "बहुत दुखी / बहुत दुखी"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0268",
+      "subject": "Language",
+      "text": "‘जल’ का पर्यायवाची है— / ‘जल’ का पर्यायवाची है—",
+      "options": [
+        "अग्नि / अग्नि",
+        "नीर / नीर",
+        "धरती / धरती",
+        "वायु / वायु"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0269",
+      "subject": "Language",
+      "text": "‘दिन’ का विलोम है— / ‘दिन’ का विलोम है—",
+      "options": [
+        "रात / रात",
+        "दोपहर / दोपहर",
+        "सुबह / सुबह",
+        "संध्या / संध्या"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0270",
+      "subject": "Language",
+      "text": "‘गाय’ कौन-सी संज्ञा है? / ‘गाय’ कौन-सी संज्ञा है?",
+      "options": [
+        "भाववाचक / भाववाचक",
+        "व्यक्तिवाचक / व्यक्तिवाचक",
+        "जातिवाचक / जातिवाचक",
+        "द्रव्यवाचक / द्रव्यवाचक"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0271",
+      "subject": "Language",
+      "text": "‘वह खेल रहा है।’ में सर्वनाम है— / ‘वह खेल रहा है।’ में सर्वनाम है—",
+      "options": [
+        "रहा / रहा",
+        "वह / वह",
+        "खेल / खेल",
+        "है / है"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0272",
+      "subject": "Language",
+      "text": "‘मीठा आम’ में विशेषण है— / ‘मीठा आम’ में विशेषण है—",
+      "options": [
+        "आम / आम",
+        "कोई नहीं / कोई नहीं",
+        "मीठा / मीठा",
+        "में / में"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0273",
+      "subject": "Language",
+      "text": "‘बच्चे दौड़ते हैं।’ में क्रिया है— / ‘बच्चे दौड़ते हैं।’ में क्रिया है—",
+      "options": [
+        "बच्चे / बच्चे",
+        "कोई नहीं / कोई नहीं",
+        "दौड़ते हैं / दौड़ते हैं",
+        "हैं / हैं"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0274",
+      "subject": "Language",
+      "text": "‘ईमानदार’ का विलोम है— / ‘ईमानदार’ का विलोम है—",
+      "options": [
+        "निष्ठावान / निष्ठावान",
+        "बेईमान / बेईमान",
+        "साफ / साफ",
+        "सच्चा / सच्चा"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0275",
+      "subject": "Language",
+      "text": "‘कमल’ का पर्यायवाची है— / ‘कमल’ का पर्यायवाची है—",
+      "options": [
+        "पंकज / पंकज",
+        "बादल / बादल",
+        "पर्वत / पर्वत",
+        "सागर / सागर"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0276",
+      "subject": "Language",
+      "text": "‘जो कभी न मरे’ के लिए एक शब्द है— / ‘जो कभी न मरे’ के लिए एक शब्द है—",
+      "options": [
+        "अनाथ / अनाथ",
+        "अज्ञानी / अज्ञानी",
+        "अल्पायु / अल्पायु",
+        "अमर / अमर"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0277",
+      "subject": "Language",
+      "text": "‘दाँत खट्टे करना’ मुहावरे का अर्थ है— / ‘दाँत खट्टे करना’ मुहावरे का अर्थ है—",
+      "options": [
+        "हँसना / हँसना",
+        "बुरी तरह हराना / बुरी तरह हराना",
+        "भोजन करना / भोजन करना",
+        "भाग जाना / भाग जाना"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0278",
+      "subject": "Language",
+      "text": "‘पानी-पानी होना’ का अर्थ है— / ‘पानी-पानी होना’ का अर्थ है—",
+      "options": [
+        "भीग जाना / भीग जाना",
+        "खुश होना / खुश होना",
+        "लज्जित होना / लज्जित होना",
+        "प्यास लगना / प्यास लगना"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0279",
+      "subject": "Language",
+      "text": "‘विद्यालय’ का सही संधि-विच्छेद है— / ‘विद्यालय’ का सही संधि-विच्छेद है—",
+      "options": [
+        "विद्या + लय / विद्या + लय",
+        "विद + यालय / विद + यालय",
+        "विद्या + आलय / विद्या + आलय",
+        "विद्य + आलय / विद्य + आलय"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0280",
+      "subject": "Language",
+      "text": "‘राजपुत्र’ में कौन-सा समास है? / ‘राजपुत्र’ में कौन-सा समास है?",
+      "options": [
+        "तत्पुरुष / तत्पुरुष",
+        "बहुव्रीहि / बहुव्रीहि",
+        "द्वंद्व / द्वंद्व",
+        "अव्ययीभाव / अव्ययीभाव"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0281",
+      "subject": "Language",
+      "text": "‘अनेक’ का विलोम है— / ‘अनेक’ का विलोम है—",
+      "options": [
+        "एक / एक",
+        "कुछ / कुछ",
+        "सभी / सभी",
+        "बहुत / बहुत"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0282",
+      "subject": "Language",
+      "text": "‘पृथ्वी’ का पर्यायवाची है— / ‘पृथ्वी’ का पर्यायवाची है—",
+      "options": [
+        "आकाश / आकाश",
+        "जल / जल",
+        "धरती / धरती",
+        "अग्नि / अग्नि"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0283",
+      "subject": "Language",
+      "text": "‘जो दूसरों का भला करे’ कहलाता है— / ‘जो दूसरों का भला करे’ कहलाता है—",
+      "options": [
+        "क्रोधी / क्रोधी",
+        "आलसी / आलसी",
+        "स्वार्थी / स्वार्थी",
+        "परोपकारी / परोपकारी"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0284",
+      "subject": "Language",
+      "text": "‘हाथ पर हाथ धरे बैठना’ का अर्थ है— / ‘हाथ पर हाथ धरे बैठना’ का अर्थ है—",
+      "options": [
+        "लड़ना / लड़ना",
+        "काम करना / काम करना",
+        "निष्क्रिय बैठना / निष्क्रिय बैठना",
+        "दौड़ना / दौड़ना"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0285",
+      "subject": "Language",
+      "text": "‘नदी’ का बहुवचन है— / ‘नदी’ का बहुवचन है—",
+      "options": [
+        "नदी / नदी",
+        "नदीयों / नदीयों",
+        "नदियाँ / नदियाँ",
+        "नदिया / नदिया"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0286",
+      "subject": "Language",
+      "text": "‘कठिन’ का समानार्थी है— / ‘कठिन’ का समानार्थी है—",
+      "options": [
+        "मृदु / मृदु",
+        "दुष्कर / दुष्कर",
+        "आसान / आसान",
+        "सरल / सरल"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0287",
+      "subject": "Language",
+      "text": "‘लाभ’ का विलोम है— / ‘लाभ’ का विलोम है—",
+      "options": [
+        "प्राप्ति / प्राप्ति",
+        "कमाई / कमाई",
+        "हानि / हानि",
+        "फायदा / फायदा"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0288",
+      "subject": "Language",
+      "text": "‘अग्नि’ का तद्भव शब्द है— / ‘अग्नि’ का तद्भव शब्द है—",
+      "options": [
+        "अगिनि / अगिनि",
+        "आग / आग",
+        "ज्वाला / ज्वाला",
+        "अनल / अनल"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0289",
+      "subject": "Language",
+      "text": "‘जो सब कुछ जानता हो’ कहलाता है— / ‘जो सब कुछ जानता हो’ कहलाता है—",
+      "options": [
+        "विद्यार्थी / विद्यार्थी",
+        "अज्ञानी / अज्ञानी",
+        "अल्पज्ञ / अल्पज्ञ",
+        "सर्वज्ञ / सर्वज्ञ"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0290",
+      "subject": "Language",
+      "text": "‘सज्जन’ का विलोम है— / ‘सज्जन’ का विलोम है—",
+      "options": [
+        "दयालु / दयालु",
+        "दुर्जन / दुर्जन",
+        "भला / भला",
+        "सरल / सरल"
+      ],
+      "answer": 1,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0291",
+      "subject": "Language",
+      "text": "‘वन’ का पर्यायवाची है— / ‘वन’ का पर्यायवाची है—",
+      "options": [
+        "नगर / नगर",
+        "घर / घर",
+        "जंगल / जंगल",
+        "ग्राम / ग्राम"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0292",
+      "subject": "Language",
+      "text": "‘माता-पिता’ में समास है— / ‘माता-पिता’ में समास है—",
+      "options": [
+        "तत्पुरुष / तत्पुरुष",
+        "बहुव्रीहि / बहुव्रीहि",
+        "द्वंद्व / द्वंद्व",
+        "कर्मधारय / कर्मधारय"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0293",
+      "subject": "Language",
+      "text": "‘धीरे-धीरे’ कौन-सा शब्द-भेद है? / ‘धीरे-धीरे’ कौन-सा शब्द-भेद है?",
+      "options": [
+        "क्रिया-विशेषण / क्रिया-विशेषण",
+        "सर्वनाम / सर्वनाम",
+        "संज्ञा / संज्ञा",
+        "विशेषण / विशेषण"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0294",
+      "subject": "Language",
+      "text": "‘सफलता’ का विलोम है— / ‘सफलता’ का विलोम है—",
+      "options": [
+        "लाभ / लाभ",
+        "उन्नति / उन्नति",
+        "विजय / विजय",
+        "असफलता / असफलता"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0295",
+      "subject": "Language",
+      "text": "‘कम बोलने वाला’ कहलाता है— / ‘कम बोलने वाला’ कहलाता है—",
+      "options": [
+        "बकवादी / बकवादी",
+        "वाचाल / वाचाल",
+        "क्रोधी / क्रोधी",
+        "मितभाषी / मितभाषी"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0296",
+      "subject": "Language",
+      "text": "‘आकाश’ का पर्यायवाची है— / ‘आकाश’ का पर्यायवाची है—",
+      "options": [
+        "सागर / सागर",
+        "पाताल / पाताल",
+        "गगन / गगन",
+        "पवन / पवन"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0297",
+      "subject": "Language",
+      "text": "‘अत्यधिक वर्षा’ के लिए एक शब्द है— / ‘अत्यधिक वर्षा’ के लिए एक शब्द है—",
+      "options": [
+        "अतिवृष्टि / अतिवृष्टि",
+        "बाढ़ / बाढ़",
+        "अनावृष्टि / अनावृष्टि",
+        "सूखा / सूखा"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0298",
+      "subject": "Language",
+      "text": "‘जो देश से प्रेम करे’ कहलाता है— / ‘जो देश से प्रेम करे’ कहलाता है—",
+      "options": [
+        "विदेशी / विदेशी",
+        "देशद्रोही / देशद्रोही",
+        "देशभक्त / देशभक्त",
+        "व्यापारी / व्यापारी"
+      ],
+      "answer": 2,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0299",
+      "subject": "Language",
+      "text": "‘नौ दो ग्यारह होना’ का अर्थ है— / ‘नौ दो ग्यारह होना’ का अर्थ है—",
+      "options": [
+        "हँसना / हँसना",
+        "सो जाना / सो जाना",
+        "गिनती करना / गिनती करना",
+        "भाग जाना / भाग जाना"
+      ],
+      "answer": 3,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0300",
+      "subject": "Language",
+      "text": "Rina visits the library every Saturday. She borrows one storybook and returns the previous week's book. The librarian keeps books in labelled shelves. Rina reads for twenty minutes before going home. Question: When does Rina visit the library? / रीना हर शनिवार पुस्तकालय जाती है। वह एक कहानी की किताब लेती है और पिछले सप्ताह की किताब लौटाती है। पुस्तकालयाध्यक्ष किताबों को नाम लिखी अलमारियों में रखते हैं। रीना घर जाने से पहले बीस मिनट पढ़ती है। प्रश्न: गद्यांश 1: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / Every Saturday",
+        "Every Monday / Every Monday",
+        "Every Sunday / Every Sunday",
+        "Every Friday / Every Friday"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0451",
+      "subject": "Language",
+      "text": "Passage 1: When does Rina visit the library? / कक्षा 6 गद्यांश 1: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0452",
+      "subject": "Language",
+      "text": "Passage 1: What does she borrow? / कक्षा 6 गद्यांश 1: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0453",
+      "subject": "Language",
+      "text": "Passage 1: Who arranges books on shelves? / कक्षा 6 गद्यांश 1: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0454",
+      "subject": "Language",
+      "text": "Passage 1: How long does Rina read? / कक्षा 6 गद्यांश 1: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0455",
+      "subject": "Language",
+      "text": "Passage 1: Choose the best title. / कक्षा 6 गद्यांश 1: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0456",
+      "subject": "Language",
+      "text": "Passage 2: What does the farmer use to loosen soil? / कक्षा 6 गद्यांश 2: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0457",
+      "subject": "Language",
+      "text": "Passage 2: What does he add to the soil? / कक्षा 6 गद्यांश 2: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0458",
+      "subject": "Language",
+      "text": "Passage 2: What is done after sowing? / कक्षा 6 गद्यांश 2: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0459",
+      "subject": "Language",
+      "text": "Passage 2: Why are weeds removed? / कक्षा 6 गद्यांश 2: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0460",
+      "subject": "Language",
+      "text": "Passage 2: Choose the best title. / कक्षा 6 गद्यांश 2: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0461",
+      "subject": "Language",
+      "text": "Passage 3: Where did Meena find the bird? / कक्षा 6 गद्यांश 3: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0462",
+      "subject": "Language",
+      "text": "Passage 3: What did she give the bird? / कक्षा 6 गद्यांश 3: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0463",
+      "subject": "Language",
+      "text": "Passage 3: Whom did her father contact? / कक्षा 6 गद्यांश 3: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0464",
+      "subject": "Language",
+      "text": "Passage 3: When was the bird released? / कक्षा 6 गद्यांश 3: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0465",
+      "subject": "Language",
+      "text": "Passage 3: What quality did Meena show? / कक्षा 6 गद्यांश 3: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0466",
+      "subject": "Language",
+      "text": "Passage 4: When does Rina visit the library? / कक्षा 6 गद्यांश 4: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0467",
+      "subject": "Language",
+      "text": "Passage 4: What does she borrow? / कक्षा 6 गद्यांश 4: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0468",
+      "subject": "Language",
+      "text": "Passage 4: Who arranges books on shelves? / कक्षा 6 गद्यांश 4: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0469",
+      "subject": "Language",
+      "text": "Passage 4: How long does Rina read? / कक्षा 6 गद्यांश 4: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0470",
+      "subject": "Language",
+      "text": "Passage 4: Choose the best title. / कक्षा 6 गद्यांश 4: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0471",
+      "subject": "Language",
+      "text": "Passage 5: What does the farmer use to loosen soil? / कक्षा 6 गद्यांश 5: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0472",
+      "subject": "Language",
+      "text": "Passage 5: What does he add to the soil? / कक्षा 6 गद्यांश 5: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0473",
+      "subject": "Language",
+      "text": "Passage 5: What is done after sowing? / कक्षा 6 गद्यांश 5: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0474",
+      "subject": "Language",
+      "text": "Passage 5: Why are weeds removed? / कक्षा 6 गद्यांश 5: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0475",
+      "subject": "Language",
+      "text": "Passage 5: Choose the best title. / कक्षा 6 गद्यांश 5: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0476",
+      "subject": "Language",
+      "text": "Passage 6: Where did Meena find the bird? / कक्षा 6 गद्यांश 6: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0477",
+      "subject": "Language",
+      "text": "Passage 6: What did she give the bird? / कक्षा 6 गद्यांश 6: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0478",
+      "subject": "Language",
+      "text": "Passage 6: Whom did her father contact? / कक्षा 6 गद्यांश 6: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0479",
+      "subject": "Language",
+      "text": "Passage 6: When was the bird released? / कक्षा 6 गद्यांश 6: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0480",
+      "subject": "Language",
+      "text": "Passage 6: What quality did Meena show? / कक्षा 6 गद्यांश 6: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0481",
+      "subject": "Language",
+      "text": "Passage 7: When does Rina visit the library? / कक्षा 6 गद्यांश 7: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0482",
+      "subject": "Language",
+      "text": "Passage 7: What does she borrow? / कक्षा 6 गद्यांश 7: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0483",
+      "subject": "Language",
+      "text": "Passage 7: Who arranges books on shelves? / कक्षा 6 गद्यांश 7: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0484",
+      "subject": "Language",
+      "text": "Passage 7: How long does Rina read? / कक्षा 6 गद्यांश 7: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0485",
+      "subject": "Language",
+      "text": "Passage 7: Choose the best title. / कक्षा 6 गद्यांश 7: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0486",
+      "subject": "Language",
+      "text": "Passage 8: What does the farmer use to loosen soil? / कक्षा 6 गद्यांश 8: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0487",
+      "subject": "Language",
+      "text": "Passage 8: What does he add to the soil? / कक्षा 6 गद्यांश 8: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0488",
+      "subject": "Language",
+      "text": "Passage 8: What is done after sowing? / कक्षा 6 गद्यांश 8: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0489",
+      "subject": "Language",
+      "text": "Passage 8: Why are weeds removed? / कक्षा 6 गद्यांश 8: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0490",
+      "subject": "Language",
+      "text": "Passage 8: Choose the best title. / कक्षा 6 गद्यांश 8: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0491",
+      "subject": "Language",
+      "text": "Passage 9: Where did Meena find the bird? / कक्षा 6 गद्यांश 9: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0492",
+      "subject": "Language",
+      "text": "Passage 9: What did she give the bird? / कक्षा 6 गद्यांश 9: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0493",
+      "subject": "Language",
+      "text": "Passage 9: Whom did her father contact? / कक्षा 6 गद्यांश 9: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0494",
+      "subject": "Language",
+      "text": "Passage 9: When was the bird released? / कक्षा 6 गद्यांश 9: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0495",
+      "subject": "Language",
+      "text": "Passage 9: What quality did Meena show? / कक्षा 6 गद्यांश 9: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0496",
+      "subject": "Language",
+      "text": "Passage 10: When does Rina visit the library? / कक्षा 6 गद्यांश 10: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0497",
+      "subject": "Language",
+      "text": "Passage 10: What does she borrow? / कक्षा 6 गद्यांश 10: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0498",
+      "subject": "Language",
+      "text": "Passage 10: Who arranges books on shelves? / कक्षा 6 गद्यांश 10: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0499",
+      "subject": "Language",
+      "text": "Passage 10: How long does Rina read? / कक्षा 6 गद्यांश 10: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0500",
+      "subject": "Language",
+      "text": "Passage 10: Choose the best title. / कक्षा 6 गद्यांश 10: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0501",
+      "subject": "Language",
+      "text": "Passage 11: What does the farmer use to loosen soil? / कक्षा 6 गद्यांश 11: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0502",
+      "subject": "Language",
+      "text": "Passage 11: What does he add to the soil? / कक्षा 6 गद्यांश 11: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0503",
+      "subject": "Language",
+      "text": "Passage 11: What is done after sowing? / कक्षा 6 गद्यांश 11: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0504",
+      "subject": "Language",
+      "text": "Passage 11: Why are weeds removed? / कक्षा 6 गद्यांश 11: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0505",
+      "subject": "Language",
+      "text": "Passage 11: Choose the best title. / कक्षा 6 गद्यांश 11: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0506",
+      "subject": "Language",
+      "text": "Passage 12: Where did Meena find the bird? / कक्षा 6 गद्यांश 12: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0507",
+      "subject": "Language",
+      "text": "Passage 12: What did she give the bird? / कक्षा 6 गद्यांश 12: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0508",
+      "subject": "Language",
+      "text": "Passage 12: Whom did her father contact? / कक्षा 6 गद्यांश 12: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0509",
+      "subject": "Language",
+      "text": "Passage 12: When was the bird released? / कक्षा 6 गद्यांश 12: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0510",
+      "subject": "Language",
+      "text": "Passage 12: What quality did Meena show? / कक्षा 6 गद्यांश 12: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0511",
+      "subject": "Language",
+      "text": "Passage 13: When does Rina visit the library? / कक्षा 6 गद्यांश 13: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / विकल्प 1",
+        "Every Monday / विकल्प 2",
+        "Every Sunday / विकल्प 3",
+        "Every Friday / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0512",
+      "subject": "Language",
+      "text": "Passage 13: What does she borrow? / कक्षा 6 गद्यांश 13: वह क्या लेती है?",
+      "options": [
+        "A storybook / विकल्प 1",
+        "A newspaper / विकल्प 2",
+        "A map / विकल्प 3",
+        "A magazine / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0513",
+      "subject": "Language",
+      "text": "Passage 13: Who arranges books on shelves? / कक्षा 6 गद्यांश 13: अलमारियों में किताबें कौन रखता है?",
+      "options": [
+        "Librarian / विकल्प 1",
+        "Driver / विकल्प 2",
+        "Doctor / विकल्प 3",
+        "Farmer / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0514",
+      "subject": "Language",
+      "text": "Passage 13: How long does Rina read? / कक्षा 6 गद्यांश 13: रीना कितनी देर पढ़ती है?",
+      "options": [
+        "Twenty minutes / विकल्प 1",
+        "Ten minutes / विकल्प 2",
+        "One hour / विकल्प 3",
+        "Five minutes / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0515",
+      "subject": "Language",
+      "text": "Passage 13: Choose the best title. / कक्षा 6 गद्यांश 13: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Visit to the Library / विकल्प 1",
+        "A Rainy Day / विकल्प 2",
+        "A Football Match / विकल्प 3",
+        "A Picnic / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0516",
+      "subject": "Language",
+      "text": "Passage 14: What does the farmer use to loosen soil? / कक्षा 6 गद्यांश 14: किसान मिट्टी ढीली करने के लिए क्या उपयोग करता है?",
+      "options": [
+        "Plough / विकल्प 1",
+        "Hammer / विकल्प 2",
+        "Needle / विकल्प 3",
+        "Brush / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0517",
+      "subject": "Language",
+      "text": "Passage 14: What does he add to the soil? / कक्षा 6 गद्यांश 14: वह मिट्टी में क्या मिलाता है?",
+      "options": [
+        "Compost / विकल्प 1",
+        "Plastic / विकल्प 2",
+        "Glass / विकल्प 3",
+        "Paint / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0518",
+      "subject": "Language",
+      "text": "Passage 14: What is done after sowing? / कक्षा 6 गद्यांश 14: बुवाई के बाद क्या किया जाता है?",
+      "options": [
+        "Watering / विकल्प 1",
+        "Harvesting immediately / विकल्प 2",
+        "Burning field / विकल्प 3",
+        "Removing seeds / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0519",
+      "subject": "Language",
+      "text": "Passage 14: Why are weeds removed? / कक्षा 6 गद्यांश 14: खरपतवार क्यों हटाए जाते हैं?",
+      "options": [
+        "To help crops grow / विकल्प 1",
+        "To stop rain / विकल्प 2",
+        "To dry soil / विकल्प 3",
+        "To change season / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0520",
+      "subject": "Language",
+      "text": "Passage 14: Choose the best title. / कक्षा 6 गद्यांश 14: उचित शीर्षक चुनिए।",
+      "options": [
+        "A Farmer at Work / विकल्प 1",
+        "A Day at School / विकल्प 2",
+        "The City Bus / विकल्प 3",
+        "A Birthday Party / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0521",
+      "subject": "Language",
+      "text": "Passage 15: Where did Meena find the bird? / कक्षा 6 गद्यांश 15: मीना को पक्षी कहाँ मिला?",
+      "options": [
+        "Near her garden / विकल्प 1",
+        "At the market / विकल्प 2",
+        "In a bus / विकल्प 3",
+        "At the station / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0522",
+      "subject": "Language",
+      "text": "Passage 15: What did she give the bird? / कक्षा 6 गद्यांश 15: उसने पक्षी को क्या दिया?",
+      "options": [
+        "Water / विकल्प 1",
+        "Chocolate / विकल्प 2",
+        "Bread only / विकल्प 3",
+        "Milk / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0523",
+      "subject": "Language",
+      "text": "Passage 15: Whom did her father contact? / कक्षा 6 गद्यांश 15: उसके पिता ने किससे संपर्क किया?",
+      "options": [
+        "Animal helper / विकल्प 1",
+        "Shopkeeper / विकल्प 2",
+        "Tailor / विकल्प 3",
+        "Postman / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0524",
+      "subject": "Language",
+      "text": "Passage 15: When was the bird released? / कक्षा 6 गद्यांश 15: पक्षी को कब छोड़ा गया?",
+      "options": [
+        "After recovery / विकल्प 1",
+        "Immediately / विकल्प 2",
+        "Before finding it / विकल्प 3",
+        "At night before care / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0525",
+      "subject": "Language",
+      "text": "Passage 15: What quality did Meena show? / कक्षा 6 गद्यांश 15: मीना ने कौन-सा गुण दिखाया?",
+      "options": [
+        "Kindness / विकल्प 1",
+        "Carelessness / विकल्प 2",
+        "Anger / विकल्प 3",
+        "Greed / विकल्प 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0600",
+      "subject": "Language",
+      "text": "Rina visits the library every Saturday. She borrows one storybook and returns the previous week's book. The librarian keeps books in labelled shelves. Rina reads for twenty minutes before going home. Question: When does Rina visit the library? / रीना हर शनिवार पुस्तकालय जाती है। वह एक कहानी की किताब लेती है और पिछले सप्ताह की किताब लौटाती है। पुस्तकालयाध्यक्ष किताबों को नाम लिखी अलमारियों में रखते हैं। रीना घर जाने से पहले बीस मिनट पढ़ती है। प्रश्न: कक्षा 6 गद्यांश 1: रीना पुस्तकालय कब जाती है?",
+      "options": [
+        "Every Saturday / Every Saturday",
+        "Every Monday / Every Monday",
+        "Every Sunday / Every Sunday",
+        "Every Friday / Every Friday"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0601",
+      "subject": "MAT",
+      "text": "[Odd One Out / अलग आकृति] Choose the group that does NOT follow the same rule: / वह समूह चुनिए जो समान नियम का पालन नहीं करता: ○  ○  ○  □",
+      "options": [
+        "○ ○ ○ □",
+        "○ ○ ○ ○",
+        "□ □ □ □",
+        "○ □ ○ □"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0605",
+      "subject": "MAT",
+      "text": "[Figure Analogy / आकृति समानता] Complete the figure analogy: ○ : ● :: ◇ : ? / आकृति समानता पूरी करें: ○ : ● :: ◇ : ?",
+      "options": [
+        "◆",
+        "◇",
+        "○",
+        "●"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0615",
+      "subject": "MAT",
+      "text": "[Figure Series / आकृति श्रृंखला] Find the next figure: ○  →  □  →  △  →  ◇  →  ? / अगली आकृति चुनिए: ○  →  □  →  △  →  ◇  →  ?",
+      "options": [
+        "○",
+        "◇",
+        "□",
+        "□"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0620",
+      "subject": "MAT",
+      "text": "[Pattern Completion / पैटर्न पूर्णता] Complete the pattern (each row follows the same position rule):\n○   □\n△   ? / पैटर्न पूरा करें (दोनों पंक्तियों में समान नियम है):\n○   □\n△   ?",
+      "options": [
+        "◇",
+        "○",
+        "□",
+        "△"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0626",
+      "subject": "MAT",
+      "text": "[Mirror Image / दर्पण प्रतिबिंब] Choose the mirror image in a vertical mirror of: → / दिए गए चिन्ह → का दर्पण प्रतिबिंब चुनिए (दर्पण खड़ा है):",
+      "options": [
+        "←",
+        "→",
+        "↑",
+        "↓"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0631",
+      "subject": "MAT",
+      "text": "[Water Image / जल प्रतिबिंब] Choose the water image (reflection in a horizontal line) of: ↑ / ↑ का जल प्रतिबिंब चुनिए (क्षैतिज रेखा में प्रतिबिंब):",
+      "options": [
+        "↓",
+        "↑",
+        "←",
+        "→"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0636",
+      "subject": "MAT",
+      "text": "[Paper Folding & Punching / कागज मोड़ना] A paper is folded 1 time(s). One hole is punched through all layers. How many holes appear when fully opened? / कागज को 1 बार मोड़ा गया और सभी परतों में एक छेद किया गया। खोलने पर कुल कितने छेद होंगे?",
+      "options": [
+        "दो छेद / 2 holes",
+        "एक छेद / 1 hole",
+        "तीन छेद / 3 holes",
+        "छह छेद / 6 holes"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0637",
+      "subject": "MAT",
+      "text": "[Paper Folding & Punching / कागज मोड़ना] A paper is folded 2 time(s). One hole is punched through all layers. How many holes appear when fully opened? / कागज को 2 बार मोड़ा गया और सभी परतों में एक छेद किया गया। खोलने पर कुल कितने छेद होंगे?",
+      "options": [
+        "चार छेद / 4 holes",
+        "एक छेद / 1 hole",
+        "तीन छेद / 3 holes",
+        "छह छेद / 6 holes"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0638",
+      "subject": "MAT",
+      "text": "[Paper Folding & Punching / कागज मोड़ना] A paper is folded 3 time(s). One hole is punched through all layers. How many holes appear when fully opened? / कागज को 3 बार मोड़ा गया और सभी परतों में एक छेद किया गया। खोलने पर कुल कितने छेद होंगे?",
+      "options": [
+        "आठ छेद / 8 holes",
+        "एक छेद / 1 hole",
+        "तीन छेद / 3 holes",
+        "छह छेद / 6 holes"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0639",
+      "subject": "MAT",
+      "text": "[Embedded Figure / अंतर्निहित आकृति] Find the line containing the adjacent pair △□: / वह रेखा चुनिए जिसमें △□ साथ-साथ हैं:\n1) △—□—＋—○   2) ○—☆—◇—＋   3) ◇—＋—□—×   4) □—×—△—○",
+      "options": [
+        "Line 1 / रेखा 1",
+        "Line 2 / रेखा 2",
+        "Line 3 / रेखा 3",
+        "Line 4 / रेखा 4"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0640",
+      "subject": "MAT",
+      "text": "[Embedded Figure / अंतर्निहित आकृति] Find the line containing the adjacent pair ○☆: / वह रेखा चुनिए जिसमें ○☆ साथ-साथ हैं:\n1) △—□—○—☆   2) ○—☆—＋—○   3) ◇—＋—□—×   4) □—×—△—○",
+      "options": [
+        "Line 2 / रेखा 2",
+        "Line 3 / रेखा 3",
+        "Line 4 / रेखा 4",
+        "Line 1 / रेखा 1"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0641",
+      "subject": "MAT",
+      "text": "[Embedded Figure / अंतर्निहित आकृति] Find the line containing the adjacent pair ◇＋: / वह रेखा चुनिए जिसमें ◇＋ साथ-साथ हैं:\n1) △—□—○—☆   2) ○—☆—◇—＋   3) ◇—＋—＋—○   4) □—×—△—○",
+      "options": [
+        "Line 3 / रेखा 3",
+        "Line 4 / रेखा 4",
+        "Line 1 / रेखा 1",
+        "Line 2 / रेखा 2"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0642",
+      "subject": "MAT",
+      "text": "[Embedded Figure / अंतर्निहित आकृति] Find the line containing the adjacent pair □×: / वह रेखा चुनिए जिसमें □× साथ-साथ हैं:\n1) △—□—○—☆   2) ○—☆—◇—＋   3) ◇—＋—□—×   4) □—×—＋—○",
+      "options": [
+        "Line 4 / रेखा 4",
+        "Line 1 / रेखा 1",
+        "Line 2 / रेखा 2",
+        "Line 3 / रेखा 3"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0643",
+      "subject": "MAT",
+      "text": "[Space Visualization / स्थानिक कल्पना] A figure is rotated 90° clockwise. What will ↑ become? / किसी आकृति को 90° दक्षिणावर्त घुमाया जाता है। ↑ किस दिशा में बदलेगा?",
+      "options": [
+        "→",
+        "↓",
+        "←",
+        "↑"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0644",
+      "subject": "MAT",
+      "text": "[Dot Position & Symmetry / बिंदु स्थिति] A point is reflected across the centre of a square. If it is at top, where will its image be? / वर्ग के केंद्र के पार बिंदु का प्रतिबिंब बनाया जाता है। यदि बिंदु top पर है, तो प्रतिबिंब कहाँ होगा?",
+      "options": [
+        "bottom / bottom",
+        "top / top",
+        "centre / केंद्र",
+        "outside / बाहर"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0645",
+      "subject": "MAT",
+      "text": "[Dot Position & Symmetry / बिंदु स्थिति] A point is reflected across the centre of a square. If it is at left, where will its image be? / वर्ग के केंद्र के पार बिंदु का प्रतिबिंब बनाया जाता है। यदि बिंदु left पर है, तो प्रतिबिंब कहाँ होगा?",
+      "options": [
+        "right / right",
+        "left / left",
+        "centre / केंद्र",
+        "outside / बाहर"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0646",
+      "subject": "MAT",
+      "text": "[Dot Position & Symmetry / बिंदु स्थिति] A point is reflected across the centre of a square. If it is at top-left, where will its image be? / वर्ग के केंद्र के पार बिंदु का प्रतिबिंब बनाया जाता है। यदि बिंदु top-left पर है, तो प्रतिबिंब कहाँ होगा?",
+      "options": [
+        "bottom-right / bottom-right",
+        "top-left / top-left",
+        "centre / केंद्र",
+        "outside / बाहर"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "V25-0647",
+      "subject": "MAT",
+      "text": "[Dot Position & Symmetry / बिंदु स्थिति] A point is reflected across the centre of a square. If it is at top-right, where will its image be? / वर्ग के केंद्र के पार बिंदु का प्रतिबिंब बनाया जाता है। यदि बिंदु top-right पर है, तो प्रतिबिंब कहाँ होगा?",
+      "options": [
+        "bottom-left / bottom-left",
+        "top-right / top-right",
+        "centre / केंद्र",
+        "outside / बाहर"
+      ],
+      "answer": 0,
+      "source": "Science_Centre_Learning_Hub_Complete_JNVST_Concept_App_v25.html"
+    },
+    {
+      "id": "MAT-001",
+      "subject": "MAT",
+      "text": "What comes next in: 2, 4, 8, 16, ? / अगला पद क्या होगा: 2, 4, 8, 16, ?",
+      "options": [
+        "20",
+        "24",
+        "32",
+        "36"
+      ],
+      "answer": 2,
+      "source": "wonder-world-navodaya-class6-v3-3.html / sample-question-bank-v3-3.json"
+    },
+    {
+      "id": "AR-001",
+      "subject": "Arithmetic",
+      "text": "What is 25% of 200? / 200 का 25% कितना होगा?",
+      "options": [
+        "25",
+        "40",
+        "50",
+        "75"
+      ],
+      "answer": 2,
+      "source": "wonder-world-navodaya-class6-v3-3.html / sample-question-bank-v3-3.json"
+    },
+    {
+      "id": "LA-001",
+      "subject": "Language",
+      "text": "Choose the synonym of 'Diligent': / 'परिश्रमी' का सही पर्यायवाची चुनिए:",
+      "options": [
+        "Lazy",
+        "Hardworking",
+        "Careless",
+        "Shy"
+      ],
+      "answer": 1,
+      "source": "wonder-world-navodaya-class6-v3-3.html / sample-question-bank-v3-3.json"
+    }
+  ]
+}
