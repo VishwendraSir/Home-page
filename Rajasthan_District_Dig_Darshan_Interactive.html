@@ -214,7 +214,7 @@ $('language').insertAdjacentElement('afterend',districtSelect);
 const districtView=document.createElement('section');
 districtView.id='districtView';
 districtView.className='hidden';
-districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><section class="quizbox"><div class="quizhead"><h2>जिला आधारित अभ्यास टेस्ट · District Practice Quiz</h2><span class="tag">10 MCQ</span></div><p class="small">चुने गए जिले की अध्ययन-प्रोफाइल पर आधारित अभ्यास प्रश्न।</p><div id="districtQuizContent"><button class="action green" id="districtQuizStart">टेस्ट शुरू करें / Start Quiz</button></div></section><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। श्रीगंगानगर का मूल 100 MCQ टेस्ट सुरक्षित है।</div>'
+districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><section class="quizbox"><div class="quizhead"><h2>जिला आधारित अभ्यास टेस्ट · District Practice Quiz</h2><span class="tag">10 MCQ</span></div><p class="small">चुने गए जिले की अध्ययन-प्रोफाइल पर आधारित अभ्यास प्रश्न।</p><div id="districtQuizContent"><button class="action green" id="districtQuizStart">टेस्ट शुरू करें / Start Quiz</button></div></section><section class="card"><h2>विद्यार्थी टेस्ट रिकॉर्ड · Quiz History</h2><div id="districtHistory"></div></section><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। श्रीगंगानगर का मूल 100 MCQ टेस्ट सुरक्षित है।</div>'
 $('factGrid').insertAdjacentElement('afterend',districtView);
 function makeDistrictCard(title,items){
  const s=document.createElement('section');s.className='card searchable';
@@ -228,9 +228,25 @@ function buildDistrictQuiz(d){
  return fields.map((f,n)=>{const correct=f.i===1?d[1]:d[f.i];const pool=[...new Set(districtData.filter(x=>x[0]!==d[0]).map(x=>f.i===1?x[1]:x[f.i]).filter(v=>v&&v!==correct))];const distractors=pool.sort(()=>Math.random()-.5).slice(0,3);return {q:f.q,correct,options:[correct,...distractors].sort(()=>Math.random()-.5),number:n+1};});
 }
 let activeDistrictQuestions=[],activeDistrictQuestion=0,activeDistrictScore=0,activeDistrictAnswered=false, districtExamSeconds=600, districtExamTimer=null;
+function getDistrictHistory(){try{return JSON.parse(localStorage.getItem('sclh_rajasthan_quiz_history')||'[]');}catch(e){return [];}}
+function saveDistrictResult(){
+ const d=districtData.find(x=>x[0]===districtSelect.value);if(!d)return;
+ const total=activeDistrictQuestions.length,percent=total?Math.round(activeDistrictScore/total*100):0;
+ const history=getDistrictHistory();
+ history.unshift({district:d[0],score:activeDistrictScore,total,percent,date:new Date().toLocaleString('hi-IN')});
+ try{localStorage.setItem('sclh_rajasthan_quiz_history',JSON.stringify(history.slice(0,30)));}catch(e){}
+ renderDistrictHistory();
+}
+function renderDistrictHistory(){
+ const host=document.getElementById('districtHistory');if(!host)return;
+ const history=getDistrictHistory();
+ if(!history.length){host.innerHTML='<p class="small">अभी कोई टेस्ट परिणाम सेव नहीं है।</p>';return;}
+ host.innerHTML='<p class="small">यह रिकॉर्ड इसी डिवाइस/ब्राउज़र में सेव होता है। अधिकतम 30 हाल के परिणाम।</p>'+history.map((r,i)=>'<div class="fact"><b>'+r.district+'</b><span>'+r.score+'/'+r.total+' ('+r.percent+'%) · '+r.date+'</span></div>').join('')+'<button class="action red" id="clearDistrictHistory">इतिहास साफ़ करें</button>';
+ const clear=document.getElementById('clearDistrictHistory');if(clear)clear.onclick=()=>{if(confirm('क्या आप इस डिवाइस से सभी टेस्ट परिणाम हटाना चाहते हैं?')){localStorage.removeItem('sclh_rajasthan_quiz_history');renderDistrictHistory();}};
+}
 function showDistrictQuestion(){
  const host=document.getElementById('districtQuizContent');if(!host)return;
- if(activeDistrictQuestion>=activeDistrictQuestions.length){if(districtExamTimer){clearInterval(districtExamTimer);districtExamTimer=null;}host.innerHTML='<div class="result">आपका स्कोर: '+activeDistrictScore+' / '+activeDistrictQuestions.length+'</div><p>अभ्यास पूरा हुआ।</p><button class="action green" id="districtQuizRestart">फिर से टेस्ट दें</button>';document.getElementById('districtQuizRestart').onclick=()=>startDistrictQuiz();return;}
+ if(activeDistrictQuestion>=activeDistrictQuestions.length){if(districtExamTimer){clearInterval(districtExamTimer);districtExamTimer=null;}saveDistrictResult();host.innerHTML='<div class="result">आपका स्कोर: '+activeDistrictScore+' / '+activeDistrictQuestions.length+'</div><p>अभ्यास पूरा हुआ।</p><button class="action green" id="districtQuizRestart">फिर से टेस्ट दें</button>';document.getElementById('districtQuizRestart').onclick=()=>startDistrictQuiz();return;}
  const q=activeDistrictQuestions[activeDistrictQuestion];host.innerHTML='<div class="quizhead"><b>प्रश्न '+(activeDistrictQuestion+1)+' / '+activeDistrictQuestions.length+'</b><span>स्कोर: '+activeDistrictScore+' · ⏱ <strong id="districtTimer">10:00</strong></span></div><div class="progress"><span style="width:'+((activeDistrictQuestion)/activeDistrictQuestions.length*100)+'%"></span></div><h3>'+q.q+'</h3><div id="districtQuizOptions"></div><div id="districtQuizFeedback" class="feedback hidden"></div><button class="action hidden" id="districtQuizNext">अगला प्रश्न →</button>';
  const options=document.getElementById('districtQuizOptions');q.options.forEach(opt=>{const b=document.createElement('button');b.className='option';b.textContent=opt;b.onclick=()=>{if(activeDistrictAnswered)return;activeDistrictAnswered=true;const right=opt===q.correct;if(right)activeDistrictScore++;[...options.children].forEach(btn=>{btn.disabled=true;if(btn.textContent===q.correct)btn.classList.add('correct');else if(btn===b)btn.classList.add('wrong');});const fb=document.getElementById('districtQuizFeedback');fb.classList.remove('hidden');fb.textContent=(right?'सही उत्तर! ':'सही उत्तर: ')+q.correct;const next=document.getElementById('districtQuizNext');next.classList.remove('hidden');next.onclick=()=>{activeDistrictQuestion++;activeDistrictAnswered=false;showDistrictQuestion();};};options.appendChild(b);});
 }
@@ -245,6 +261,7 @@ function renderDistrict(name){
  const d=districtData.find(x=>x[0]===name);if(!d)return;
  $('districtNotice').textContent=d[0]+' ('+d[1]+') · '+d[2]+' · '+d[3];
  document.getElementById('districtQuizStart').onclick=()=>startDistrictQuiz();
+ renderDistrictHistory();
  const grid=$('districtGrid');grid.innerHTML='';
  const labels=['प्रमुख स्थल एवं पर्यटन · Places','भूगोल एवं जल स्रोत · Geography & Water','कृषि एवं अर्थव्यवस्था · Agriculture & Economy','संस्कृति एवं इतिहास · Culture & History'];
  const values=[
