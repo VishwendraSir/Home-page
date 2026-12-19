@@ -215,7 +215,7 @@ $('language').insertAdjacentElement('afterend',districtSelect);
 const districtView=document.createElement('section');
 districtView.id='districtView';
 districtView.className='hidden';
-districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। इस संस्करण में श्रीगंगानगर का मूल 100 MCQ टेस्ट जस का तस रखा गया है; अन्य जिलों के विस्तृत प्रश्न-बैंक सत्यापित सामग्री के अगले चरण में जोड़े जाएँगे।</div>';
+districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><section class="quizbox"><div class="quizhead"><h2>जिला आधारित अभ्यास टेस्ट · District Practice Quiz</h2><span class="tag">10 MCQ</span></div><p class="small">चुने गए जिले की अध्ययन-प्रोफाइल पर आधारित अभ्यास प्रश्न।</p><div id="districtQuizContent"><button class="action green" id="districtQuizStart">टेस्ट शुरू करें / Start Quiz</button></div></section><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। श्रीगंगानगर का मूल 100 MCQ टेस्ट सुरक्षित है।</div>'
 $('factGrid').insertAdjacentElement('afterend',districtView);
 function makeDistrictCard(title,items){
  const s=document.createElement('section');s.className='card searchable';
@@ -224,6 +224,18 @@ function makeDistrictCard(title,items){
  const details=document.createElement('details');const sum=document.createElement('summary');sum.textContent='अध्ययन विस्तार / Study note';const body=document.createElement('div');body.className='detail-body';body.textContent=items.map(x=>x[0]+': '+x[1]).join('। ');details.append(sum,body);s.appendChild(details);
  const audio=document.createElement('div');audio.className='audio-row';const btn=document.createElement('button');btn.className='action';btn.textContent='🔊 सुनें / Listen';btn.onclick=()=>speak(title+'. '+items.map(x=>x[0]+': '+x[1]).join('. '));audio.appendChild(btn);s.appendChild(audio);return s;
 }
+function buildDistrictQuiz(d){
+ const fields=[{i:2,q:'यह जिला किस संभाग में आता है?'},{i:3,q:'इस जिले की प्रमुख पहचान क्या है?'},{i:4,q:'कौन-से प्रमुख स्थल इस जिले से जुड़े हैं?'},{i:5,q:'इस जिले की भौगोलिक स्थिति कैसी है?'},{i:6,q:'कौन-सा नदी/जल स्रोत इस जिले से संबंधित है?'},{i:7,q:'इस जिले की प्रमुख फसलों में क्या शामिल है?'},{i:8,q:'इस जिले की अर्थव्यवस्था का प्रमुख आधार क्या है?'},{i:9,q:'किस लोक-संस्कृति/परंपरा का प्रभाव मिलता है?'},{i:10,q:'इस जिले की ऐतिहासिक विरासत किससे जुड़ी है?'},{i:1,q:'इस जिले का अंग्रेज़ी नाम क्या है?'}];
+ return fields.map((f,n)=>{const correct=f.i===1?d[1]:d[f.i];const pool=[...new Set(districtData.filter(x=>x[0]!==d[0]).map(x=>f.i===1?x[1]:x[f.i]).filter(v=>v&&v!==correct))];const distractors=pool.sort(()=>Math.random()-.5).slice(0,3);return {q:f.q,correct,options:[correct,...distractors].sort(()=>Math.random()-.5),number:n+1};});
+}
+let activeDistrictQuestions=[],activeDistrictQuestion=0,activeDistrictScore=0,activeDistrictAnswered=false;
+function showDistrictQuestion(){
+ const host=document.getElementById('districtQuizContent');if(!host)return;
+ if(activeDistrictQuestion>=activeDistrictQuestions.length){host.innerHTML='<div class="result">आपका स्कोर: '+activeDistrictScore+' / '+activeDistrictQuestions.length+'</div><p>अभ्यास पूरा हुआ।</p><button class="action green" id="districtQuizRestart">फिर से टेस्ट दें</button>';document.getElementById('districtQuizRestart').onclick=()=>startDistrictQuiz();return;}
+ const q=activeDistrictQuestions[activeDistrictQuestion];host.innerHTML='<div class="quizhead"><b>प्रश्न '+(activeDistrictQuestion+1)+' / '+activeDistrictQuestions.length+'</b><span>स्कोर: '+activeDistrictScore+'</span></div><div class="progress"><span style="width:'+((activeDistrictQuestion)/activeDistrictQuestions.length*100)+'%"></span></div><h3>'+q.q+'</h3><div id="districtQuizOptions"></div><div id="districtQuizFeedback" class="feedback hidden"></div><button class="action hidden" id="districtQuizNext">अगला प्रश्न →</button>';
+ const options=document.getElementById('districtQuizOptions');q.options.forEach(opt=>{const b=document.createElement('button');b.className='option';b.textContent=opt;b.onclick=()=>{if(activeDistrictAnswered)return;activeDistrictAnswered=true;const right=opt===q.correct;if(right)activeDistrictScore++;[...options.children].forEach(btn=>{btn.disabled=true;if(btn.textContent===q.correct)btn.classList.add('correct');else if(btn===b)btn.classList.add('wrong');});const fb=document.getElementById('districtQuizFeedback');fb.classList.remove('hidden');fb.textContent=(right?'सही उत्तर! ':'सही उत्तर: ')+q.correct;const next=document.getElementById('districtQuizNext');next.classList.remove('hidden');next.onclick=()=>{activeDistrictQuestion++;activeDistrictAnswered=false;showDistrictQuestion();};};options.appendChild(b);});
+}
+function startDistrictQuiz(){const d=districtData.find(x=>x[0]===districtSelect.value);if(!d)return;activeDistrictQuestions=buildDistrictQuiz(d);activeDistrictQuestion=0;activeDistrictScore=0;activeDistrictAnswered=false;showDistrictQuestion();}
 function renderDistrict(name){
  const original=name==='श्रीगंगानगर';
  $('factGrid').classList.toggle('hidden',!original);
@@ -233,6 +245,7 @@ function renderDistrict(name){
  if(original){$('search').placeholder='तथ्य खोजें / Search facts…';return;}
  const d=districtData.find(x=>x[0]===name);if(!d)return;
  $('districtNotice').textContent=d[0]+' ('+d[1]+') · '+d[2]+' · '+d[3];
+ document.getElementById('districtQuizStart').onclick=()=>startDistrictQuiz();
  const grid=$('districtGrid');grid.innerHTML='';
  const labels=['प्रमुख स्थल एवं पर्यटन · Places','भूगोल एवं जल स्रोत · Geography & Water','कृषि एवं अर्थव्यवस्था · Agriculture & Economy','संस्कृति एवं इतिहास · Culture & History'];
  const values=[
