@@ -63,6 +63,14 @@ input,select{max-width:100%}
 </div>
 <div class="tabs"><button class="tab active" onclick="show('notes',this)">📚 सम्पूर्ण नोट्स</button><button class="tab" onclick="show('quiz',this)">🎯 MCQ टेस्ट</button><button class="tab" onclick="show('tips',this)">⚡ रिवीजन</button></div>
 <section id="notes"><div class="box"><div class="tools"><button onclick="speakPage()">🔊 नोट्स सुनें</button><button onclick="stopVoice()">⏹ आवाज़ बंद करें</button></div><h2>चारों विषयों की परिभाषा</h2><div class="grid"><div class="tile"><b>पर्यायवाची</b><br>समान या लगभग समान अर्थ वाले शब्द।</div><div class="tile"><b>विलोम</b><br>विपरीत अर्थ बताने वाले शब्द।</div><div class="tile"><b>एकार्थी</b><br>एक निश्चित अर्थ वाले शब्द/पद।</div><div class="tile"><b>अनेकार्थी</b><br>एक शब्द के अनेक अर्थ; संदर्भ से सही अर्थ तय होता है।</div></div></div>
+<div class="box" id="notesSearchBox">
+  <h2>🔎 शब्द खोजें</h2>
+  <div class="tools">
+    <input id="notesSearch" type="search" placeholder="शब्द या अर्थ लिखें…" oninput="filterNotes(this.value)" aria-label="नोट्स में शब्द या अर्थ खोजें">
+    <button type="button" onclick="clearNotesSearch()">साफ करें</button>
+  </div>
+  <p id="notesSearchStatus" aria-live="polite">चारों विषयों के नोट्स में खोजें।</p>
+</div>
 <div id="notesTables"></div></section>
 <section id="quiz" class="hidden"><div class="box"><h2>इंटरएक्टिव MCQ टेस्ट</h2>
 <div class="tools"><label for="quizLength">प्रश्न संख्या:</label><select id="quizLength"><option value="20">20 प्रश्न</option><option value="40" selected>40 प्रश्न</option><option value="60">60 प्रश्न</option></select><span class="tag" id="quizModeLabel">अभ्यास मोड</span></div><div class="tools"><select id="cat"><option value="all">सभी विषय</option><option value="syn">पर्यायवाची</option><option value="ant">विलोम</option><option value="one">एकार्थी</option><option value="poly">अनेकार्थी</option></select><button onclick="start()">टेस्ट शुरू करें</button></div><div class="bar"><span id="progress"></span></div><p id="stats">प्रश्न शुरू करें</p><div id="qbox"></div><button id="next" class="hidden" onclick="nextQ()">अगला प्रश्न →</button><div id="result"></div></div></section>
@@ -131,13 +139,64 @@ document.getElementById("countAnt").textContent=D.ant.length;
 document.getElementById("countOne").textContent=D.one.length;
 document.getElementById("countPoly").textContent=D.poly.length;
 for(const k in D){let h=`<div class="box"><h2>${names[k]} शब्द (${D[k].length})</h2><div class="scroll"><table><tr><th>क्रम</th><th>शब्द</th><th>अर्थ/उत्तर</th></tr>`;D[k].forEach((r,i)=>h+=`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`);document.getElementById("notesTables").innerHTML+=h+"</table></div></div>"}
+function filterNotes(value){
+ const q=(value||"").trim().toLocaleLowerCase("hi");
+ let shown=0,total=0;
+ document.querySelectorAll("#notesTables .box").forEach(box=>{
+   let rows=[...box.querySelectorAll("tr")].slice(1),boxShown=0;
+   rows.forEach(row=>{
+     total++;
+     const match=!q||row.innerText.toLocaleLowerCase("hi").includes(q);
+     row.style.display=match?"":"none";
+     if(match){shown++;boxShown++;}
+   });
+   box.style.display=boxShown?"":"none";
+ });
+ const status=document.getElementById("notesSearchStatus");
+ if(status)status.textContent=q?(`“${value}” के लिए ${shown} परिणाम मिले।`):"चारों विषयों के नोट्स में खोजें।";
+}
+function clearNotesSearch(){const input=document.getElementById("notesSearch");if(input){input.value="";filterNotes("");input.focus();}}
 function show(id,b){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
 let questions=[],pos=0,score=0,tries=0,locked=false,quizMode="practice";
 function setQuizMode(mode){quizMode=mode;const label=document.getElementById("quizModeLabel");if(label)label.textContent=mode==="exam"?"परीक्षा मोड":"अभ्यास मोड";const quizTab=document.querySelector('.tab[onclick*="quiz"]');if(quizTab)show("quiz",quizTab);}
 function mix(a){return [...a].sort(()=>Math.random()-.5)}
-function start(){let c=document.getElementById("cat").value,keys=c==="all"?Object.keys(D):[c];questions=[];keys.forEach(k=>D[k].forEach((r,i)=>{let ans=(k==="syn"||k==="ant")?r[1].split(",")[0].trim():r[1];let pool=D[k].filter((x,j)=>j!==i).map(x=>(k==="syn"||k==="ant")?x[1].split(",")[0].trim():x[1]);let opts=mix([ans,...mix(pool).slice(0,3)]);questions.push({k,word:r[0],ans,opts,detail:r[1]})}));const requested=Number(document.getElementById("quizLength")?.value||40);questions=mix(questions).slice(0,requested);pos=0;score=0;tries=0;document.getElementById("result").innerHTML="";render()}
-function render(){locked=false;let q=questions[pos];document.getElementById("stats").textContent=`प्रश्न ${pos+1}/${questions.length} | स्कोर ${score} | प्रयास ${tries}`;document.getElementById("progress").style.width=(pos/questions.length*100)+"%";let prompt=q.k==="syn"?"का पर्यायवाची चुनें":q.k==="ant"?"का विलोम चुनें":q.k==="one"?"का सही अर्थ चुनें":"के विभिन्न अर्थों का सही समूह चुनें";document.getElementById("qbox").innerHTML=`<span class="tag">${names[q.k]}</span><h3>“${q.word}” ${prompt}</h3><div id="opts"></div><p id="feedback"></p>`;q.opts.forEach(o=>{let b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>answer(b,o);document.getElementById("opts").appendChild(b)});document.getElementById("next").classList.add("hidden")}
-function answer(b,o){if(locked)return;locked=true;tries++;let q=questions[pos],ok=o===q.ans;if(ok)score++;document.querySelectorAll(".opt").forEach(x=>{if(x.textContent===q.ans)x.classList.add("good");else if(x===b)x.classList.add("bad");x.disabled=true});document.getElementById("feedback").innerHTML=quizMode==="exam"?(ok?"✅ उत्तर दर्ज हुआ।":"❌ उत्तर दर्ज हुआ।"):(ok?"✅ सही उत्तर!":"❌ सही उत्तर: <b>"+q.ans+"</b>")+"<br>"+(quizMode==="exam"?"":("नोट: "+q.detail));document.getElementById("stats").textContent=`प्रश्न ${pos+1}/${questions.length} | स्कोर ${score} | प्रयास ${tries}`;document.getElementById("next").classList.remove("hidden")}
-function nextQ(){if(pos<questions.length-1){pos++;render()}else{const pct=tries?Math.round(score/tries*100):0;document.getElementById("qbox").innerHTML=`<h2>टेस्ट पूरा! 🎉</h2><h3>आपका स्कोर: ${score}/${tries}</h3><p>प्रतिशत: ${pct}%</p><p>${pct>=80?"बहुत बढ़िया!":"अच्छा प्रयास! दोबारा अभ्यास करें।"}</p>`;document.getElementById("next").classList.add("hidden");document.getElementById("progress").style.width="100%";document.getElementById("result").innerHTML='<button onclick="start()">दोबारा टेस्ट दें</button>'}}
+function start(){
+ let c=document.getElementById("cat").value,keys=c==="all"?Object.keys(D):[c];
+ questions=[];
+ keys.forEach(k=>D[k].forEach((r,i)=>{
+   let ans=(k==="syn"||k==="ant")?r[1].split(",")[0].trim():r[1];
+   let pool=[...new Set(D[k].filter((x,j)=>j!==i).map(x=>(k==="syn"||k==="ant")?x[1].split(",")[0].trim():x[1]).filter(x=>x&&x!==ans))];
+   let opts=mix([ans,...mix(pool).slice(0,3)]);
+   if(opts.length===4)questions.push({k,word:r[0],ans,opts,detail:r[1]});
+ }));
+ const requested=Number(document.getElementById("quizLength")?.value||40);
+ questions=mix(questions).slice(0,requested);
+ pos=0;score=0;tries=0;
+ document.getElementById("result").innerHTML="";
+ if(!questions.length){document.getElementById("qbox").textContent="इस श्रेणी में अभी पर्याप्त प्रश्न उपलब्ध नहीं हैं।";document.getElementById("stats").textContent="प्रश्न उपलब्ध नहीं";document.getElementById("next").classList.add("hidden");return;}
+ render();
+}
+function render(){locked=false;let q=questions[pos];document.getElementById("stats").textContent=quizMode==="exam"?`प्रश्न ${pos+1}/${questions.length} | परीक्षा मोड`:`प्रश्न ${pos+1}/${questions.length} | स्कोर ${score} | प्रयास ${tries}`;document.getElementById("progress").style.width=(pos/questions.length*100)+"%";let prompt=q.k==="syn"?"का पर्यायवाची चुनें":q.k==="ant"?"का विलोम चुनें":q.k==="one"?"का सही अर्थ चुनें":"के विभिन्न अर्थों का सही समूह चुनें";document.getElementById("qbox").innerHTML=`<span class="tag">${names[q.k]}</span><h3>“${q.word}” ${prompt}</h3><div id="opts"></div><p id="feedback"></p>`;q.opts.forEach(o=>{let b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>answer(b,o);document.getElementById("opts").appendChild(b)});document.getElementById("next").classList.add("hidden")}
+function answer(b,o){
+ if(locked)return;
+ locked=true;tries++;
+ let q=questions[pos],ok=o===q.ans;
+ if(ok)score++;
+ document.querySelectorAll(".opt").forEach(x=>{
+   if(quizMode==="practice"){
+     if(x.textContent===q.ans)x.classList.add("good");
+     else if(x===b)x.classList.add("bad");
+   }
+   x.disabled=true;
+ });
+ document.getElementById("feedback").innerHTML=quizMode==="exam"
+   ?"✅ उत्तर दर्ज हो गया। परिणाम टेस्ट के अंत में दिखेगा।"
+   :(ok?"✅ सही उत्तर!":"❌ सही उत्तर: <b>"+q.ans+"</b>")+"<br>"+(quizMode==="exam"?"":("नोट: "+q.detail));
+ document.getElementById("stats").textContent=quizMode==="exam"
+   ?`प्रश्न ${pos+1}/${questions.length} | परीक्षा मोड`
+   :`प्रश्न ${pos+1}/${questions.length} | स्कोर ${score} | प्रयास ${tries}`;
+ document.getElementById("next").classList.remove("hidden");
+}
+function nextQ(){if(pos<questions.length-1){pos++;render()}else{const pct=tries?Math.round(score/tries*100):0;document.getElementById("qbox").innerHTML=`<h2>टेस्ट पूरा! 🎉</h2><h3>आपका स्कोर: ${score}/${tries}</h3><p>प्रतिशत: ${pct}%</p><p>${pct>=80?"बहुत बढ़िया!":"अच्छा प्रयास! दोबारा अभ्यास करें।"}</p><p>मोड: ${quizMode==="exam"?"परीक्षा":"अभ्यास"}</p>`;document.getElementById("next").classList.add("hidden");document.getElementById("progress").style.width="100%";document.getElementById("result").innerHTML='<button onclick="start()">दोबारा टेस्ट दें</button>'}}
 </script></html>
 <script defer src="/Home-page/SCIENCE_CENTRE_GLOBAL.js?v=3"></script>
