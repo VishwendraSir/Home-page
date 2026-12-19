@@ -20,7 +20,7 @@ details{background:#fbfdff;border:1px solid #d8e5f5;border-radius:11px;margin:8p
 .notice{background:#fff3d1;border-left:5px solid #e6a700;padding:10px 12px;border-radius:8px}.quizbox{background:#fff;border:2px solid #1559b7;border-radius:16px;padding:14px;margin:12px 0}.quizhead{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.progress{height:8px;background:#e0e9f7;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#16954e;width:0}.option{display:block;width:100%;text-align:left;background:#f7faff;border:1px solid #cbd9ec;border-radius:10px;padding:10px;margin:7px 0;color:#18294b;font:inherit}.option:hover{background:#eaf3ff}.option.correct{border-color:#168447;background:#e7f8ee}.option.wrong{border-color:#cf2929;background:#fff0f0}.feedback{padding:10px;background:#eef7ff;border-radius:10px;margin-top:8px}.hidden{display:none!important}.result{font-size:1.2rem;font-weight:900;color:#0b713c}.footer{background:#09245a;color:#fff;text-align:center;padding:18px;margin-top:20px}.footer strong{color:#ffdc40}
 dialog{border:0;border-radius:16px;max-width:min(92vw,560px);width:100%;padding:0;box-shadow:0 20px 80px #001a4380}dialog::backdrop{background:#061633b8}.modal-head{background:#09245a;color:white;padding:14px 18px;font-weight:900;display:flex;justify-content:space-between;align-items:center}.modal-content{padding:16px}.close{border:0;border-radius:8px;padding:5px 10px;background:white;color:#09245a;font-weight:900}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:8px}.card{padding:10px}.fact{display:block}.fact b{display:block;margin-bottom:2px}.toolbar>*{flex:1 1 42%}.hero{padding:13px}}
-@media print{.toolbar,.audio-row,.action,.quizbox,.footer{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+@media print{.toolbar,.audio-row,.action,.quizbox,.footer{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}@media print{body.print-history header,body.print-history .toolbar,body.print-history .hero,body.print-history .notice,body.print-history #factGrid,body.print-history #quiz,body.print-history #districtGrid,body.print-history #districtQuizContent,body.print-history .quizbox,body.print-history .footer{display:none!important}body.print-history #districtView>*:not(#districtHistoryPanel){display:none!important}body.print-history #districtHistoryPanel{display:block!important;border:0;box-shadow:none}body.print-history #districtHistoryPanel .action{display:none!important}body.print-history{background:#fff}body.print-history #districtHistoryPanel{break-inside:auto}}
 </style>
 
 <!-- SCLH shared Firebase display lock (automatically managed) -->
@@ -214,7 +214,7 @@ $('language').insertAdjacentElement('afterend',districtSelect);
 const districtView=document.createElement('section');
 districtView.id='districtView';
 districtView.className='hidden';
-districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><section class="quizbox"><div class="quizhead"><h2>जिला आधारित अभ्यास टेस्ट · District Practice Quiz</h2><span class="tag">10 MCQ</span></div><p class="small">चुने गए जिले की अध्ययन-प्रोफाइल पर आधारित अभ्यास प्रश्न।</p><div id="districtQuizContent"><button class="action green" id="districtQuizStart">टेस्ट शुरू करें / Start Quiz</button></div></section><section class="card"><h2>विद्यार्थी टेस्ट रिकॉर्ड · Quiz History</h2><div id="districtHistory"></div></section><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। श्रीगंगानगर का मूल 100 MCQ टेस्ट सुरक्षित है।</div>'
+districtView.innerHTML='<div class="notice" id="districtNotice"></div><div class="grid" id="districtGrid"></div><section class="quizbox"><div class="quizhead"><h2>जिला आधारित अभ्यास टेस्ट · District Practice Quiz</h2><span class="tag">10 MCQ</span></div><p class="small">चुने गए जिले की अध्ययन-प्रोफाइल पर आधारित अभ्यास प्रश्न।</p><div id="districtQuizContent"><button class="action green" id="districtQuizStart">टेस्ट शुरू करें / Start Quiz</button></div></section><section class="card" id="districtHistoryPanel"><h2>विद्यार्थी टेस्ट रिकॉर्ड · Quiz History</h2><div id="districtHistory"></div></section><div class="notice"><b>परीक्षा तैयारी नोट:</b> जिला सीमाएँ, प्रशासनिक इकाइयाँ, जनसंख्या और नवीनतम आँकड़े समय के साथ बदल सकते हैं। परीक्षा से पहले सरकारी जिला पोर्टल/अधिसूचना से पुष्टि करें। श्रीगंगानगर का मूल 100 MCQ टेस्ट सुरक्षित है।</div>'
 $('factGrid').insertAdjacentElement('afterend',districtView);
 function makeDistrictCard(title,items){
  const s=document.createElement('section');s.className='card searchable';
@@ -237,11 +237,21 @@ function saveDistrictResult(){
  try{localStorage.setItem('sclh_rajasthan_quiz_history',JSON.stringify(history.slice(0,30)));}catch(e){}
  renderDistrictHistory();
 }
+function exportDistrictHistory(){
+ const rows=getDistrictHistory();if(!rows.length){alert('अभी एक्सपोर्ट करने के लिए कोई परिणाम नहीं है।');return;}
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=[['District','Score','Total','Percentage','Date & Time'],...rows.map(r=>[r.district,r.score,r.total,r.percent+'%',r.date])].map(row=>row.map(esc).join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Rajasthan_District_Quiz_Results.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function printDistrictHistory(){document.body.classList.add('print-history');window.print();setTimeout(()=>document.body.classList.remove('print-history'),800);}
 function renderDistrictHistory(){
  const host=document.getElementById('districtHistory');if(!host)return;
  const history=getDistrictHistory();
  if(!history.length){host.innerHTML='<p class="small">अभी कोई टेस्ट परिणाम सेव नहीं है।</p>';return;}
- host.innerHTML='<p class="small">यह रिकॉर्ड इसी डिवाइस/ब्राउज़र में सेव होता है। अधिकतम 30 हाल के परिणाम।</p>'+history.map((r,i)=>'<div class="fact"><b>'+r.district+'</b><span>'+r.score+'/'+r.total+' ('+r.percent+'%) · '+r.date+'</span></div>').join('')+'<button class="action red" id="clearDistrictHistory">इतिहास साफ़ करें</button>';
+ host.innerHTML='<p class="small">यह रिकॉर्ड इसी डिवाइस/ब्राउज़र में सेव होता है। अधिकतम 30 हाल के परिणाम।</p><div class="audio-row"><button class="action green" id="exportDistrictHistory">⬇ CSV डाउनलोड</button><button class="action gold" id="printDistrictHistory">🖨️ प्रिंट / PDF</button></div>'+history.map((r,i)=>'<div class="fact"><b>'+r.district+'</b><span>'+r.score+'/'+r.total+' ('+r.percent+'%) · '+r.date+'</span></div>').join('')+'<button class="action red" id="clearDistrictHistory">इतिहास साफ़ करें</button>';
+ const exp=document.getElementById('exportDistrictHistory');if(exp)exp.onclick=exportDistrictHistory;
+ const pr=document.getElementById('printDistrictHistory');if(pr)pr.onclick=printDistrictHistory;
  const clear=document.getElementById('clearDistrictHistory');if(clear)clear.onclick=()=>{if(confirm('क्या आप इस डिवाइस से सभी टेस्ट परिणाम हटाना चाहते हैं?')){localStorage.removeItem('sclh_rajasthan_quiz_history');renderDistrictHistory();}};
 }
 function showDistrictQuestion(){
