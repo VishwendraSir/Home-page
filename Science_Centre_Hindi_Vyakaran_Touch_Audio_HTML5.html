@@ -97,9 +97,14 @@ table{min-width:420px}
     <div class="tile"><b>🧩 एकार्थी</b><br><strong id="countOne">—</strong> एकार्थी शब्द</div>
     <div class="tile"><b>🎯 अनेकार्थी</b><br><strong id="countPoly">—</strong> अनेकार्थी शब्द</div>
   </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="tile"><b>📈 आपकी प्रगति</b><br><strong id="testsDone">0</strong> टेस्ट पूरे<br><small>सर्वश्रेष्ठ स्कोर: <span id="bestScore">—</span></small></div>
+    <div class="tile"><b>🗓️ आज का अभ्यास</b><br><strong id="todayStatus">अभी बाकी</strong><br><small>10 प्रश्नों की दैनिक चुनौती</small></div>
+  </div>
   <div class="tools">
     <button onclick="setQuizMode('practice')">📖 अभ्यास मोड</button>
     <button onclick="setQuizMode('exam')">📝 परीक्षा मोड</button>
+    <button onclick="startDaily()">⚡ आज के 10 प्रश्न</button>
     <button onclick="window.print()">🖨️ प्रिंट / PDF</button>
   </div>
 </div>
@@ -253,6 +258,35 @@ function answer(b,o){
    :`प्रश्न ${pos+1}/${questions.length} | स्कोर ${score} | प्रयास ${tries}`;
  document.getElementById("next").classList.remove("hidden");
 }
-function nextQ(){if(pos<questions.length-1){pos++;render()}else{const pct=tries?Math.round(score/tries*100):0;document.getElementById("qbox").innerHTML=`<h2>टेस्ट पूरा! 🎉</h2><h3>आपका स्कोर: ${score}/${tries}</h3><p>प्रतिशत: ${pct}%</p><p>${pct>=80?"बहुत बढ़िया!":"अच्छा प्रयास! दोबारा अभ्यास करें।"}</p><p>मोड: ${quizMode==="exam"?"परीक्षा":"अभ्यास"}</p>`;document.getElementById("next").classList.add("hidden");document.getElementById("progress").style.width="100%";document.getElementById("result").innerHTML='<button onclick="start()">दोबारा टेस्ट दें</button>'}}
+function startDaily(){
+ quizMode="practice";
+ document.getElementById("cat").value="all";
+ document.getElementById("quizLength").value="20";
+ start();
+ questions=questions.slice(0,10);
+ pos=0;score=0;tries=0;
+ document.getElementById("quizModeLabel").textContent="दैनिक चुनौती";
+ const tab=document.querySelector('.tab[onclick*="quiz"]');
+ if(tab)show("quiz",tab);
+ if(questions.length)render();
+}
+function loadProgress(){
+ let p={tests:0,best:0,last:""};
+ try{p=JSON.parse(localStorage.getItem("sclhHindiProgress")||'{"tests":0,"best":0,"last":""}')}catch(e){}
+ document.getElementById("testsDone").textContent=p.tests||0;
+ document.getElementById("bestScore").textContent=(p.best||0)+"%";
+ const today=new Date().toLocaleDateString("en-CA");
+ document.getElementById("todayStatus").textContent=p.last===today?"पूरा ✓":"अभी बाकी";
+}
+function saveProgress(pct){
+ let p={tests:0,best:0,last:""};
+ try{p=JSON.parse(localStorage.getItem("sclhHindiProgress")||'{"tests":0,"best":0,"last":""}')}catch(e){}
+ p.tests=(p.tests||0)+1;p.best=Math.max(p.best||0,pct);
+ if(document.getElementById("quizModeLabel")?.textContent==="दैनिक चुनौती")p.last=new Date().toLocaleDateString("en-CA");
+ try{localStorage.setItem("sclhHindiProgress",JSON.stringify(p))}catch(e){}
+ loadProgress();
+}
+loadProgress();
+function nextQ(){if(pos<questions.length-1){pos++;render()}else{const pct=tries?Math.round(score/tries*100):0;saveProgress(pct);document.getElementById("qbox").innerHTML=`<h2>टेस्ट पूरा! 🎉</h2><h3>आपका स्कोर: ${score}/${tries}</h3><p>प्रतिशत: ${pct}%</p><p>${pct>=80?"बहुत बढ़िया!":"अच्छा प्रयास! दोबारा अभ्यास करें।"}</p><p>मोड: ${quizMode==="exam"?"परीक्षा":"अभ्यास"}</p>`;document.getElementById("next").classList.add("hidden");document.getElementById("progress").style.width="100%";document.getElementById("result").innerHTML='<button onclick="start()">दोबारा टेस्ट दें</button>'}}
 </script></html>
 <script defer src="/Home-page/SCIENCE_CENTRE_GLOBAL.js?v=3"></script>
