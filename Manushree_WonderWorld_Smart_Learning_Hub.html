@@ -3051,5 +3051,25 @@ document.addEventListener('click',function(e){var s=document.getElementById('wwH
 <script src="./ai-tutor-widget.js?v=1" data-profile="wonderworld" defer></script>
 
 <script defer src="/Home-page/quiz-share.js?v=4"></script>
+
+<!-- CLEAN MOBILE VIEW: hide floating/highlight launchers that cover learning content.
+     Their underlying learning tools and panels remain in the page. -->
+<style id="ww-clean-screen-patch">
+  #wwHomeVersionSwitch,
+  #wwUpgradeLauncher,
+  #ww21Launcher,
+  #aprFab,
+  #wwSwitchChild,
+  #wwActiveChildBadge,
+  #sclh-share-fab,
+  #sclhAiFab,
+  #appShell .fixed.bottom-4.left-4 {
+    display: none !important;
+  }
+  @media (max-width: 640px) {
+    #appShell header { position: sticky; top: 0; }
+    #appShell main { padding-top: 12px; }
+  }
+</style>
 </body>
 </html>
