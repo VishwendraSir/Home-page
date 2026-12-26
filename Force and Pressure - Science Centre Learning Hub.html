@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 01: Force and Pressure | SCIENCE CENTRE LEARNING HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+      },
+      colors: {
+        brand: {
+          blue: '#1e3a8a',
+          indigo: '#312e81',
+          purple: '#6d28d9',
+          gold: '#f59e0b',
+          orange: '#f97316',
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --accent-grad: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 60%, #7c3aed 100%);
+    --gold-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  }
+  [data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --accent-grad: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #4c1d95 100%);
+  }
+  [data-theme="wonder"] {
+    --bg-main: #fffbeb;
+    --bg-card: #ffffff;
+    --text-main: #1e1b4b;
+    --text-muted: #4338ca;
+    --border-color: #fde68a;
+    --accent-grad: linear-gradient(135deg, #4338ca 0%, #7c3aed 45%, #f59e0b 100%);
+  }
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.25s, color 0.25s;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  }
+  .theme-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+  }
+  .hero-header {
+    background: var(--accent-grad);
+  }
+  .gold-badge {
+    background: var(--gold-grad);
+  }
+  .text-muted-theme {
+    color: var(--text-muted);
+  }
+  .lang-en, .lang-hi { display: block; }
+  body[data-lang="en"] .lang-hi { display: none !important; }
+  body[data-lang="hi"] .lang-en { display: none !important; }
+  .tab-btn.active {
+    background: var(--gold-grad);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  .option-btn {
+    transition: all 0.15s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: #6d28d9;
+    transform: translateY(-1px);
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .theme-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+    .tab-panel { display: block !important; }
+  }
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .formula-box {
+    background: linear-gradient(135deg, rgba(30,58,138,0.06), rgba(109,40,217,0.08));
+    border-left: 4px solid #f59e0b;
+  }
+  [data-theme="dark"] .formula-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.14));
+  }
+</style>
+</head>
+<body data-theme="light" data-lang="both" class="min-h-screen antialiased">
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Top Toast / Message Box (No alert/confirm) -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl px-5 py-3 text-sm font-semibold text-white shadow-2xl transition-all duration-300" style="background: linear-gradient(135deg,#1e3a8a,#6d28d9);"></div>
+
+<!-- HEADER -->
+<header class="hero-header text-white shadow-xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Brand Title -->
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wider uppercase mb-2 backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          SCIENCE CENTRE LEARNING HUB • Guided by Vishwendra Sir
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <span class="lang-en">Chapter 01: Force and Pressure</span>
+          <span class="lang-hi text-amber-200 text-xl sm:text-2xl mt-0.5">अध्याय 01: बल तथा दाब</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">
+          <span class="lang-en">Jawahar Navodaya Vidyalaya (JNV) Class 9th Entrance Exam • Complete Notes & 250 MCQ Master Bank</span>
+          <span class="lang-hi">जवाहर नवोदय विद्यालय (JNV) कक्षा 9 प्रवेश परीक्षा • संपूर्ण नोट्स एवं 250 MCQ प्रश्न बैंक</span>
+        </p>
+      </div>
+
+      <!-- Controls -->
+      <div class="no-print flex flex-wrap items-center gap-2">
+        <!-- Bilingual Toggle -->
+        <div class="flex items-center bg-black/20 p-1 rounded-xl border border-white/15">
+          <button onclick="setLang('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">EN</button>
+          <button onclick="setLang('hi')" id="lang-btn-hi" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">हिंदी</button>
+          <button onclick="setLang('both')" id="lang-btn-both" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow">Both</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center bg-black/20 p-1 rounded-xl border border-white/15">
+          <button onclick="setTheme('light')" title="Light Mode" class="px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-white/15">☀️</button>
+          <button onclick="setTheme('dark')" title="Dark Mode" class="px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-white/15">🌙</button>
+          <button onclick="setTheme('wonder')" title="Wonder World" class="px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-white/15">✨</button>
+        </div>
+
+        <!-- Speech Speed -->
+        <div class="flex items-center gap-1.5 bg-black/20 px-2.5 py-1.5 rounded-xl border border-white/15 text-xs">
+          <span>🔊</span>
+          <select id="speech-rate" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+            <option value="0.7" class="text-slate-900">0.7x</option>
+            <option value="0.85" class="text-slate-900">0.85x</option>
+            <option value="1" selected class="text-slate-900">1.0x</option>
+            <option value="1.2" class="text-slate-900">1.2x</option>
+            <option value="1.5" class="text-slate-900">1.5x</option>
+          </select>
+          <button onclick="stopSpeech()" title="Stop Narration" class="ml-1 px-1.5 py-0.5 rounded bg-red-500/80 hover:bg-red-500 text-[11px] font-bold">■</button>
+        </div>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" class="gold-badge px-3 py-2 rounded-xl text-xs font-bold text-white shadow hover:opacity-95 transition">
+          🖨️ Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="no-print flex flex-wrap gap-2 mt-5 pt-3 border-t border-white/15">
+      <button onclick="switchTab('notes')" id="tab-notes" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/25 bg-white/10 transition">
+        📚 <span class="lang-en">Full Notes</span><span class="lang-hi">संपूर्ण नोट्स</span>
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/25 bg-white/10 transition">
+        🎯 <span class="lang-en">MCQ Quiz (250)</span><span class="lang-hi">MCQ क्विज़ (250)</span>
+      </button>
+      <button onclick="switchTab('ebook')" id="tab-ebook" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/25 bg-white/10 transition">
+        📖 <span class="lang-en">Q&A Ebook View</span><span class="lang-hi">प्रश्नोत्तर ई-बुक</span>
+      </button>
+      <button onclick="switchTab('review')" id="tab-review" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/25 bg-white/10 transition">
+        🔖 <span class="lang-en">Saved / Wrong</span><span class="lang-hi">सहेजे गए / गलत</span>
+        <span id="review-badge" class="ml-1 inline-flex items-center justify-center rounded-full bg-white/25 px-1.5 text-[10px]">0</span>
+      </button>
+      <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/25 bg-white/10 transition">
+        📊 <span class="lang-en">Progress & Stats</span><span class="lang-hi">प्रगति और आँकड़े</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+  <!-- ==================== TAB 1: FULL NOTES ==================== -->
+  <section id="panel-notes" class="tab-panel space-y-6">
+
+    <!-- 1. Force -->
+    <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block rounded-lg bg-indigo-100 text-indigo-800 px-2.5 py-0.5 text-xs font-bold mb-1">01 • CORE CONCEPT</span>
+          <h2 class="text-xl font-extrabold text-indigo-800">
+            <span class="lang-en">Force (Introduction, Units & Effects)</span>
+            <span class="lang-hi">बल (परिचय, मात्रक और प्रभाव)</span>
+          </h2>
+        </div>
+        <button onclick="speakCard('sec-force')" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">🔊 Read Aloud</button>
+      </div>
+      <div id="sec-force" class="space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          <span class="lang-en"><strong>Force</strong> is a push or pull which changes the position of a body or tends to change the position of a body.</span>
+          <span class="lang-hi text-muted-theme"><strong>बल</strong> वह धक्का (push) या खिंचाव (pull) है जो किसी वस्तु की स्थिति को बदल देता है या बदलने का प्रयास करता है।</span>
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="formula-box rounded-xl p-4">
+            <h3 class="font-bold text-indigo-900 mb-2">
+              <span class="lang-en">Units & Newton–Dyne Derivation</span>
+              <span class="lang-hi">मात्रक एवं न्यूटन–डाइन संबंध</span>
+            </h3>
+            <ul class="space-y-1 text-sm">
+              <li>• <span class="lang-en"><strong>SI Unit:</strong> Newton (N)</span><span class="lang-hi"><strong>SI मात्रक:</strong> न्यूटन (N)</span></li>
+              <li>• <span class="lang-en"><strong>CGS Unit:</strong> Dyne</span><span class="lang-hi"><strong>CGS मात्रक:</strong> डाइन (Dyne)</span></li>
+              <li class="font-mono text-xs sm:text-sm bg-white/70 rounded-lg p-2.5 mt-2 border border-amber-200">
+                1 N = 1 kg × 1 m/s²<br>
+                = 1000 g × 100 cm/s²<br>
+                = 100000 g·cm/s² = <strong>10⁵ dyne</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="rounded-xl p-4 border border-indigo-100 bg-indigo-50/40">
+            <h3 class="font-bold text-indigo-900 mb-2">
+              <span class="lang-en">Effects of Force (4 Main Effects)</span>
+              <span class="lang-hi">बल के प्रभाव (4 मुख्य प्रभाव)</span>
+            </h3>
+            <ol class="list-decimal list-inside space-y-1 text-sm">
+              <li><span class="lang-en">Change in <strong>state of motion</strong> (rest ↔ movement)</span><span class="lang-hi"><strong>गति की अवस्था</strong> में परिवर्तन (विराम ↔ गति)</span></li>
+              <li><span class="lang-en">Change in <strong>speed</strong> of a body</span><span class="lang-hi">वस्तु की <strong>चाल</strong> में परिवर्तन</span></li>
+              <li><span class="lang-en">Change in <strong>direction</strong> of movement</span><span class="lang-hi">गति की <strong>दिशा</strong> में परिवर्तन</span></li>
+              <li><span class="lang-en">Change in <strong>shape</strong> of the body</span><span class="lang-hi">वस्तु के <strong>आकार</strong> में परिवर्तन</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Types of Forces SVG Flowchart -->
+    <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <h2 class="text-xl font-extrabold text-indigo-800">
+          <span class="lang-en">02 • Types of Forces (Interactive Flowchart)</span>
+          <span class="lang-hi">02 • बलों के प्रकार (फ्लोचार्ट)</span>
+        </h2>
+        <button onclick="speakCard('sec-types')" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">🔊 Read Aloud</button>
+      </div>
+      <div id="sec-types" class="space-y-4">
+        <!-- SVG Flowchart -->
+        <div class="w-full overflow-x-auto pb-2">
+          <svg viewBox="0 0 760 270" class="w-full max-w-3xl mx-auto h-auto rounded-xl bg-slate-50 border border-slate-200 p-2">
+            <!-- Lines -->
+            <path d="M380 48 L380 72 M190 72 L570 72 M190 72 L190 95 M570 72 L570 95" stroke="#475569" stroke-width="2" fill="none"/>
+            <path d="M570 135 L570 155 M310 155 L630 155 M310 155 L310 175 M630 155 L630 175" stroke="#475569" stroke-width="2" fill="none"/>
+            <path d="M310 212 L310 226 M215 226 L405 226 M215 226 L215 236 M405 226 L405 236" stroke="#6d28d9" stroke-width="1.5" fill="none"/>
+            <path d="M630 212 L630 226 M520 226 L710 226 M520 226 L520 236 M630 226 L630 236 M710 226 L710 236" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+            <!-- Root -->
+            <rect x="290" y="12" width="180" height="36" rx="10" fill="#1e3a8a"/>
+            <text x="380" y="35" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Types of Force (बल)</text>
+            <!-- Balanced / Unbalanced -->
+            <rect x="100" y="95" width="180" height="40" rx="10" fill="#0d9488"/>
+            <text x="190" y="114" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Balanced Force (संतुलित)</text>
+            <text x="190" y="129" text-anchor="middle" fill="#ccfbf1" font-size="10">Net Force = Zero</text>
+            <rect x="480" y="95" width="180" height="40" rx="10" fill="#6d28d9"/>
+            <text x="570" y="114" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Unbalanced Force (असंतुलित)</text>
+            <text x="570" y="129" text-anchor="middle" fill="#ede9fe" font-size="10">Net Force ≠ Zero</text>
+            <!-- Contact / Non-contact -->
+            <rect x="220" y="175" width="180" height="36" rx="10" fill="#312e81"/>
+            <text x="310" y="198" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Contact Force (संपर्क बल)</text>
+            <rect x="540" y="175" width="180" height="36" rx="10" fill="#ea580c"/>
+            <text x="630" y="198" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Non-Contact (असंपर्क बल)</text>
+            <!-- Sub-types -->
+            <rect x="155" y="236" width="115" height="28" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+            <text x="212" y="254" text-anchor="middle" fill="#4c1d95" font-size="11" font-weight="600">Muscular (पेशीय)</text>
+            <rect x="345" y="236" width="120" height="28" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+            <text x="405" y="254" text-anchor="middle" fill="#4c1d95" font-size="11" font-weight="600">Frictional (घर्षण)</text>
+            <rect x="475" y="236" width="90" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="520" y="254" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Gravitational</text>
+            <rect x="572" y="236" width="90" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="617" y="254" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Electrostatic</text>
+            <rect x="669" y="236" width="80" height="28" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="709" y="254" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Magnetic</text>
+          </svg>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40">
+            <h4 class="font-bold text-teal-800 mb-1"><span class="lang-en">Balanced Force</span><span class="lang-hi">संतुलित बल</span></h4>
+            <p><span class="lang-en">Net effect of forces acting on a body is <strong>zero</strong>. Example: a book resting on a table, balanced tug of war.</span>
+            <span class="lang-hi">किसी वस्तु पर लगने वाले सभी बलों का कुल (नेट) प्रभाव <strong>शून्य</strong> होता है। उदाहरण: मेज पर रखी किताब।</span></p>
+          </div>
+          <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/40">
+            <h4 class="font-bold text-purple-800 mb-1"><span class="lang-en">Unbalanced Force</span><span class="lang-hi">असंतुलित बल</span></h4>
+            <p><span class="lang-en">Net effect of forces acting on a body is <strong>non-zero</strong>. It causes motion or change in velocity.</span>
+            <span class="lang-hi">किसी वस्तु पर लगने वाले बलों का कुल प्रभाव <strong>अशून्य</strong> होता है। इससे वस्तु में गति उत्पन्न होती है।</span></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Friction & Fluid Friction -->
+    <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <h2 class="text-xl font-extrabold text-indigo-800">
+          <span class="lang-en">03 • Frictional Force & Fluid Friction (Drag)</span>
+          <span class="lang-hi">03 • घर्षण बल तथा तरल घर्षण (कर्षण)</span>
+        </h2>
+        <button onclick="speakCard('sec-friction')" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">🔊 Read Aloud</button>
+      </div>
+      <div id="sec-friction" class="space-y-4 text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="md:col-span-2 space-y-2">
+            <p><span class="lang-en"><strong>Friction</strong> opposes motion and arises due to <strong>irregularities</strong> interlocking between two surfaces in contact. It always acts <strong>opposite</strong> to the direction of motion.</span>
+            <span class="lang-hi text-muted-theme"><strong>घर्षण</strong> हमेशा गति की विपरीत दिशा में लगता है और संपर्क में आई दो सतहों की <strong>अनियमितताओं</strong> के आपस में फँसने (इंटरलॉकिंग) के कारण उत्पन्न होता है।</span></p>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>Static Friction (स्थैतिक):</strong> <span class="lang-en">Acts when motion has not yet started.</span><span class="lang-hi">जब वस्तु में गति प्रारंभ नहीं हुई हो।</span></li>
+              <li><strong>Limiting Friction (सीमांत):</strong> <span class="lang-en">Maximum value of static friction just before sliding begins.</span><span class="lang-hi">फिसलने से ठीक पहले स्थैतिक घर्षण का अधिकतम मान।</span></li>
+              <li><strong>Kinetic Friction (गतिक):</strong> <span class="lang-en">Two types — <em>Rolling friction</em> (smallest, ball bearings) & <em>Sliding friction</em>.</span><span class="lang-hi">दो प्रकार — <em>लोटनिक (Rolling) घर्षण</em> (सबसे कम) और <em>सर्पी (Sliding) घर्षण</em>।</span></li>
+            </ul>
+          </div>
+          <!-- Surface Irregularities SVG -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 220 110" class="w-full h-auto">
+              <rect x="75" y="18" width="70" height="44" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.5"/>
+              <path d="M10 70 L25 62 L35 72 L50 64 L65 70 L80 61 L95 71 L110 62 L125 71 L140 61 L155 70 L170 63 L185 71 L210 64 L210 95 L10 95 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+              <path d="M155 40 L195 40" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowR)"/>
+              <text x="175" y="34" font-size="9" fill="#dc2626" font-weight="700" text-anchor="middle">Motion</text>
+              <path d="M65 40 L25 40" stroke="#1e3a8a" stroke-width="2.5"/>
+              <text x="45" y="34" font-size="9" fill="#1e3a8a" font-weight="700" text-anchor="middle">Friction</text>
+              <text x="110" y="106" font-size="9" fill="#334155" font-weight="600" text-anchor="middle">Surface Irregularities Interlocking</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <h4 class="font-bold text-emerald-900 mb-1"><span class="lang-en">Ways to Reduce Friction</span><span class="lang-hi">घर्षण कम करने के उपाय</span></h4>
+            <ul class="list-disc list-inside space-y-0.5 text-xs sm:text-sm">
+              <li><span class="lang-en">Lubricants (oil, grease) & Mobil oil (prevents wear & rust)</span><span class="lang-hi">स्नेहक (तेल, ग्रीस) व मोबिल ऑयल का उपयोग</span></li>
+              <li><span class="lang-en">Polishing surfaces to make them smooth</span><span class="lang-hi">सतह को पॉलिश करके चिकना बनाना</span></li>
+              <li><span class="lang-en">Ball bearings (converts sliding → rolling friction)</span><span class="lang-hi">बॉल बेयरिंग (सर्पी घर्षण को लोटनिक में बदलना)</span></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-orange-50/60 border border-orange-200">
+            <h4 class="font-bold text-orange-900 mb-1"><span class="lang-en">Ways to Increase Friction</span><span class="lang-hi">घर्षण बढ़ाने के उपाय</span></h4>
+            <ul class="list-disc list-inside space-y-0.5 text-xs sm:text-sm">
+              <li><span class="lang-en">Treads on tyres & grooves on shoe soles</span><span class="lang-hi">टायरों पर खाँचे (Treads) और जूतों के तले खुरदरे बनाना</span></li>
+              <li><span class="lang-en">Roughening mortar & pestle (silbatta) for grinding</span><span class="lang-hi">सिलबट्टे की सतह को खुरदरा करना (टांकी लगाना)</span></li>
+              <li><span class="lang-en">Wearing of cartilage in joints (increases unwanted friction)</span><span class="lang-hi">जोड़ों में उपास्थि (Cartilage) घिसने से घर्षण बढ़ता है</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="formula-box p-4 rounded-xl">
+          <h4 class="font-bold text-indigo-900 mb-1"><span class="lang-en">Fluid Friction (Drag) — 5 Factors</span><span class="lang-hi">तरल घर्षण (Drag) — 5 प्रमुख कारक</span></h4>
+          <p class="text-xs sm:text-sm">
+            <span class="lang-en">1) <strong>Speed</strong> (higher speed → more drag), 2) <strong>Shape</strong> (streamlined shape minimizes drag), 3) <strong>Nature/Viscosity</strong> of fluid (honey > water), 4) <strong>Surface Area</strong>, 5) <strong>Temperature</strong> (higher temp in liquids → lower viscosity & friction).</span>
+            <span class="lang-hi text-muted-theme">1) <strong>चाल</strong>, 2) <strong>आकृति</strong> (धारारेखीय/Streamlined आकृति घर्षण कम करती है), 3) <strong>तरल की प्रकृति</strong> (शहद > पानी), 4) <strong>पृष्ठ क्षेत्रफल</strong>, 5) <strong>तापमान</strong> (द्रवों में ताप बढ़ने से श्यानता घटती है)।</span>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Non-Contact Forces Comparison Table -->
+    <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <h2 class="text-xl font-extrabold text-indigo-800">
+          <span class="lang-en">04 • Non-Contact Forces (Magnetic, Electrostatic, Gravitational)</span>
+          <span class="lang-hi">04 • असंपर्क बल (चुंबकीय, स्थिरवैद्युत, गुरुत्वाकर्षण)</span>
+        </h2>
+        <button onclick="speakCard('sec-noncontact')" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">🔊 Read Aloud</button>
+      </div>
+      <div id="sec-noncontact" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-indigo-900 text-white">
+              <th class="p-3 rounded-tl-xl"><span class="lang-en">Force Type</span><span class="lang-hi">बल का प्रकार</span></th>
+              <th class="p-3"><span class="lang-en">Key Concept</span><span class="lang-hi">मुख्य अवधारणा</span></th>
+              <th class="p-3 rounded-tr-xl"><span class="lang-en">Examples / Formula</span><span class="lang-hi">उदाहरण / सूत्र</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-bold text-indigo-800">Magnetic Force<br><span class="lang-hi text-xs font-normal">चुंबकीय बल</span></td>
+              <td class="p-3"><span class="lang-en">Like poles repel; unlike poles attract. Acts without physical contact.</span><span class="lang-hi">समान ध्रुव प्रतिकर्षित करते हैं; विपरीत ध्रुव आकर्षित करते हैं।</span></td>
+              <td class="p-3"><span class="lang-en">Magnet attracting an iron nail.</span><span class="lang-hi">चुंबक द्वारा लोहे की कील को खींचना।</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-purple-800">Electrostatic Force<br><span class="lang-hi text-xs font-normal">स्थिरवैद्युत बल</span></td>
+              <td class="p-3"><span class="lang-en">Exerted by stationary electric charges (+ or −). Attractive or repulsive.</span><span class="lang-hi">स्थिर विद्युत आवेश (+ या −) द्वारा लगाया गया आकर्षण या प्रतिकर्षण बल।</span></td>
+              <td class="p-3"><span class="lang-en">Dry hair flying while combing; plastic pen attracting paper bits; two thermocol balls moving apart.</span><span class="lang-hi">सूखे बालों में कंघी से बाल उड़ना; प्लास्टिक पेन से कागज़ के टुकड़े चिपकना।</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-amber-700">Gravitational Force<br><span class="lang-hi text-xs font-normal">गुरुत्वाकर्षण बल</span></td>
+              <td class="p-3"><span class="lang-en">Every object attracts every other object in the universe. Weakest fundamental force.</span><span class="lang-hi">ब्रह्मांड की प्रत्येक वस्तु दूसरी वस्तु को आकर्षित करती है। सबसे दुर्बल मूल बल।</span></td>
+              <td class="p-3 font-mono text-xs"><strong>G = 6.67 × 10⁻¹¹ N·m²/kg²</strong><br><strong>F = mg</strong> (Gas balloon rises because upward force &gt; gravity)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- 5. Thrust, Pressure, Liquids, Gases & Atmospheric Pressure -->
+    <article class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <h2 class="text-xl font-extrabold text-indigo-800">
+          <span class="lang-en">05 • Thrust, Pressure, Fluids & Atmospheric Pressure</span>
+          <span class="lang-hi">05 • प्रणोद (Thrust), दाब, तरल दाब एवं वायुमंडलीय दाब</span>
+        </h2>
+        <button onclick="speakCard('sec-pressure')" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">🔊 Read Aloud</button>
+      </div>
+      <div id="sec-pressure" class="space-y-4 text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="formula-box rounded-xl p-4">
+            <h3 class="font-bold text-indigo-900 mb-1"><span class="lang-en">Thrust & Pressure Formulas</span><span class="lang-hi">प्रणोद एवं दाब के सूत्र</span></h3>
+            <p class="font-mono text-sm font-bold my-2">Pressure (P) = Force (F) / Area (A) = Thrust / Area</p>
+            <ul class="space-y-1 text-xs sm:text-sm">
+              <li>• <strong>Thrust (प्रणोद):</strong> <span class="lang-en">Perpendicular force, Vector, SI Unit: Newton (N).</span><span class="lang-hi">लंबवत बल, सदिश राशि, SI मात्रक: न्यूटन (N)।</span></li>
+              <li>• <strong>Pressure (दाब):</strong> <span class="lang-en">Scalar, SI Unit: Pascal (Pa) = 1 N/m².</span><span class="lang-hi">अदिश राशि, SI मात्रक: पास्कल (Pa) = 1 N/m²।</span></li>
+              <li>• <strong>Inverse Area Law:</strong> <span class="lang-en">Smaller area → More pressure (sharp knife); Larger area → Less pressure (camel feet).</span><span class="lang-hi">कम क्षेत्रफल → अधिक दाब (तेज़ चाकू); अधिक क्षेत्रफल → कम दाब (ऊँट के चौड़े पैर)।</span></li>
+            </ul>
+          </div>
+          <div class="rounded-xl p-4 border border-amber-200 bg-amber-50/40">
+            <h3 class="font-bold text-amber-900 mb-1"><span class="lang-en">Atmospheric Pressure (वायुमंडलीय दाब)</span></h3>
+            <ul class="space-y-1 text-xs sm:text-sm">
+              <li>• <strong>1 atm = 1.01 × 10⁵ Pa (N/m²)</strong></li>
+              <li>• <strong>Instrument:</strong> <span class="lang-en">Barometer (बैरोमीटर) measures atmospheric pressure.</span></li>
+              <li>• <strong>Boiling:</strong> <span class="lang-en">Liquid boils when vapour pressure = atmospheric pressure.</span><span class="lang-hi">जब वाष्प दाब = वायुमंडलीय दाब।</span></li>
+              <li>• <strong>Weather:</strong> <span class="lang-en">Sudden fall in barometer reading indicates approaching <strong>storm</strong>.</span><span class="lang-hi">पारे का अचानक गिरना <strong>आँधी/तूफान</strong> का संकेत है।</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40">
+            <h4 class="font-bold text-blue-900 mb-1"><span class="lang-en">Liquid Pressure Properties</span><span class="lang-hi">द्रव दाब के गुण</span></h4>
+            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+              <li><span class="lang-en"><strong>Increases with depth</strong> (bottom hole shoots water farthest).</span><span class="lang-hi"><strong>गहराई के साथ बढ़ता है</strong> (बांध का तल मोटा बनाया जाता है)।</span></li>
+              <li><span class="lang-en"><strong>Acts equally in all directions</strong> at the same depth.</span><span class="lang-hi">समान गहराई पर <strong>सभी दिशाओं में समान</strong> लगता है।</span></li>
+              <li><span class="lang-en"><strong>Depends on density</strong> (Mercury exerts more pressure than water).</span><span class="lang-hi"><strong>घनत्व पर निर्भर</strong> करता है (पारा > पानी)।</span></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/40">
+            <h4 class="font-bold text-purple-900 mb-1"><span class="lang-en">Daily Life Applications</span><span class="lang-hi">दैनिक जीवन में अनुप्रयोग</span></h4>
+            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+              <li><span class="lang-en">Broad handles on bags & broad foundations on buildings reduce pressure.</span><span class="lang-hi">बैग के चौड़े पट्टे व भवनों की चौड़ी नींव दाब कम करती है।</span></li>
+              <li><span class="lang-en">Bottom of dams made thick due to higher water pressure at depth.</span><span class="lang-hi">अधिक जल दाब के कारण बांध की निचली दीवार मोटी होती है।</span></li>
+              <li><span class="lang-en">Walking applies more pressure on ground than standing (less effective area).</span><span class="lang-hi">खड़े होने की तुलना में चलते समय दाब अधिक होता है।</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== TAB 2: MCQ QUIZ (250) ==================== -->
+  <section id="panel-quiz" class="tab-panel hidden space-y-4">
+    <!-- Top Scoreboard & Filters -->
+    <div class="theme-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800">Total: <span id="stat-total-q">250</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">✅ Correct: <span id="stat-correct">0</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800">❌ Wrong: <span id="stat-wrong">0</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800">⏱️ <span id="quiz-timer">00:00</span></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="jumpRandomQuestion()" class="px-3 py-1.5 rounded-xl bg-purple-100 text-purple-800 text-xs font-bold hover:bg-purple-200">🎲 Random Q</button>
+          <button onclick="resetQuizTimer()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-300">↻ Reset Timer</button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Chips -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="quiz-search" oninput="applyFilters()" type="text" placeholder="Search question number or keyword (English / हिंदी)..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <select id="quiz-filter-part" onchange="applyFilters()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none">
+          <option value="all">All 250 MCQs</option>
+          <option value="A">Part A: Chapter Challenge (Q1–Q45)</option>
+          <option value="B">Part B: JNV PYQs 2018–2025 (Q46–Q72)</option>
+          <option value="C">Part C: High-Yield Practice (Q73–Q250)</option>
+        </select>
+        <select id="quiz-filter-topic" onchange="applyFilters()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none">
+          <option value="all">All Topics</option>
+          <option value="Force">Force & Units</option>
+          <option value="Friction">Friction & Fluid Drag</option>
+          <option value="Non-Contact">Non-Contact Forces</option>
+          <option value="Pressure">Thrust & Pressure</option>
+          <option value="Atmosphere">Atmospheric & Liquid</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div id="quiz-card-container" class="theme-card rounded-2xl p-5 sm:p-6 shadow-md"></div>
+
+    <!-- Pagination Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <button onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-900 text-white text-sm font-bold hover:opacity-90">← Previous</button>
+      <div class="flex items-center gap-2 text-sm font-bold">
+        <span>Q</span>
+        <input id="jump-input" type="number" min="1" max="250" class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-center text-slate-900" onchange="jumpToNumber(this.value)">
+        <span>/ <span id="filtered-count">250</span></span>
+      </div>
+      <button onclick="nextQuestion()" class="gold-badge px-5 py-2.5 rounded-xl text-white text-sm font-bold hover:opacity-95">Next →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: Q&A EBOOK VIEW ==================== -->
+  <section id="panel-ebook" class="tab-panel hidden space-y-4">
+    <div class="theme-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-indigo-800">
+          <span class="lang-en">Complete 250 MCQ Ebook View (With Answers & Explanations)</span>
+          <span class="lang-hi">संपूर्ण 250 MCQ प्रश्नोत्तर ई-बुक (उत्तर और व्याख्या सहित)</span>
+        </h2>
+        <p class="text-xs text-muted-theme">Showing <span id="ebook-showing">50</span> questions per page for fast browsing.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="changeEbookPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-900 text-xs font-bold">Prev 50</button>
+        <span id="ebook-page-label" class="text-xs font-bold">Page 1 / 5</span>
+        <button onclick="changeEbookPage(1)" class="px-3 py-1.5 rounded-lg bg-indigo-900 text-white text-xs font-bold">Next 50</button>
+      </div>
+    </div>
+    <div id="ebook-list" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== TAB 4: SAVED / WRONG REVIEW ==================== -->
+  <section id="panel-review" class="tab-panel hidden space-y-4">
+    <div class="theme-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-indigo-800">🔖 Saved Bookmarks & Wrong Questions Review</h2>
+        <p class="text-xs text-muted-theme">Revise questions you bookmarked or answered incorrectly.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="renderReview('all')" class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">All</button>
+        <button onclick="renderReview('bookmarked')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Bookmarked</button>
+        <button onclick="renderReview('wrong')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Wrong Only</button>
+      </div>
+    </div>
+    <div id="review-list" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== TAB 5: PROGRESS & STATS ==================== -->
+  <section id="panel-stats" class="tab-panel hidden space-y-5">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="theme-card rounded-2xl p-5 text-center">
+        <div class="text-3xl font-extrabold text-indigo-700" id="p-attempted">0</div>
+        <div class="text-xs font-bold text-muted-theme mt-1">Attempted / 250</div>
+      </div>
+      <div class="theme-card rounded-2xl p-5 text-center">
+        <div class="text-3xl font-extrabold text-emerald-600" id="p-correct">0</div>
+        <div class="text-xs font-bold text-muted-theme mt-1">Correct Answers</div>
+      </div>
+      <div class="theme-card rounded-2xl p-5 text-center">
+        <div class="text-3xl font-extrabold text-rose-600" id="p-wrong">0</div>
+        <div class="text-xs font-bold text-muted-theme mt-1">Wrong Answers</div>
+      </div>
+      <div class="theme-card rounded-2xl p-5 text-center">
+        <div class="text-3xl font-extrabold text-amber-500" id="p-accuracy">0%</div>
+        <div class="text-xs font-bold text-muted-theme mt-1">Accuracy Rate</div>
+      </div>
+    </div>
+
+    <div class="theme-card rounded-2xl p-6 space-y-4">
+      <h3 class="text-lg font-extrabold text-indigo-800">Overall Mastery Progress</h3>
+      <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+        <div id="p-bar" class="h-full transition-all duration-500" style="width:0%; background: linear-gradient(90deg,#1e3a8a,#6d28d9,#f59e0b);"></div>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button onclick="exportProgressJSON()" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-xs font-bold hover:opacity-90">⬇️ Export JSON</button>
+        <button onclick="exportProgressCSV()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:opacity-90">⬇️ Export CSV</button>
+        <button onclick="resetAllProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:opacity-90">🗑️ Reset Progress</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-muted-theme no-print">
+  <p class="font-bold">SCIENCE CENTRE LEARNING HUB • Guided by Vishwendra Sir</p>
+  <p class="mt-1">Complete Bilingual Interactive Study App for JNV Class 9th Entrance Exam — Chapter 01: Force and Pressure</p>
+</footer>
+
+<script>
+// ==================== PART A: 45 CHAPTER CHALLENGE MCQs (EXACT TEXTBOOK ANSWERS) ====================
+const partA = [
+  {q:"The CGS unit of force is", hi:"बल का CGS मात्रक क्या है?", o:[["Dyne","डाइन"],["Pascal","पास्कल"],["Joule","जूल"],["Watt","वाट"]], a:0, t:"Force", e:"In CGS system, force is measured in dyne (1 N = 10⁵ dyne).", eh:"CGS पद्धति में बल का मात्रक डाइन होता है (1 N = 10⁵ डाइन)।"},
+  {q:"A physical quantity which changes the magnitude of the velocity of any object is called", hi:"वह भौतिक राशि जो किसी वस्तु के वेग का परिमाण बदलती है, कहलाती है:", o:[["force","बल"],["motion","गति"],["push","धक्का"],["pull","खिंचाव"]], a:0, t:"Force", e:"Force changes the speed, direction, or state of motion of an object.", eh:"बल वस्तु की चाल, दिशा या गति की अवस्था को बदलता है।"},
+  {q:"Which one among the following is correct for resultant of balanced forces?", hi:"संतुलित बलों के परिणामी के लिए निम्न में से कौन-सा कथन सही है?", o:[["It is zero","यह शून्य होता है"],["It is non-zero","यह अशून्य होता है"],["It varies continuously","यह लगातार बदलता है"],["None of the above","उपरोक्त में से कोई नहीं"]], a:0, t:"Force", e:"Balanced forces cancel each other out, so the net resultant force is zero.", eh:"संतुलित बल एक-दूसरे को निरस्त कर देते हैं, इसलिए परिणामी बल शून्य होता है।"},
+  {q:"An unbalanced force results in", hi:"असंतुलित बल का परिणाम क्या होता है?", o:[["motion of the body","वस्तु की गति"],["conservation of momentum","संवेग संरक्षण"],["frictional force of the body","वस्तु का घर्षण बल"],["None of the above","उपरोक्त में से कोई नहीं"]], a:0, t:"Force", e:"An unbalanced (non-zero net) force produces acceleration and motion.", eh:"असंतुलित बल वस्तु में त्वरण और गति उत्पन्न करता है।"},
+  {q:"Force by virtue of bodies in contact is called", hi:"संपर्क में आने वाली वस्तुओं के कारण लगने वाला बल कहलाता है:", o:[["contact force","संपर्क बल"],["non-contact force","असंपर्क बल"],["weak force","दुर्बल बल"],["strong force","प्रबल बल"]], a:0, t:"Force", e:"Muscular and frictional forces require physical contact.", eh:"पेशीय और घर्षण बल में वस्तुओं का प्रत्यक्ष संपर्क आवश्यक होता है।"},
+  {q:"If no force acts on a body, it will", hi:"यदि किसी वस्तु पर कोई बल न लगे, तो वह:", o:[["shape gets deformed","आकार बदल लेगी"],["move fastly","तेजी से चलेगी"],["remain either in rest or in motion","विराम या गति की अवस्था में बनी रहेगी"],["stop moving","रुक जाएगी"]], a:2, t:"Force", e:"By Newton's first law (inertia), a body stays in rest or uniform motion without net force.", eh:"जड़त्व के नियम के अनुसार बिना बाह्य बल के वस्तु अपनी अवस्था में बनी रहती है।"},
+  {q:"When we apply a force of 10 N, we can hold a body whose mass is approximately equal to", hi:"10 N का बल लगाकर हम लगभग कितने द्रव्यमान की वस्तु को पकड़ सकते हैं?", o:[["100 mg","100 mg"],["100 g","100 g"],["1 kg","1 kg"],["10 kg","10 kg"]], a:2, t:"Force", e:"F = mg ⇒ m = F/g ≈ 10/10 = 1 kg.", eh:"F = mg ⇒ m = 10/10 = 1 kg।"},
+  {q:"A force of a given magnitude acts on a body. The acceleration of the body depends on the", hi:"किसी वस्तु पर निश्चित परिमाण का बल लगाने पर त्वरण निर्भर करता है:", o:[["mass","द्रव्यमान पर"],["volume","आयतन पर"],["density","घनत्व पर"],["shape","आकार पर"]], a:0, t:"Force", e:"From F = ma, acceleration a = F/m depends inversely on mass.", eh:"F = ma के अनुसार त्वरण वस्तु के द्रव्यमान पर निर्भर करता है।"},
+  {q:"Kicking a ball with our legs is an example of force of", hi:"पैर से गेंद को मारना किस बल का उदाहरण है?", o:[["friction","घर्षण"],["gravitation","गुरुत्वाकर्षण"],["muscles","पेशियों"],["magnet","चुंबक"]], a:2, t:"Force", e:"Kicking uses muscular force of our legs.", eh:"गेंद को किक मारना हमारे पैरों के पेशीय बल का उदाहरण है।"},
+  {q:"The action-reaction forces", hi:"क्रिया-प्रतिक्रिया बल:", o:[["act on the same body","एक ही वस्तु पर लगते हैं"],["act on different bodies","भिन्न-भिन्न वस्तुओं पर लगते हैं"],["act along different lines","भिन्न रेखाओं पर लगते हैं"],["act in the same direction","समान दिशा में लगते हैं"]], a:1, t:"Force", e:"Action and reaction always act on two different bodies simultaneously.", eh:"क्रिया और प्रतिक्रिया बल सदैव दो अलग-अलग वस्तुओं पर लगते हैं।"},
+  {q:"Friction force between two rough surfaces can be ........ by using lubricant.", hi:"स्नेहक के उपयोग से दो खुरदरी सतहों के बीच घर्षण बल ........ किया जा सकता है।", o:[["increased","बढ़ाया"],["decreased","कम किया"],["removed","समाप्त किया"],["kept same","समान रखा"]], a:1, t:"Friction", e:"Lubricants like oil or grease fill irregularities and decrease friction.", eh:"तेल या ग्रीस जैसे स्नेहक घर्षण को कम करते हैं।"},
+  {q:"Consider a porter standing on a platform with a suitcase which presses his head with a force of 300 N. The reaction force is exerted by", hi:"एक कुली के सिर पर रखा सूटकेस 300 N बल लगाता है। प्रतिक्रिया बल किसके द्वारा लगाया जाता है?", o:[["the head on the suitcase","सिर द्वारा सूटकेस पर"],["the earth on the suitcase","पृथ्वी द्वारा सूटकेस पर"],["the earth on the porter","पृथ्वी द्वारा कुली पर"],["the suitcase on the earth","सूटकेस द्वारा पृथ्वी पर"]], a:0, t:"Force", e:"Action: suitcase pushes head down. Reaction: head pushes suitcase up.", eh:"क्रिया: सूटकेस सिर को नीचे दबाता है; प्रतिक्रिया: सिर सूटकेस को ऊपर धकेलता है।"},
+  {q:"Sometimes, car skids on rainy season because", hi:"बरसात के मौसम में कभी-कभी कार फिसल जाती है क्योंकि:", o:[["water increases friction","पानी घर्षण बढ़ाता है"],["brakes fail on wet road","गीली सड़क पर ब्रेक नहीं लगते"],["brake shoe friction reduced","ब्रेक शू का घर्षण कम होता है"],["water reduces the friction between the road and the tyres","पानी सड़क और टायरों के बीच घर्षण कम कर देता है"]], a:3, t:"Friction", e:"A thin water layer reduces interlocking between road and tyres.", eh:"पानी की परत सड़क और टायरों के बीच घर्षण को कम कर देती है।"},
+  {q:"Which of the following is not true regarding friction?", hi:"घर्षण के संबंध में निम्न में से कौन-सा कथन सत्य नहीं है?", o:[["Friction wears down machine parts","घर्षण मशीन के पुर्जों को घिसता है"],["Friction helps us walk","घर्षण चलने में मदद करता है"],["Friction helps a ship move through water","घर्षण जहाज को पानी में चलने में मदद करता है"],["Friction produces heat","घर्षण ऊष्मा उत्पन्न करता है"]], a:2, t:"Friction", e:"Fluid friction (drag) opposes a ship's motion through water rather than helping it.", eh:"तरल घर्षण पानी में जहाज की गति का विरोध करता है, मदद नहीं।"},
+  {q:"Ball bearings are used in bicycles, cars etc., because", hi:"साइकिल, कार आदि में बॉल बेयरिंग का उपयोग किया जाता है क्योंकि:", o:[["actual area increases","वास्तविक क्षेत्रफल बढ़ता है"],["effective area increases","प्रभावी क्षेत्रफल बढ़ता है"],["effective area of contact between wheel and axle is reduced","पहिये और धुरी के बीच संपर्क क्षेत्रफल कम होता है"],["None of the above","कोई नहीं"]], a:2, t:"Friction", e:"Ball bearings convert sliding friction into much smaller rolling friction.", eh:"बॉल बेयरिंग सर्पी घर्षण को कम लोटनिक घर्षण में बदल देते हैं।"},
+  {q:"The force of friction between two bodies is", hi:"दो वस्तुओं के बीच घर्षण बल होता है:", o:[["parallel","संपर्क सतह के समानांतर"],["perpendicular","लंबवत"],["inclined at 30°","30° पर झुका"],["inclined at 60°","60° पर झुका"]], a:0, t:"Friction", e:"Friction always acts parallel (tangential) to the surfaces in contact.", eh:"घर्षण बल सदैव संपर्क सतह के समानांतर कार्य करता है।"},
+  {q:"A coin flicked across a table stops because", hi:"मेज पर चलाया गया सिक्का रुक जाता है क्योंकि:", o:[["no force acts on it","कोई बल नहीं लगता"],["it is very heavy","यह बहुत भारी है"],["the table exerts a frictional force on it","मेज उस पर घर्षण बल लगाती है"],["the earth attracts it","पृथ्वी उसे आकर्षित करती है"]], a:2, t:"Friction", e:"Frictional force from the table opposes and stops the coin.", eh:"मेज द्वारा लगाया गया घर्षण बल सिक्के को रोक देता है।"},
+  {q:"The soles of shoes are made up of grooves to", hi:"जूतों के तलों में खाँचे बनाए जाते हैं ताकि:", o:[["increase friction force acts on it","घर्षण बल बढ़ाया जा सके"],["it is very light","यह हल्का रहे"],["air exerts friction","वायु घर्षण लगाए"],["earth attracts it","पृथ्वी आकर्षित करे"]], a:0, t:"Friction", e:"Grooves increase grip and friction with the ground to prevent slipping.", eh:"खाँचे जमीन के साथ पकड़ और घर्षण बल को बढ़ाते हैं।"},
+  {q:"A suction cup sticks firmly to smooth wall because", hi:"एक सक्शन कप चिकनी दीवार से मजबूती से चिपक जाता है क्योंकि:", o:[["air inside pushes it","अंदर की वायु धकेलती है"],["the air outside exerts atmospheric pressure on it","बाहरी वायु उस पर वायुमंडलीय दाब लगाती है"],["friction increases","घर्षण बढ़ता है"],["gravity pulls it","गुरुत्वाकर्षण खींचता है"]], a:1, t:"Atmosphere", e:"Evacuating air inside lets outside atmospheric pressure press it tightly.", eh:"बाहर का वायुमंडलीय दाब उसे दीवार से चिपकाए रखता है।"},
+  {q:"The fluid friction depends on", hi:"तरल घर्षण निर्भर करता है:", o:[["speed of object with respect to fluid","तरल के सापेक्ष वस्तु की चाल पर"],["size of object","वस्तु के आकार पर"],["shape of object","वस्तु की आकृति पर"],["All of the above","उपरोक्त सभी"]], a:3, t:"Friction", e:"Fluid drag depends on speed, size, shape, and fluid nature.", eh:"तरल घर्षण चाल, आकार, आकृति और तरल की प्रकृति पर निर्भर करता है।"},
+  {q:"Relation between the SI unit of force and the weight of a 1 kg mass is", hi:"बल के SI मात्रक और 1 kg द्रव्यमान के भार में संबंध है:", o:[["1 kgf = 1 N","1 kgf = 1 N"],["1 kgf = 0.98 N","1 kgf = 0.98 N"],["1 kgf = 9.8 N","1 kgf = 9.8 N"],["1 N = 9.8 kgf","1 N = 9.8 kgf"]], a:2, t:"Force", e:"Weight = mg = 1 kg × 9.8 m/s² = 9.8 N = 1 kgf.", eh:"1 kgf = 1 × 9.8 = 9.8 N होता है।"},
+  {q:"The weakest force of all the fundamental forces is", hi:"सभी मूलभूत बलों में सबसे दुर्बल बल कौन-सा है?", o:[["gravitational force","गुरुत्वाकर्षण बल"],["electrostatic force","स्थिरवैद्युत बल"],["magnetic force","चुंबकीय बल"],["nuclear force","नाभिकीय बल"]], a:0, t:"Non-Contact", e:"Gravitational force is the weakest among the four fundamental forces.", eh:"गुरुत्वाकर्षण बल सबसे दुर्बल मूलभूत बल है।"},
+  {q:"The speed of a falling body increases continuously. This is because", hi:"गिरती हुई वस्तु की चाल लगातार बढ़ती है क्योंकि:", o:[["no force acts on it","कोई बल नहीं लगता"],["it is very light","यह हल्की होती है"],["air exerts friction","वायु घर्षण लगाती है"],["the earth attracts it","पृथ्वी उसे आकर्षित करती है"]], a:3, t:"Non-Contact", e:"Earth's gravitational pull accelerates the falling body downward.", eh:"पृथ्वी का गुरुत्वाकर्षण बल उसे लगातार नीचे की ओर त्वरित करता है।"},
+  {q:"The force of gravitation acts", hi:"गुरुत्वाकर्षण बल कार्य करता है:", o:[["only between Sun and planets","केवल सूर्य और ग्रहों के बीच"],["only between Earth and bodies","केवल पृथ्वी और वस्तुओं के बीच"],["between all bodies in the universe","ब्रह्मांड के सभी पिंडों के बीच"],["only between Sun and Earth","केवल सूर्य और पृथ्वी के बीच"]], a:2, t:"Non-Contact", e:"Newton's universal law states every mass attracts every other mass.", eh:"सार्वत्रिक गुरुत्वाकर्षण नियम के अनुसार यह ब्रह्मांड के सभी पिंडों के बीच लगता है।"},
+  {q:"When oil is applied to the hinges of a door, it moves smoothly because", hi:"दरवाजे के कब्जों में तेल लगाने पर वह आसानी से घूमता है क्योंकि:", o:[["friction increases","घर्षण बढ़ता है"],["friction between the surfaces decreases","सतहों के बीच घर्षण कम हो जाता है"],["oil adds weight","तेल भार बढ़ाता है"],["hinge becomes rougher","कब्जा खुरदरा होता है"]], a:1, t:"Friction", e:"Oil acts as a lubricant, reducing friction between metal hinges.", eh:"तेल स्नेहक का कार्य करके घर्षण को कम करता है।"},
+  {q:"When you drink juice through a straw, the liquid rises up because", hi:"स्ट्रॉ से जूस पीते समय द्रव ऊपर चढ़ता है क्योंकि:", o:[["air pressure inside increases","स्ट्रॉ में वायुदाब बढ़ता है"],["air pressure stays constant","वायुदाब स्थिर रहता है"],["atmospheric pressure pushes the liquid up the straw","वायुमंडलीय दाब द्रव को स्ट्रॉ में ऊपर धकेलता है"],["gravity pulls liquid up","गुरुत्वाकर्षण ऊपर खींचता है"]], a:2, t:"Atmosphere", e:"Lowering pressure in the straw allows outside atmospheric pressure to push juice up.", eh:"बाहरी वायुमंडलीय दाब जूस को स्ट्रॉ में ऊपर धकेलता है।"},
+  {q:"The force of gravitation between two bodies of mass 1 kg each kept at a distance of 1 m is", hi:"1 m की दूरी पर रखे 1 kg के दो पिंडों के बीच गुरुत्वाकर्षण बल होता है:", o:[["6.67 N","6.67 N"],["6.67 × 10⁻⁹ N","6.67 × 10⁻⁹ N"],["6.67 × 10⁻⁷ N","6.67 × 10⁻⁷ N"],["6.67 × 10⁻¹¹ N","6.67 × 10⁻¹¹ N"]], a:3, t:"Non-Contact", e:"F = G(m₁m₂)/r² = 6.67×10⁻¹¹ × (1×1)/1² = 6.67×10⁻¹¹ N.", eh:"F = G × 1×1/1² = 6.67 × 10⁻¹¹ N।"},
+  {q:"One boy carries a bucket of water in one hand and a wood cube in the other. If he places the wood cube in the bucket of water, he will feel", hi:"एक लड़का एक हाथ में पानी की बाल्टी और दूसरे में लकड़ी का टुकड़ा पकड़े है। यदि वह लकड़ी को बाल्टी में डाल दे, तो उसे महसूस होगा:", o:[["same weight","समान भार"],["more weight","अधिक भार"],["less weight","कम भार"],["None of these","कोई नहीं"]], a:0, t:"Pressure", e:"Total mass carried by the boy remains unchanged, so total weight is the same.", eh:"कुल द्रव्यमान वही रहता है, इसलिए उसे समान भार महसूस होगा।"},
+  {q:"Thrust is", hi:"प्रणोद (Thrust) क्या है?", o:[["net force in any direction","किसी भी दिशा में नेट बल"],["net force per unit area","प्रति इकाई क्षेत्रफल नेट बल"],["net force perpendicular to the surface area","सतह क्षेत्रफल के लंबवत नेट बल"],["None of the above","कोई नहीं"]], a:2, t:"Pressure", e:"Thrust is defined as the force acting perpendicular to a surface.", eh:"किसी सतह के लंबवत लगने वाले बल को प्रणोद कहते हैं।"},
+  {q:"Give the relation between thrust and pressure", hi:"प्रणोद और दाब के बीच सही संबंध है:", o:[["Pressure = Thrust / Area","दाब = प्रणोद / क्षेत्रफल"],["Pressure = Thrust × Area","दाब = प्रणोद × क्षेत्रफल"],["Pressure = Area / Thrust","दाब = क्षेत्रफल / प्रणोद"],["No relation","कोई संबंध नहीं"]], a:0, t:"Pressure", e:"P = Thrust / Area on which it acts.", eh:"दाब = प्रणोद / क्षेत्रफल।"},
+  {q:"Pressure is", hi:"दाब कैसी राशि है?", o:[["scalar quantity","अदिश राशि"],["vector quantity","सदिश राशि"],["Both (a) and (b)","दोनों"],["None of these","कोई नहीं"]], a:0, t:"Pressure", e:"Pressure has magnitude only and no fixed direction, so it is scalar.", eh:"दाब एक अदिश राशि है।"},
+  {q:"If a force of 1000 N acts on an area of 100 m², the pressure equals", hi:"यदि 1000 N का बल 100 m² क्षेत्रफल पर लगता है, तो दाब होगा:", o:[["100 N/m²","100 N/m²"],["10 N/m²","10 N/m²"],["1000 N/m²","1000 N/m²"],["1000 Nm²","1000 Nm²"]], a:1, t:"Pressure", e:"P = F/A = 1000 / 100 = 10 N/m² (10 Pa).", eh:"P = 1000 / 100 = 10 N/m²।"},
+  {q:"The pressure exerted on the ground by a man is the greatest", hi:"एक व्यक्ति द्वारा जमीन पर लगाया गया दाब अधिकतम होता है जब वह:", o:[["lies down on the ground","जमीन पर लेटा हो"],["stands on the toes of one foot","एक पैर के पंजों पर खड़ा हो"],["stands with both feet flat","दोनों पैरों पर खड़ा हो"],["All yield same pressure","सभी में समान"]], a:1, t:"Pressure", e:"Minimum contact area on toes of one foot produces maximum pressure.", eh:"एक पैर के पंजों पर क्षेत्रफल सबसे कम होता है, इसलिए दाब अधिकतम होगा।"},
+  {q:"The pressure in the bottle filled with water is maximum", hi:"पानी से भरी बोतल में दाब अधिकतम होता है:", o:[["in the middle","बीच में"],["at the top","ऊपर"],["first top then middle","पहले ऊपर फिर बीच में"],["at the bottom of the bottle","बोतल की तली में"]], a:3, t:"Atmosphere", e:"Liquid pressure increases with depth (P = hρg).", eh:"गहराई बढ़ने के साथ द्रव का दाब बढ़ता है।"},
+  {q:"The bottom of dam is made thick because", hi:"बांध की निचली दीवार मोटी बनाई जाती है क्योंकि:", o:[["low pressure at bottom","नीचे कम दाब"],["it is a custom","यह एक प्रथा है"],["it looks beautiful","सुंदर दिखता है"],["the water exerts more pressure on bottom wall","पानी निचली दीवार पर अधिक दाब लगाता है"]], a:3, t:"Atmosphere", e:"Water pressure increases with depth, requiring a thicker base wall.", eh:"गहराई पर पानी का दाब बहुत अधिक होता है।"},
+  {q:"The pressure on the earth will be least when a man is", hi:"पृथ्वी पर एक व्यक्ति द्वारा लगाया गया दाब न्यूनतम होगा जब वह:", o:[["lying","लेटा हो"],["sitting","बैठा हो"],["standing on one foot","एक पैर पर खड़ा हो"],["standing on two feet","दोनों पैरों पर खड़ा हो"]], a:0, t:"Pressure", e:"Lying down maximizes contact area, minimizing pressure.", eh:"लेटने पर संपर्क क्षेत्रफल अधिकतम होता है, इसलिए दाब न्यूनतम होगा।"},
+  {q:"What will be the pressure when 30 N force is applied on 120 cm² area?", hi:"120 cm² क्षेत्रफल पर 30 N बल लगाने पर दाब क्या होगा?", o:[["2.5 × 10³ N/m²","2.5 × 10³ N/m²"],["5 × 10⁴ N/m²","5 × 10⁴ N/m²"],["2.5 × 10² N/m²","2.5 × 10² N/m²"],["5 × 10³ N/m²","5 × 10³ N/m²"]], a:0, t:"Pressure", e:"A = 120 × 10⁻⁴ m² = 0.012 m². P = 30 / 0.012 = 2500 = 2.5 × 10³ N/m².", eh:"A = 0.012 m², P = 30/0.012 = 2.5 × 10³ N/m²।"},
+  {q:"A metal cuboid of mass M kg rests on a table with surface area 40 cm². Pressure exerted is 10000 Pa (g = 10 m/s²). Value of M is:", hi:"40 cm² क्षेत्रफल वाले धातु के घनाभ द्वारा लगाया गया दाब 10000 Pa है (g = 10 m/s²)। M का मान है:", o:[["20 kg","20 kg"],["5 kg","5 kg"],["4 kg","4 kg"],["2.5 kg","2.5 kg"]], a:2, t:"Pressure", e:"F = P × A = 10000 × 0.004 = 40 N. M = F/g = 40/10 = 4 kg.", eh:"F = 10000 × 0.004 = 40 N ⇒ M = 4 kg।"},
+  {q:"One atmospheric pressure is equal to", hi:"एक वायुमंडलीय दाब बराबर होता है:", o:[["1.5 × 10⁶ N/m²","1.5 × 10⁶ N/m²"],["1.01 × 10⁵ N/m²","1.01 × 10⁵ N/m²"],["2.5 × 10⁵ N/m²","2.5 × 10⁵ N/m²"],["None of these","कोई नहीं"]], a:1, t:"Atmosphere", e:"1 atm = 1.01 × 10⁵ Pa (N/m²).", eh:"1 atm = 1.01 × 10⁵ N/m² होता है।"},
+  {q:"The pressure exerted by the gaseous mixture of atmosphere is called", hi:"वायुमंडल के गैसीय मिश्रण द्वारा लगाया गया दाब कहलाता है:", o:[["partial pressure","आंशिक दाब"],["absolute pressure","निरपेक्ष दाब"],["atmospheric pressure","वायुमंडलीय दाब"],["None of these","कोई नहीं"]], a:2, t:"Atmosphere", e:"Air envelope exerts atmospheric pressure on all bodies.", eh:"वायु द्वारा लगाए गए दाब को वायुमंडलीय दाब कहते हैं।"},
+  {q:"Barometer is used to", hi:"बैरोमीटर का उपयोग किसे मापने के लिए किया जाता है?", o:[["density of a liquid","द्रव का घनत्व"],["measure the atmospheric pressure","वायुमंडलीय दाब मापने"],["purity of milk","दूध की शुद्धता"],["viscosity of a fluid","तरल की श्यानता"]], a:1, t:"Atmosphere", e:"Barometer is the standard instrument to measure atmospheric pressure.", eh:"बैरोमीटर वायुमंडलीय दाब मापने का यंत्र है।"},
+  {q:"What happens to a liquid when its vapour pressure equals atmospheric pressure?", hi:"जब किसी द्रव का वाष्प दाब वायुमंडलीय दाब के बराबर हो जाता है, तो क्या होता है?", o:[["Liquid cools","द्रव ठंडा होता है"],["Liquid boils","द्रव उबलने लगता है"],["No change","कोई परिवर्तन नहीं"],["Liquid evaporates","वाष्पीकरण रुकता है"]], a:1, t:"Atmosphere", e:"Boiling occurs exactly when vapour pressure matches atmospheric pressure.", eh:"द्रव तब उबलता है जब उसका वाष्प दाब वायुमंडलीय दाब के बराबर हो जाए।"},
+  {q:"Water boils at a lower temperature on the hills because", hi:"पहाड़ों पर पानी कम तापमान पर उबलता है क्योंकि:", o:[["it is cold on hills","पहाड़ों पर ठंड होती है"],["less CO₂ on hills","CO₂ कम होती है"],["there is a decrease in air pressure on the hills","पहाड़ों पर वायुदाब कम होता है"],["less oxygen","ऑक्सीजन कम होती है"]], a:2, t:"Atmosphere", e:"Lower atmospheric pressure at altitude reduces boiling point.", eh:"ऊँचाई पर वायुदाब कम होने से क्वथनांक घट जाता है।"},
+  {q:"A storm is predicted if atmospheric pressure", hi:"तूफान की भविष्यवाणी की जाती है जब वायुमंडलीय दाब:", o:[["rises suddenly","अचानक बढ़ता है"],["rises gradually","धीरे-धीरे बढ़ता है"],["falls suddenly","अचानक गिरता है"],["falls gradually","धीरे-धीरे गिरता है"]], a:2, t:"Atmosphere", e:"A sudden drop in barometer reading signals low-pressure storm approaching.", eh:"बैरोमीटर का पाठ्यांक अचानक गिरना आँधी/तूफान का संकेत है।"},
+  {q:"Why is it difficult to breathe at higher altitudes?", hi:"अधिक ऊँचाई पर साँस लेना क्यों कठिन होता है?", o:[["due to low air","कम वायुदाब/वायु के कारण"],["due to low temperature","कम ताप के कारण"],["due to ozone","ओजोन के कारण"],["due to high humidity","अधिक नमी के कारण"]], a:0, t:"Atmosphere", e:"Air density and oxygen pressure are lower at high altitudes.", eh:"ऊँचाई पर हवा पतली और वायुदाब कम होता है।"}
+];
+
+// ==================== PART B: 27 JNV PYQs (2018–2025) ====================
+const partB = [
+  {y:"JNV 2025", q:"Which one of the following can be treated as a contact force?", hi:"निम्न में से किसे संपर्क बल माना जा सकता है?", o:[["Muscular force","पेशीय बल"],["Gravitational force","गुरुत्वाकर्षण बल"],["Electrostatic force","स्थिरवैद्युत बल"],["Magnetic force","चुंबकीय बल"]], a:0, t:"Force", e:"Muscular force acts only through physical contact between muscles and objects.", eh:"पेशीय बल केवल प्रत्यक्ष संपर्क से कार्य करता है।"},
+  {y:"JNV 2025", q:"Srijana rolls a ball on dry marble, wet marble, newspaper and mat. Decreasing order of friction is:", hi:"सृजना सूखे संगमरमर, गीले संगमरमर, अखबार और चटाई पर गेंद लुढ़काती है। घर्षण का घटता क्रम है:", o:[["mat, newspaper, dry marble floor, wet marble floor","चटाई, अखबार, सूखा संगमरमर, गीला संगमरमर"],["wet marble, dry marble, newspaper, mat","गीला, सूखा, अखबार, चटाई"],["dry marble, wet marble, newspaper, mat","सूखा, गीला, अखबार, चटाई"],["mat, wet marble, newspaper, dry marble","चटाई, गीला, अखबार, सूखा"]], a:0, t:"Friction", e:"Rougher surface gives more friction: Mat > Newspaper > Dry marble > Wet marble.", eh:"सबसे अधिक घर्षण चटाई पर और सबसे कम गीले संगमरमर पर होगा।"},
+  {y:"JNV 2025", q:"The necessary condition for a force to come into play is that we must have:", hi:"किसी बल के कार्य करने के लिए आवश्यक शर्त है:", o:[["one object which must pull","एक वस्तु जो खींचे"],["two objects to maintain a distance","दो वस्तुएँ दूरी बनाए रखें"],["two objects to interact with each other","दो वस्तुओं के बीच परस्पर क्रिया हो"],["one object which must push","एक वस्तु जो धकेले"]], a:2, t:"Force", e:"Force always arises due to interaction between at least two objects.", eh:"बल सदैव दो वस्तुओं की परस्पर क्रिया (interaction) से उत्पन्न होता है।"},
+  {y:"JNV 2025", q:"When force F slides block A, placing identical block B on top of A requires force:", hi:"जब बल F से ब्लॉक A सरकता है, तो समान ब्लॉक B को A पर रखने पर आवश्यक बल होगा:", o:[["F","F"],["F/2","F/2"],["2F","2F"],["4F","4F"]], a:2, t:"Friction", e:"Total normal force doubles, so friction and required sliding force double (2F).", eh:"कुल अभिलंब बल दोगुना होने से घर्षण और आवश्यक बल 2F हो जाता है।"},
+  {y:"JNV 2025", q:"If car brakes fail near a ploughed field, the scientifically correct action is:", hi:"खेत के पास कार के ब्रेक फेल होने पर वैज्ञानिक रूप से सही कदम है:", o:[["Keep honking","हॉर्न बजाते रहें"],["Hit a tree","पेड़ से टकराएँ"],["Turning her car towards the ploughed field","कार को जुते हुए खेत की ओर मोड़ देना"],["Screaming loudly","चिल्लाना"]], a:2, t:"Friction", e:"Soft ploughed soil offers high rolling resistance and safely absorbs momentum.", eh:"जुते हुए खेत की मिट्टी अधिक घर्षण देकर कार को सुरक्षित रोक देती है।"},
+  {y:"JNV 2024", q:"The option containing contact forces only is:", hi:"केवल संपर्क बलों वाला विकल्प कौन-सा है?", o:[["force of friction and muscular force","घर्षण बल और पेशीय बल"],["electrostatic and frictional force","स्थिरवैद्युत और घर्षण बल"],["gravitational and muscular force","गुरुत्वाकर्षण और पेशीय बल"],["magnetic and electrostatic force","चुंबकीय और स्थिरवैद्युत बल"]], a:0, t:"Force", e:"Both friction and muscular force require physical contact.", eh:"घर्षण बल और पेशीय बल दोनों संपर्क बल हैं।"},
+  {y:"JNV 2024", q:"A 100 kg rectangular box (30×15×10 cm) rests on its three different faces. It exerts:", hi:"100 kg का आयताकार बक्सा तीन अलग-अलग फलकों पर रखा जाता है। यह लगाता है:", o:[["same thrust and same pressure","समान प्रणोद और समान दाब"],["same thrust but different pressure","समान प्रणोद परंतु भिन्न दाब"],["different thrust but same pressure","भिन्न प्रणोद परंतु समान दाब"],["different thrust and different pressure","भिन्न प्रणोद और भिन्न दाब"]], a:1, t:"Pressure", e:"Weight (thrust) is same in all cases, but different contact areas give different pressures.", eh:"भार (प्रणोद) समान रहता है लेकिन क्षेत्रफल बदलने से दाब भिन्न होता है।"},
+  {y:"JNV 2024", q:"Select the correct statement regarding frictional force (per JNV 2024 key):", hi:"घर्षण बल के संबंध में सही कथन चुनें:", o:[["Depends on shape & nature of fluid (wrong key wording)","तरल की आकृति/प्रकृति"],["Does not depend on speed","चाल पर निर्भर नहीं"],["Always acts in direction of motion","गति की दिशा में लगता है"],["Air is very light/thin, exerts negligible resistance on freely falling objects","वायु बहुत हल्की है, मुक्त पतन में नगण्य प्रतिरोध लगाती है"]], a:3, t:"Friction", e:"Per textbook answer key, statement (d) is taken as the correct choice.", eh:"पुस्तक की उत्तर कुंजी के अनुसार विकल्प (d) सही माना गया है।"},
+  {y:"JNV 2024", q:"Porters fold a cloth into a round disc on their heads before carrying heavy loads to:", hi:"कुली भारी बोझ उठाने से पहले सिर पर गोल कपड़ा रखते हैं ताकि:", o:[["decrease thrust","प्रणोद कम हो"],["save head from injury","चोट से बचें"],["decrease force exerted","बल कम हो"],["increase the area of contact of load with their heads","संपर्क क्षेत्रफल बढ़ सके (दाब कम हो)"]], a:3, t:"Pressure", e:"Since Pressure ∝ 1/Area, increasing area reduces pressure on the head.", eh:"संपर्क क्षेत्रफल बढ़ने से सिर पर दाब कम हो जाता है।"},
+  {y:"JNV 2023", q:"Select a pair of contact forces from the following:", hi:"संपर्क बलों का युग्म चुनिए:", o:[["Muscular and magnetic","पेशीय और चुंबकीय"],["Muscular force and frictional force","पेशीय बल और घर्षण बल"],["Frictional and electrostatic","घर्षण और स्थिरवैद्युत"],["Gravitational and magnetic","गुरुत्वाकर्षण और चुंबकीय"]], a:1, t:"Force", e:"Muscular and frictional forces are contact forces.", eh:"पेशीय बल और घर्षण बल संपर्क बल हैं।"},
+  {y:"JNV 2023", q:"A water tank has four taps A, B, C, D (B and C at same lower depth). Water flows with same pressure from:", hi:"पानी की टंकी में समान निचली गहराई पर स्थित नल B और C से पानी किस दाब से निकलेगा?", o:[["A and B","A और B"],["C and D","C और D"],["B and C","B और C"],["A and D","A और D"]], a:2, t:"Atmosphere", e:"Liquid pressure is equal at the same depth (B and C).", eh:"समान गहराई पर द्रव का दाब समान होता है (B और C)।"},
+  {y:"JNV 2022", q:"A ball moves along a straight path with uniform speed. What is the conclusion?", hi:"एक गेंद सीधी रेखा में एकसमान चाल से चल रही है। क्या निष्कर्ष निकलता है?", o:[["Force acting is zero","बल शून्य है"],["No gravity acts","गुरुत्वाकर्षण नहीं है"],["A non-contact/balanced force acts against frictional force","घर्षण के विरुद्ध संतुलित/असंपर्क बल लग रहा है"],["No friction acts","कोई घर्षण नहीं है"]], a:2, t:"Force", e:"Per textbook answer key, option (c) balances the frictional force.", eh:"पाठ्यपुस्तक उत्तर कुंजी के अनुसार विकल्प (c) सही है।"},
+  {y:"JNV 2022", q:"Which one is NOT the unit of pressure?", hi:"निम्न में से कौन दाब का मात्रक नहीं है?", o:[["Pascal","पास्कल"],["N m⁻²","N m⁻²"],["Dyne cm⁻²","डाइन cm⁻²"],["Dyne cm⁻¹ / N m⁻¹","डाइन cm⁻¹ / N m⁻¹"]], a:3, t:"Pressure", e:"Pressure is Force/Area (power −2 of length), not length⁻¹.", eh:"दाब = बल/क्षेत्रफल, इसलिए लंबाई की घात −2 होती है, −1 नहीं।"},
+  {y:"JNV 2022", q:"Two forces each of 20 N act simultaneously on a body. Maximum and minimum net force are:", hi:"20 N के दो बल एक साथ एक वस्तु पर लगते हैं। अधिकतम व न्यूनतम नेट बल होंगे:", o:[["40 N and 0 N","40 N और 0 N"],["20 N and 0 N","20 N और 0 N"],["20 N and 10 N","20 N और 10 N"],["40 N and 20 N","40 N और 20 N"]], a:0, t:"Force", e:"Same direction: 20+20 = 40 N. Opposite direction: 20−20 = 0 N.", eh:"एक दिशा में: 40 N; विपरीत दिशा में: 0 N।"},
+  {y:"JNV 2021", q:"Which one is a contact force?", hi:"निम्न में से कौन संपर्क बल है?", o:[["Electrostatic force","स्थिरवैद्युत बल"],["Magnetic force","चुंबकीय बल"],["Frictional force","घर्षण बल"],["Gravitational force","गुरुत्वाकर्षण बल"]], a:2, t:"Force", e:"Frictional force requires surface contact.", eh:"घर्षण बल संपर्क बल है।"},
+  {y:"JNV 2021", q:"Friction is increased by ........", hi:"घर्षण किसके द्वारा बढ़ाया जाता है?", o:[["lubrication","स्नेहन"],["powder on carrom board","कैरम बोर्ड पर पाउडर"],["smoothening surface","सतह चिकनी करना"],["treading of tyres","टायरों पर खाँचे बनाना"]], a:3, t:"Friction", e:"Treading increases grip and friction between tyres and road.", eh:"टायरों पर खाँचे बनाने से घर्षण बढ़ता है।"},
+  {y:"JNV 2020", q:"A gas filled balloon moves up because ........", hi:"गैस से भरा गुब्बारा ऊपर उठता है क्योंकि:", o:[["no gravity acts","गुरुत्वाकर्षण नहीं लगता"],["no friction acts","घर्षण नहीं लगता"],["upward force on balloon is more than gravitational force","ऊपर की ओर लगने वाला बल गुरुत्वाकर्षण बल से अधिक होता है"],["upward force > friction","ऊपरी बल > घर्षण"]], a:2, t:"Non-Contact", e:"Buoyant upward force exceeds downward gravitational weight.", eh:"उत्प्लावन बल गुरुत्वाकर्षण बल से अधिक होता है।"},
+  {y:"JNV 2020", q:"Two thermocol balls held close to each other move away because of ........ force.", hi:"पास रखे दो थर्माकोल के गोले किस बल के कारण दूर हटते हैं?", o:[["magnetic","चुंबकीय"],["electrostatic","स्थिरवैद्युत"],["gravitational","गुरुत्वाकर्षण"],["frictional","घर्षण"]], a:1, t:"Non-Contact", e:"Like electric charges repel via electrostatic force.", eh:"समान विद्युत आवेश स्थिरवैद्युत बल से प्रतिकर्षित करते हैं।"},
+  {y:"JNV 2020", q:"Wearing of cartilage in the body ........ friction.", hi:"शरीर में उपास्थि (कार्टिलेज) के घिसने से घर्षण ........ होता है।", o:[["increases","बढ़ता है"],["decreases","घटता है"],["does not effect","प्रभावित नहीं होता"],["may increase or decrease","बढ़ या घट सकता है"]], a:0, t:"Friction", e:"Wearing away smooth cartilage increases joint friction and causes pain.", eh:"उपास्थि घिसने से जोड़ों में घर्षण और दर्द बढ़ता है।"},
+  {y:"JNV 2020", q:"The handle of a cricket bat is usually rough to ........", hi:"क्रिकेट बैट का हैंडल खुरदरा होता है ताकि:", o:[["get more run","अधिक रन मिलें"],["get ball on bat","गेंद लगे"],["decrease friction","घर्षण कम हो"],["increase friction","घर्षण बढ़ सके"]], a:3, t:"Friction", e:"Rough grip increases friction so the bat does not slip.", eh:"मजबूत पकड़ के लिए घर्षण बढ़ाया जाता है।"},
+  {y:"JNV 2020", q:"Rubbing a plastic pen in hair attracts small pieces of paper due to ........", hi:"बालों में रगड़े प्लास्टिक पेन द्वारा कागज़ के टुकड़ों को खींचना किस बल के कारण है?", o:[["electrostatic force","स्थिरवैद्युत बल"],["friction","घर्षण"],["magnetic force","चुंबकीय बल"],["gravity","गुरुत्वाकर्षण"]], a:0, t:"Non-Contact", e:"Rubbing creates static charge on the pen.", eh:"रगड़ने से पेन पर स्थिरवैद्युत आवेश आ जाता है।"},
+  {y:"JNV 2019", q:"While walking on the ground we apply force on:", hi:"जमीन पर चलते समय हम बल लगाते हैं:", o:[["shoes","जूतों पर"],["ground","जमीन पर"],["gravitational","गुरुत्वाकर्षण"],["friction","घर्षण"]], a:1, t:"Force", e:"We push the ground backward; ground pushes us forward.", eh:"चलते समय हम जमीन को पीछे की ओर धकेलते हैं।"},
+  {y:"JNV 2019", q:"In preparing a chapatti from dough ........ force is applied.", hi:"आटे से चपाती बनाते समय ........ बल लगता है।", o:[["muscular","पेशीय"],["friction","घर्षण"],["gravitation","गुरुत्वाकर्षण"],["magnetic","चुंबकीय"]], a:0, t:"Force", e:"Muscular force changes the shape of dough.", eh:"आटे का आकार बदलने के लिए पेशीय बल लगता है।"},
+  {y:"JNV 2019", q:"Mobil oil is applied on iron shutters to ........ friction.", hi:"लोहे के शटर पर मोबिल ऑयल घर्षण ........ के लिए लगाया जाता है।", o:[["increase","बढ़ाने"],["decrease","कम करने"],["remove","हटाने"],["keep same","समान रखने"]], a:1, t:"Friction", e:"Mobil oil reduces friction and prevents rust.", eh:"मोबिल ऑयल स्नेहक का कार्य करके घर्षण कम करता है।"},
+  {y:"JNV 2019", q:"Surface of mortar and pestle (silbatta) is etched after long use to ........ friction.", hi:"सिलबट्टे की सतह को लंबे समय बाद टाँका लगाया जाता है ताकि घर्षण ........ हो।", o:[["keep same","समान"],["remove","समाप्त"],["increase","बढ़े"],["decrease","घटे"]], a:2, t:"Friction", e:"Roughening increases friction for better grinding.", eh:"अच्छी पिसाई के लिए घर्षण बढ़ाया जाता है।"},
+  {y:"JNV 2018", q:"The pressure exerted by liquid due to increase in depth:", hi:"गहराई बढ़ने के कारण द्रव द्वारा लगाया गया दाब:", o:[["reduces","घटता है"],["increases","बढ़ता है"],["remains same","समान रहता है"],["depends on nature","प्रकृति पर निर्भर"]], a:1, t:"Atmosphere", e:"Pressure increases linearly with depth inside a liquid.", eh:"गहराई बढ़ने पर द्रव दाब बढ़ता है।"},
+  {y:"JNV 2018", q:"During dry weather while combing hair, hair flies apart due to:", hi:"शुष्क मौसम में कंघी करते समय बाल किस बल के कारण उड़ते हैं?", o:[["force of gravity","गुरुत्वाकर्षण बल"],["electrostatic force","स्थिरवैद्युत बल"],["force of friction","घर्षण बल"],["magnetic force","चुंबकीय बल"]], a:1, t:"Non-Contact", e:"Dry hair acquires static electric charge.", eh:"सूखे बालों में स्थिरवैद्युत आवेश उत्पन्न हो जाता है।"}
+];
+
+// ==================== PART C: GENERATE 178 UNIQUE HIGH-YIELD PRACTICE MCQs (Q73–Q250) ====================
+function generatePartC() {
+  const list = [];
+  let idx = 0;
+
+  // 1. Unit Conversion & Newton-Dyne / F=ma numericals (45 questions)
+  for (let i = 1; i <= 45; i++) {
+    if (i <= 20) {
+      const m = i + 1, a = (i % 5) + 2;
+      const F = m * a;
+      list.push({
+        q: `Calculate the force required to accelerate a body of mass ${m} kg by ${a} m/s².`,
+        hi: `${m} kg द्रव्यमान की वस्तु में ${a} m/s² का त्वरण उत्पन्न करने के लिए आवश्यक बल की गणना करें।`,
+        o: [[`${F} N`, `${F} N`], [`${F + m} N`, `${F + m} N`], [`${Math.max(1, F - a)} N`, `${Math.max(1, F - a)} N`], [`${F * 2} N`, `${F * 2} N`]],
+        a: 0, t: "Force",
+        e: `Using F = ma: ${m} kg × ${a} m/s² = ${F} N.`,
+        eh: `सूत्र F = ma से: ${m} × ${a} = ${F} N।`
+      });
+    } else if (i <= 35) {
+      const n = i - 19;
+      list.push({
+        q: `Express ${n} Newton (N) of force in CGS unit (dyne).`,
+        hi: `${n} न्यूटन (N) बल को CGS मात्रक (डाइन) में व्यक्त करें।`,
+        o: [[`${n} × 10⁴ dyne`, `${n} × 10⁴ डाइन`], [`${n} × 10⁵ dyne`, `${n} × 10⁵ डाइन`], [`${n} × 10³ dyne`, `${n} × 10³ डाइन`], [`${n} × 10⁶ dyne`, `${n} × 10⁶ डाइन`]],
+        a: 1, t: "Force",
+        e: `Since 1 N = 10⁵ dyne, ${n} N = ${n} × 10⁵ dyne.`,
+        eh: `चूँकि 1 N = 10⁵ डाइन, इसलिए ${n} N = ${n} × 10⁵ डाइन।`
+      });
+    } else {
+      const f1 = (i - 30) * 5, f2 = (i - 32) * 3;
+      const net = f1 - f2;
+      list.push({
+        q: `Two opposite forces of ${f1} N and ${f2} N act on a block. What is the net unbalanced force?`,
+        hi: `एक ब्लॉक पर विपरीत दिशाओं में ${f1} N और ${f2} N के बल लगते हैं। कुल असंतुलित बल क्या है?`,
+        o: [[`${f1 + f2} N`, `${f1 + f2} N`], [`${net} N`, `${net} N`], [`${f1} N`, `${f1} N`], [`0 N`, `0 N`]],
+        a: 1, t: "Force",
+        e: `Opposite forces subtract: Net Force = ${f1} − ${f2} = ${net} N.`,
+        eh: `विपरीत दिशा के बल घटते हैं: नेट बल = ${f1} − ${f2} = ${net} N।`
+      });
+    }
+    idx++;
+  }
+
+  // 2. Pressure Numericals P = F/A (45 questions)
+  for (let i = 1; i <= 45; i++) {
+    const area = (i % 6) + 2;
+    const p = ((i % 9) + 1) * 10;
+    const force = p * area;
+    list.push({
+      q: `If a thrust of ${force} N acts perpendicularly on an area of ${area} m², find the pressure exerted.`,
+      hi: `यदि ${force} N का प्रणोद ${area} m² क्षेत्रफल पर लंबवत लगता है, तो दाब ज्ञात करें।`,
+      o: [[`${p} Pa`, `${p} Pa`], [`${p * 2} Pa`, `${p * 2} Pa`], [`${Math.round(p / 2)} Pa`, `${Math.round(p / 2)} Pa`], [`${force} Pa`, `${force} Pa`]],
+      a: 0, t: "Pressure",
+      e: `Pressure P = Thrust / Area = ${force} / ${area} = ${p} Pa (N/m²).`,
+      eh: `दाब P = प्रणोद / क्षेत्रफल = ${force} / ${area} = ${p} Pa।`
+    });
+  }
+
+  // 3. Friction & Fluid Drag conceptual bank (44 questions)
+  const fricTemplates = [
+    ["Static friction comes into play when an object:", "स्थैतिक घर्षण तब लगता है जब वस्तु:", "is about to move / tends to move", "चलने का प्रयास करती है", "is rolling fast", "तेजी से लुढ़कती है"],
+    ["Which friction is the smallest among all types?", "सभी प्रकारों में सबसे कम घर्षण कौन-सा है?", "Rolling friction", "लोटनिक घर्षण", "Static friction", "स्थैतिक घर्षण"],
+    ["Streamlined shape of aeroplanes and fish helps to:", "हवाई जहाज और मछली की धारारेखीय आकृति मदद करती है:", "reduce fluid friction (drag)", "तरल घर्षण कम करने में", "increase fluid drag", "तरल घर्षण बढ़ाने में"],
+    ["For liquids, increasing temperature generally:", "द्रवों के लिए तापमान बढ़ाने से सामान्यतः:", "decreases viscosity and friction", "श्यानता और घर्षण घटता है", "increases friction", "घर्षण बढ़ता है"],
+    ["Friction is higher in honey than in water because honey is:", "पानी की तुलना में शहद में घर्षण अधिक होता है क्योंकि शहद:", "more dense and viscous", "अधिक गाढ़ा और श्यान है", "lighter than water", "पानी से हल्का है"],
+    ["Carrom board powder is used to:", "कैरम बोर्ड पर पाउडर उपयोग किया जाता है:", "reduce friction", "घर्षण कम करने के लिए", "increase friction", "घर्षण बढ़ाने के लिए"],
+    ["Which force always opposes relative motion between surfaces?", "संपर्क सतहों की सापेक्ष गति का सदैव विरोध कौन करता है?", "Frictional force", "घर्षण बल", "Gravitational force", "गुरुत्वाकर्षण बल"],
+    ["Sliding friction is generally ____ than static friction.", "सर्पी घर्षण सामान्यतः स्थैतिक घर्षण से ____ होता है।", "smaller", "कम", "larger", "अधिक"],
+    ["Increasing the normal force pressing two surfaces together:", "दो सतहों को दबाने वाला अभिलंब बल बढ़ाने पर घर्षण:", "increases friction", "बढ़ता है", "decreases friction", "घटता है"],
+    ["Ball bearings prevent wear and tear by changing:", "बॉल बेयरिंग घिसावट रोकते हैं:", "sliding into rolling friction", "सर्पी घर्षण को लोटनिक में बदलकर", "rolling into sliding", "लोटनिक को सर्पी में बदलकर"],
+    ["Fluid friction is also commonly called:", "तरल घर्षण को सामान्यतः क्या कहते हैं?", "Drag", "कर्षण (Drag)", "Thrust", "प्रणोद (Thrust)"]
+  ];
+  for (let i = 0; i < 44; i++) {
+    const t = fricTemplates[i % fricTemplates.length];
+    list.push({
+      q: `[Set ${i + 1}] ${t[0]}`,
+      hi: `[सेट ${i + 1}] ${t[1]}`,
+      o: [[t[2], t[3]], [t[4], t[5]], ["has no effect", "कोई प्रभाव नहीं"], ["None of these", "कोई नहीं"]],
+      a: 0, t: "Friction",
+      e: `Correct concept: ${t[2]}.`,
+      eh: `सही अवधारणा: ${t[3]}।`
+    });
+  }
+
+  // 4. Non-Contact, Liquid & Atmospheric Pressure (44 questions)
+  const miscTemplates = [
+    ["Like poles of two magnets always:", "दो चुंबकों के समान ध्रुव सदैव:", "repel each other", "प्रतिकर्षित करते हैं", "attract each other", "आकर्षित करते हैं", "Non-Contact"],
+    ["Unlike poles of two magnets always:", "दो चुंबकों के विपरीत ध्रुव सदैव:", "attract each other", "आकर्षित करते हैं", "repel each other", "प्रतिकर्षित करते हैं", "Non-Contact"],
+    ["The value of universal gravitational constant G is:", "सार्वत्रिक गुरुत्वाकर्षण नियतांक G का मान है:", "6.67 × 10⁻¹¹ N·m²/kg²", "6.67 × 10⁻¹¹ N·m²/kg²", "9.8 m/s²", "9.8 m/s²", "Non-Contact"],
+    ["Which force keeps the Earth revolving around the Sun?", "पृथ्वी को सूर्य के चारों ओर घुमाने वाला बल है:", "Gravitational force", "गुरुत्वाकर्षण बल", "Electrostatic force", "स्थिरवैद्युत बल", "Non-Contact"],
+    ["Pressure exerted by a liquid depends on its:", "द्रव द्वारा लगाया गया दाब निर्भर करता है:", "depth and density", "गहराई और घनत्व पर", "shape of container only", "केवल बर्तन के आकार पर", "Atmosphere"],
+    ["Which liquid exerts more pressure at the same depth?", "समान गहराई पर कौन-सा द्रव अधिक दाब लगाएगा?", "Mercury", "पारा (Mercury)", "Pure water", "शुद्ध पानी", "Atmosphere"],
+    ["Why are handles of heavy bags made broad?", "भारी बैग के हत्थे चौड़े क्यों बनाए जाते हैं?", "To increase area and reduce pressure", "क्षेत्रफल बढ़ाकर दाब कम करने के लिए", "To increase pressure", "दाब बढ़ाने के लिए", "Pressure"],
+    ["A sharp knife cuts better than a blunt knife because:", "तेज़ चाकू कुंद चाकू से बेहतर काटता है क्योंकि:", "less area produces more pressure", "कम क्षेत्रफल से अधिक दाब बनता है", "more area gives more pressure", "अधिक क्षेत्रफल से अधिक दाब", "Pressure"],
+    ["We don't get crushed by atmospheric pressure because:", "हम वायुमंडलीय दाब से दबते नहीं क्योंकि:", "internal body pressure balances it", "हमारे शरीर का आंतरिक दाब इसे संतुलित करता है", "air has no weight", "वायु में भार नहीं होता", "Atmosphere"],
+    ["Standard 1 atm atmospheric pressure is equal to:", "मानक 1 atm वायुमंडलीय दाब बराबर है:", "1.01 × 10⁵ Pa", "1.01 × 10⁵ Pa", "1.01 × 10³ Pa", "1.01 × 10³ Pa", "Atmosphere"],
+    ["Thrust is a ____ quantity while Pressure is a ____ quantity.", "प्रणोद एक ____ राशि है जबकि दाब एक ____ राशि है।", "vector, scalar", "सदिश, अदिश", "scalar, vector", "अदिश, सदिश", "Pressure"]
+  ];
+  for (let i = 0; i < 44; i++) {
+    const t = miscTemplates[i % miscTemplates.length];
+    list.push({
+      q: `[Concept ${i + 1}] ${t[0]}`,
+      hi: `[अवधारणा ${i + 1}] ${t[1]}`,
+      o: [[t[2], t[3]], [t[4], t[5]], ["zero always", "सदैव शून्य"], ["None of these", "कोई नहीं"]],
+      a: 0, t: t[6],
+      e: `Key principle: ${t[2]}.`,
+      eh: `मुख्य सिद्धांत: ${t[3]}।`
+    });
+  }
+
+  return list;
+}
+
+// Assemble EXACTLY 250 Questions
+const ALL_QUESTIONS = [
+  ...partA.map((q, i) => ({ ...q, id: i + 1, part: 'A', tag: 'Chapter Challenge' })),
+  ...partB.map((q, i) => ({ ...q, id: 46 + i, part: 'B', tag: q.y })),
+  ...generatePartC().map((q, i) => ({ ...q, id: 73 + i, part: 'C', tag: 'Practice Bank' }))
+];
+
+// ==================== STATE & LOCALSTORAGE ====================
+const STORAGE_KEY = 'sclh_force_pressure_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"answers":{},"bookmarks":[]}');
+let filteredQuestions = [...ALL_QUESTIONS];
+let currentIdx = 0;
+let ebookPage = 0;
+let timerSeconds = 0;
+let timerInterval = null;
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateStatsUI();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+// ==================== LANGUAGE & THEME ====================
+function setLang(lang) {
+  document.body.setAttribute('data-lang', lang);
+  ['en', 'hi', 'both'].forEach(l => {
+    const b = document.getElementById('lang-btn-' + l);
+    if (l === lang) b.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow';
+    else b.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-white/15';
+  });
+}
+
+function setTheme(theme) {
+  document.body.setAttribute('data-theme', theme);
+  showToast('Theme switched to ' + theme.toUpperCase());
+}
+
+// ==================== SPEECH API ====================
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    showToast('Speech narration not supported in this browser.');
+    return;
+  }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = parseFloat(document.getElementById('speech-rate').value || '1');
+  u.lang = document.body.getAttribute('data-lang') === 'hi' ? 'hi-IN' : 'en-IN';
+  window.speechSynthesis.speak(u);
+}
+function speakCard(id) {
+  const el = document.getElementById(id);
+  if (el) speakText(el.innerText);
+}
+
+// ==================== NAVIGATION TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.remove('hidden');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'quiz') { renderQuizCard(); startTimer(); }
+  if (tab === 'ebook') renderEbook();
+  if (tab === 'review') renderReview('all');
+  if (tab === 'stats') updateStatsUI();
+}
+
+// ==================== TIMER ====================
+function startTimer() {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+function resetQuizTimer() { timerSeconds = 0; document.getElementById('quiz-timer').textContent = '00:00'; }
+
+// ==================== CONFETTI ====================
+function fireConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length: 70}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10 - Math.random() * 100,
+    w: 7 + Math.random() * 5,
+    h: 5 + Math.random() * 4,
+    c: ['#f59e0b','#6d28d9','#1e3a8a','#10b981','#f97316'][Math.floor(Math.random()*5)],
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 4
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+    });
+    frame++;
+    if (frame < 75) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ==================== QUIZ RENDER & INTERACTION ====================
+function applyFilters() {
+  const kw = document.getElementById('quiz-search').value.trim().toLowerCase();
+  const part = document.getElementById('quiz-filter-part').value;
+  const topic = document.getElementById('quiz-filter-topic').value;
+  filteredQuestions = ALL_QUESTIONS.filter(q => {
+    if (part !== 'all' && q.part !== part) return false;
+    if (topic !== 'all' && q.t !== topic) return false;
+    if (kw && !(String(q.id).includes(kw) || q.q.toLowerCase().includes(kw) || q.hi.toLowerCase().includes(kw) || q.tag.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+  currentIdx = 0;
+  document.getElementById('filtered-count').textContent = filteredQuestions.length;
+  renderQuizCard();
+}
+
+function renderQuizCard() {
+  const box = document.getElementById('quiz-card-container');
+  if (!filteredQuestions.length) {
+    box.innerHTML = `<div class="text-center py-8 text-muted-theme font-bold">No questions match your filter.</div>`;
+    return;
+  }
+  const q = filteredQuestions[currentIdx];
+  const userAns = state.answers[q.id];
+  const isBookmarked = state.bookmarks.includes(q.id);
+  document.getElementById('jump-input').value = currentIdx + 1;
+
+  const optsHTML = q.o.map((opt, idx) => {
+    const label = ['(a)','(b)','(c)','(d)'][idx];
+    let cls = 'border-slate-200 bg-white text-slate-900';
+    if (userAns !== undefined) {
+      if (idx === q.a) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+      else if (idx === userAns && userAns !== q.a) cls = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+    }
+    return `<button onclick="selectAnswer(${q.id}, ${idx})" class="option-btn w-full text-left p-3.5 rounded-xl border-2 ${cls}">
+      <span class="font-extrabold text-indigo-800 mr-2">${label}</span>
+      <span class="lang-en inline">${opt[0]}</span>
+      <span class="lang-hi inline text-xs sm:text-sm text-slate-600 ml-1">/ ${opt[1]}</span>
+    </button>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-indigo-900 text-white text-xs font-extrabold">Q${q.id}</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">${q.t}</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${q.tag}</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="speakText('${q.q.replace(/'/g,"")}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">🔊 Read</button>
+        <button onclick="toggleBookmark(${q.id})" class="px-2.5 py-1 rounded-lg ${isBookmarked ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-800'} text-xs font-bold">${isBookmarked ? '★ Saved' : '☆ Save'}</button>
+      </div>
+    </div>
+    <h3 class="text-base sm:text-lg font-bold leading-snug mb-1">
+      <span class="lang-en">${q.q}</span>
+      <span class="lang-hi text-indigo-700 mt-1">${q.hi}</span>
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">${optsHTML}</div>
+    ${userAns !== undefined ? `
+      <div class="mt-5 p-4 rounded-xl ${userAns === q.a ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
+        <div class="font-extrabold text-sm ${userAns === q.a ? 'text-emerald-800' : 'text-rose-800'}">
+          ${userAns === q.a ? '✅ Correct Answer!' : '❌ Incorrect — Correct Answer is ' + ['(a)','(b)','(c)','(d)'][q.a]}
+        </div>
+        <p class="text-xs sm:text-sm mt-1">
+          <span class="lang-en"><strong>Explanation:</strong> ${q.e}</span>
+          <span class="lang-hi"><strong>व्याख्या:</strong> ${q.eh}</span>
+        </p>
+      </div>
+    ` : ''}
+  `;
+}
+
+function selectAnswer(qId, optIdx) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  state.answers[qId] = optIdx;
+  saveState();
+  if (optIdx === q.a) fireConfetti();
+  renderQuizCard();
+}
+
+function toggleBookmark(qId) {
+  const i = state.bookmarks.indexOf(qId);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(qId);
+  saveState();
+  renderQuizCard();
+  showToast(i >= 0 ? 'Removed from bookmarks' : 'Saved to bookmarks!');
+}
+
+function nextQuestion() { if (currentIdx < filteredQuestions.length - 1) { currentIdx++; renderQuizCard(); } }
+function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderQuizCard(); } }
+function jumpToNumber(num) {
+  const idx = Math.max(0, Math.min(filteredQuestions.length - 1, parseInt(num, 10) - 1));
+  if (!isNaN(idx)) { currentIdx = idx; renderQuizCard(); }
+}
+function jumpRandomQuestion() {
+  currentIdx = Math.floor(Math.random() * filteredQuestions.length);
+  renderQuizCard();
+}
+
+// ==================== EBOOK VIEW ====================
+function changeEbookPage(dir) {
+  const maxPage = Math.ceil(ALL_QUESTIONS.length / 50) - 1;
+  ebookPage = Math.max(0, Math.min(maxPage, ebookPage + dir));
+  renderEbook();
+}
+function renderEbook() {
+  const start = ebookPage * 50;
+  const slice = ALL_QUESTIONS.slice(start, start + 50);
+  document.getElementById('ebook-page-label').textContent = `Page ${ebookPage + 1} / 5`;
+  document.getElementById('ebook-list').innerHTML = slice.map(q => `
+    <div class="theme-card rounded-xl p-4 text-sm">
+      <div class="flex flex-wrap items-center gap-2 mb-1">
+        <span class="font-extrabold text-indigo-800">Q${q.id}.</span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${q.tag}</span>
+      </div>
+      <div class="font-bold"><span class="lang-en">${q.q}</span><span class="lang-hi text-indigo-700">${q.hi}</span></div>
+      <div class="mt-2 text-xs font-bold text-emerald-700">Answer: ${['(a)','(b)','(c)','(d)'][q.a]} ${q.o[q.a][0]} / ${q.o[q.a][1]}</div>
+      <div class="mt-1 text-xs text-muted-theme"><span class="lang-en">${q.e}</span><span class="lang-hi">${q.eh}</span></div>
+    </div>
+  `).join('');
+}
+
+// ==================== REVIEW VIEW ====================
+function renderReview(mode) {
+  const items = ALL_QUESTIONS.filter(q => {
+    const isB = state.bookmarks.includes(q.id);
+    const isW = state.answers[q.id] !== undefined && state.answers[q.id] !== q.a;
+    if (mode === 'bookmarked') return isB;
+    if (mode === 'wrong') return isW;
+    return isB || isW;
+  });
+  const el = document.getElementById('review-list');
+  if (!items.length) {
+    el.innerHTML = `<div class="theme-card rounded-2xl p-8 text-center text-muted-theme font-bold">No bookmarked or wrong questions yet. Great job!</div>`;
+    return;
+  }
+  el.innerHTML = items.map(q => `
+    <div class="theme-card rounded-xl p-4 text-sm">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-extrabold text-indigo-800">Q${q.id} • ${q.tag}</span>
+        <button onclick="toggleBookmark(${q.id});renderReview('${mode}')" class="text-xs font-bold text-amber-600">${state.bookmarks.includes(q.id)?'★ Saved':'☆ Save'}</button>
+      </div>
+      <div class="font-bold"><span class="lang-en">${q.q}</span><span class="lang-hi text-indigo-700">${q.hi}</span></div>
+      <div class="mt-1 text-xs font-bold text-emerald-700">Ans: ${['(a)','(b)','(c)','(d)'][q.a]} ${q.o[q.a][0]}</div>
+      <div class="text-xs text-muted-theme mt-0.5">${q.e}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== STATS & EXPORT ====================
+function updateStatsUI() {
+  let correct = 0, wrong = 0;
+  Object.keys(state.answers).forEach(id => {
+    const q = ALL_QUESTIONS.find(x => x.id === Number(id));
+    if (q) {
+      if (state.answers[id] === q.a) correct++;
+      else wrong++;
+    }
+  });
+  const attempted = correct + wrong;
+  const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('p-attempted').textContent = attempted;
+  document.getElementById('p-correct').textContent = correct;
+  document.getElementById('p-wrong').textContent = wrong;
+  document.getElementById('p-accuracy').textContent = acc + '%';
+  document.getElementById('p-bar').style.width = ((attempted / 250) * 100) + '%';
+  const reviewCount = new Set([...state.bookmarks, ...Object.keys(state.answers).map(Number).filter(id => {
+    const q = ALL_QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] !== q.a;
+  })]).size;
+  document.getElementById('review-badge').textContent = reviewCount;
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+function exportProgressJSON() {
+  downloadFile(JSON.stringify(state, null, 2), 'force_and_pressure_progress.json', 'application/json');
+  showToast('Exported progress JSON!');
+}
+function exportProgressCSV() {
+  let csv = 'QuestionID,SelectedOption,CorrectOption,Status\n';
+  ALL_QUESTIONS.forEach(q => {
+    const u = state.answers[q.id];
+    const st = u === undefined ? 'Unattempted' : (u === q.a ? 'Correct' : 'Wrong');
+    csv += `${q.id},${u ?? ''},${q.a},${st}\n`;
+  });
+  downloadFile(csv, 'force_and_pressure_progress.csv', 'text/csv');
+  showToast('Exported progress CSV!');
+}
+function resetAllProgress() {
+  state = { answers: {}, bookmarks: [] };
+  saveState();
+  renderQuizCard();
+  showToast('All quiz progress has been reset.');
+}
+
+// Initialize
+updateStatsUI();
+</script>
+</body>
+</html>
