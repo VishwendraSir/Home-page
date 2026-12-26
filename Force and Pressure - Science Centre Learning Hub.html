@@ -64,8 +64,22 @@ tailwind.config = {
     color: var(--text-main);
   }
   .hero-header {
-    background: var(--accent-grad);
+    background: linear-gradient(120deg,#4c1d95 0%,#7c3aed 48%,#f97316 100%);
   }
+  .header-highlight-btn {
+    display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .9rem;border-radius:.8rem;
+    color:#fff;font-size:.75rem;font-weight:900;letter-spacing:.02em;
+    background:linear-gradient(110deg,#7c3aed,#a855f7 55%,#f97316);
+    border:1px solid rgba(255,255,255,.65);box-shadow:0 5px 18px rgba(249,115,22,.28);
+  }
+  .bottom-action-link {
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.15rem;
+    border-radius:1rem;font-weight:900;font-size:.85rem;color:#fff;text-decoration:none;
+    background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#f97316);border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 8px 22px rgba(109,40,217,.2);transition:transform .18s ease,filter .18s ease;
+  }
+  .bottom-action-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
   .gold-badge {
     background: var(--gold-grad);
   }
@@ -144,6 +158,7 @@ tailwind.config = {
 
       <!-- Controls -->
       <div class="no-print flex flex-wrap items-center gap-2">
+        <a class="header-highlight-btn" href="https://vishwendrasir.github.io/Home-page/#highlights" aria-label="Open homepage Highlights">⭐ <span class="lang-en">Highlights</span><span class="lang-hi">मुख्य आकर्षण</span></a>
         <!-- Bilingual Toggle -->
         <div class="flex items-center bg-black/20 p-1 rounded-xl border border-white/15">
           <button onclick="setLang('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">EN</button>
@@ -594,6 +609,10 @@ tailwind.config = {
 </main>
 
 <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-muted-theme no-print">
+  <div class="mb-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+    <button type="button" onclick="shareScienceApp()" class="bottom-action-link">📤 <span class="lang-en">Share App</span><span class="lang-hi">ऐप शेयर करें</span></button>
+    <a class="bottom-action-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Hello%2C%20I%20want%20more%20JNV%20Class%209%20Science%20chapters%20and%20study%20content%20from%20Science%20Centre%20Learning%20Hub.">📚 <span class="lang-en">MORE Chapters Content</span><span class="lang-hi">और अध्याय सामग्री</span> ↗</a>
+  </div>
   <p class="font-bold">SCIENCE CENTRE LEARNING HUB • Guided by Vishwendra Sir</p>
   <p class="mt-1">Complete Bilingual Interactive Study App for JNV Class 9th Entrance Exam — Chapter 01: Force and Pressure</p>
 </footer>
@@ -1112,6 +1131,35 @@ function resetAllProgress() {
   saveState();
   renderQuizCard();
   showToast('All quiz progress has been reset.');
+}
+
+// Native app sharing with clipboard fallback
+async function shareScienceApp() {
+  const appUrl = window.location.origin + window.location.pathname;
+  const shareData = {
+    title: 'Force and Pressure | Science Centre Learning Hub',
+    text: 'Class 9 JNV — Bilingual Notes and MCQ Practice by Science Centre Learning Hub.',
+    url: appUrl
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      return;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(appUrl);
+      showToast('App link copied. Share it on WhatsApp!');
+      return;
+    }
+    const field = document.createElement('textarea');
+    field.value = appUrl; field.setAttribute('readonly', '');
+    field.style.position = 'fixed'; field.style.opacity = '0';
+    document.body.appendChild(field); field.select();
+    const copied = document.execCommand('copy'); field.remove();
+    showToast(copied ? 'App link copied. Share it on WhatsApp!' : 'Please copy the page link from your browser.');
+  } catch (error) {
+    if (error && error.name !== 'AbortError') showToast('Sharing unavailable. Please copy the page link.');
+  }
 }
 
 // Initialize
