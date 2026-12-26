@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force & Pressure v4.0 • Science Centre Learning Hub</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Force and Pressure v4.0 - SCLH","short_name":"ForceLab v4","start_url":".","display":"standalone","background_color":"#1e3a8a","theme_color":"#1e3a8a"}'>
+<style>
+  :root {
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #1e3a8a;
+    --secondary: #6d28d9;
+    --accent: #f59e0b;
+    --accent-dark: #b45309;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+  }
+  body[data-theme="dark"] {
+    --bg: #0b1120; --card: #151e32; --card-border: #26324d; --text: #f8fafc; --muted: #94a3b8;
+    --primary: #3b82f6; --secondary: #a855f7; --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  body[data-theme="wonder"] {
+    --bg: linear-gradient(135deg,#fff7ed,#fdf2f8,#eff6ff); --card: rgba(255,255,255,0.92);
+    --card-border: #fbcfe8; --text: #1e1b4b; --muted: #5b21b6; --primary: #db2777; --secondary: #4f46e5;
+  }
+  body[data-theme="royal"] {
+    --bg: linear-gradient(135deg,#0f172a,#1e3a8a,#172554); --card: rgba(30,58,138,0.6);
+    --card-border: rgba(147,197,253,0.28); --text: #f8fafc; --muted: #bfdbfe; --primary: #60a5fa; --secondary: #c084fc;
+  }
+  body[data-theme="sunset"] {
+    --bg: linear-gradient(135deg,#fff7ed,#ffedd5,#fef3c7); --card: #fffbf5;
+    --card-border: #fdba74; --text: #431407; --muted: #9a3412; --primary: #ea580c; --secondary: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh;
+    padding-bottom: 84px; transition: background 0.3s, color 0.3s;
+  }
+  /* Bilingual Visibility */
+  body[data-lang="en"] .lang-hi { display: none !important; }
+  body[data-lang="hi"] .lang-en { display: none !important; }
+  /* Header */
+  header.app-header {
+    background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 45%, #5b21b6 100%);
+    color: #fff; padding: 14px 16px; border-bottom: 4px solid var(--accent);
+    position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 0.78rem; color: #fde68a; font-weight: 600; }
+  .offline-badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700;
+    background: rgba(22,163,74,0.28); border: 1px solid rgba(134,239,172,0.5); color: #dcfce7;
+    padding: 3px 9px; border-radius: 999px; margin-left: 6px;
+  }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  select, input[type="text"], input[type="number"], textarea {
+    font-family: inherit; font-size: 0.82rem; padding: 6px 10px; border-radius: 10px;
+    border: 1px solid var(--card-border); background: #fff; color: #0f172a; outline: none;
+  }
+  .ctrl-select { background: rgba(0,0,0,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-weight: 700; cursor: pointer; }
+  .ctrl-select option { color: #0f172a; background: #fff; }
+  button {
+    font-family: inherit; cursor: pointer; border: none; border-radius: 10px;
+    font-weight: 700; font-size: 0.8rem; padding: 7px 12px; transition: transform 0.12s, opacity 0.15s;
+  }
+  button:active { transform: scale(0.96); }
+  .btn-gold { background: linear-gradient(135deg,#f59e0b,#d97706); color: #fff; box-shadow: 0 2px 8px rgba(217,119,6,0.35); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--secondary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-soft { background: rgba(148,163,184,0.2); color: var(--text); border: 1px solid var(--card-border); }
+  .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  /* Nav Tabs */
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18); }
+  .tab-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 6px 11px; font-size: 0.78rem; }
+  .tab-btn.active { background: #fff; color: #1e3a8a; border-color: #f59e0b; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  /* Layout & Cards */
+  main { padding: 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .section-title { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #e0e7ff; color: #1e3a8a; }
+  .badge-gold { background: #fef3c7; color: #92400e; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  /* Notes styling */
+  .note-box { border-left: 4px solid var(--accent); background: rgba(245,158,11,0.08); padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 10px 0; font-size: 0.88rem; }
+  .formula-pill { display: inline-block; background: linear-gradient(135deg,#1e3a8a,#4c1d95); color: #fff; padding: 5px 12px; border-radius: 8px; font-weight: 800; font-family: monospace; font-size: 0.92rem; margin: 4px 2px; }
+  table.clean { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+  table.clean th, table.clean td { border: 1px solid var(--card-border); padding: 7px 9px; text-align: left; }
+  table.clean th { background: rgba(30,58,138,0.1); font-weight: 800; }
+  /* Quiz Options */
+  .opt-btn {
+    width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px;
+    border: 2px solid var(--card-border); background: var(--card); color: var(--text);
+    font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(30,58,138,0.06); }
+  .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .pill { padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: rgba(148,163,184,0.18); color: var(--text); border: 1px solid var(--card-border); }
+  .pill.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  /* Full-Screen Studio Mode */
+  body.studio-mode header.app-header, body.studio-mode footer.app-footer, body.studio-mode .fab-bar { display: none !important; }
+  body.studio-mode #studio-exit-bar { display: flex !important; }
+  #studio-exit-bar { display: none; justify-content: space-between; align-items: center; background: #1e3a8a; color: #fff; padding: 10px 16px; border-radius: 12px; margin-bottom: 12px; }
+  /* OMR Sheet */
+  .omr-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card); font-size: 0.8rem; }
+  .omr-bubble {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1e3a8a; background: #fff; color: #1e3a8a;
+    font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .omr-bubble.selected { background: #0f172a; border-color: #0f172a; color: #fff; }
+  .omr-bubble.correct { background: #16a34a; border-color: #15803d; color: #fff; }
+  .omr-bubble.wrong { background: #dc2626; border-color: #b91c1c; color: #fff; }
+  /* 3D Flashcards */
+  .flip-scene { perspective: 1000px; max-width: 560px; margin: 0 auto; }
+  .flip-card { position: relative; width: 100%; height: 250px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer; }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+  }
+  .flip-front { background: linear-gradient(135deg,#1e3a8a,#5b21b6); color: #fff; border: 2px solid #f59e0b; }
+  .flip-back { background: linear-gradient(135deg,#fffbeb,#fed7aa); color: #1e1b4b; border: 2px solid #d97706; transform: rotateY(180deg); }
+  /* Progress Bar */
+  .prog-track { width: 100%; height: 10px; background: rgba(148,163,184,0.28); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg,#2563eb,#7c3aed,#f59e0b); transition: width 0.35s; }
+  /* Certificate */
+  .cert-frame {
+    background: radial-gradient(circle at top,#fffdf5,#fef3c7); border: 10px double #b45309;
+    border-radius: 16px; padding: 30px 24px; text-align: center; color: #0f172a; position: relative;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.15);
+  }
+  .cert-frame::before { content: ""; position: absolute; inset: 8px; border: 2px solid #d97706; pointer-events: none; border-radius: 8px; }
+  /* Floating Quick-Access Toolbar */
+  .fab-bar {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px;
+  }
+  .fab-btn {
+    width: 48px; height: 48px; border-radius: 50%; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25); padding: 0;
+  }
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card); color: var(--text); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .calc-grid button { padding: 12px; font-size: 1rem; border-radius: 10px; background: rgba(148,163,184,0.2); color: var(--text); }
+  .calc-grid button.op { background: #1e3a8a; color: #fff; }
+  .calc-grid button.eq { background: #d97706; color: #fff; grid-column: span 2; }
+  /* Toast */
+  #toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 80;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  #toast.show { opacity: 1; }
+  /* Confetti Canvas */
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 75; }
+  /* v5.0 Large-Text Accessibility Mode */
+  body.large-text { font-size: 118%; }
+  body.large-text .opt-btn, body.large-text .note-box { font-size: 1.05rem; }
+  /* v5.0 Mind-Map Nodes */
+  .mm-node { cursor: pointer; transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
+  .mm-node:hover { transform: scale(1.06); }
+  /* v5.0 Tug-of-War Arcade */
+  .tow-arena { height: 110px; border-radius: 16px; background: linear-gradient(90deg,rgba(29,78,216,0.12),rgba(248,250,252,0.8),rgba(225,29,72,0.12)); border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin: 12px 0; }
+  .tow-center-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #f59e0b; z-index: 1; }
+  /* Print Worksheet */
+  #print-container { display: none; padding: 20px; color: #000; background: #fff; }
+  @media print {
+    .no-print, header.app-header, footer.app-footer, .fab-bar, .modal-backdrop { display: none !important; }
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    body[data-print="notes"] .tab-panel { display: none !important; }
+    body[data-print="notes"] #panel-notes { display: block !important; }
+    body[data-print="omr"] .tab-panel { display: none !important; }
+    body[data-print="omr"] #panel-omr { display: block !important; }
+    body[data-print="cert"] .tab-panel { display: none !important; }
+    body[data-print="cert"] #panel-cert { display: block !important; }
+    body[data-print="paper"] .tab-panel, body[data-print="key"] .tab-panel { display: none !important; }
+    body[data-print="paper"] #print-container, body[data-print="key"] #print-container { display: block !important; }
+    .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body data-theme="light" data-lang="both">
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="app-header no-print">
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">
+          SCIENCE CENTRE LEARNING HUB
+          <span class="offline-badge">● 100% Offline Ready • localStorage Active</span>
+        </div>
+        <div class="brand-sub">Guided by Vishwendra Sir • VISHWA TECH GROUP (www.vishwatechgroup.in) • v4.0 Master Edition</div>
+      </div>
+      <div class="controls-row">
+        <select id="profile-select" class="ctrl-select" onchange="switchProfile(this.value)" title="Student Profile"></select>
+        <button class="btn-ghost" onclick="addStudentProfile()" title="Add Student Profile">+ Student</button>
+        <button class="btn-ghost" id="btn-sfx" onclick="toggleSfx()" title="Sound Effects">🔊 SFX</button>
+        <button class="btn-ghost" id="btn-largetext" onclick="toggleLargeText()" title="Large Text Accessibility">A+</button>
+        <button class="btn-ghost" onclick="downloadSelfHTML()" title="Download Standalone HTML">💾 HTML</button>
+        <button class="btn-ghost" onclick="shareAppWeb()" title="Share App">📤 Share</button>
+        <select id="lang-select" class="ctrl-select" onchange="setLang(this.value)" title="Language Mode">
+          <option value="both">🌐 Both (EN + HI)</option>
+          <option value="en">🇬🇧 English Only</option>
+          <option value="hi">🇮🇳 Hindi Only</option>
+        </select>
+        <select id="theme-select" class="ctrl-select" onchange="setTheme(this.value)" title="Theme">
+          <option value="light">☀️ Light</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="wonder">✨ Wonder World</option>
+          <option value="royal">👑 Royal Blue</option>
+          <option value="sunset">🌅 Sunset Gold</option>
+        </select>
+        <select id="speech-rate" class="ctrl-select" title="Narration Speed">
+          <option value="0.75">🔊 0.75x</option>
+          <option value="1" selected>🔊 1.0x</option>
+          <option value="1.25">🔊 1.25x</option>
+          <option value="1.5">🔊 1.5x</option>
+        </select>
+        <select id="voice-select" class="ctrl-select" style="max-width:130px" title="Voice"></select>
+        <button class="btn-danger" onclick="stopSpeech()" title="Stop Voice">■ Stop</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('notes')" id="tab-notes">📚 Full Notes</button>
+      <button class="tab-btn" onclick="switchTab('quiz')" id="tab-quiz">🎯 Quiz Studio (250)</button>
+      <button class="tab-btn" onclick="switchTab('tuggame')" id="tab-tuggame">🪢 Tug-of-War Game</button>
+      <button class="tab-btn" onclick="switchTab('labs')" id="tab-labs">🧪 Labs & Solver</button>
+      <button class="tab-btn" onclick="switchTab('omr')" id="tab-omr">📝 OMR (Q1–Q72)</button>
+      <button class="tab-btn" onclick="switchTab('flashcards')"
