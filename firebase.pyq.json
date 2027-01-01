@@ -1,0 +1,7 @@
+{
+  "functions": [
+    { "source": "EXAM_BRAHMASTRA/PYQ_MASTER/functions", "codebase": "pyq-brahmastra" }
+  ],
+  "firestore": { "rules": "EXAM_BRAHMASTRA/PYQ_MASTER/firestore.rules" },
+  "storage": { "rules": "EXAM_BRAHMASTRA/PYQ_MASTER/storage.rules" }
+}
