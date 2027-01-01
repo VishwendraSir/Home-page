@@ -6,10 +6,14 @@ service firebase.storage {
     function canUpload() { return role() in ['content_admin', 'reviewer', 'super_admin']; }
     match /question-assets/{allPaths=**} {
       allow read: if true;
-      allow write: if canUpload() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*|application/pdf');
+      allow write: if canUpload()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*|application/pdf');
     }
     match /user-exports/{uid}/{allPaths=**} {
-      allow read, write: if signedIn() && request.auth.uid == uid && request.resource.size < 10 * 1024 * 1024;
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024;
     }
     match /{allPaths=**} { allow read, write: if false; }
   }
