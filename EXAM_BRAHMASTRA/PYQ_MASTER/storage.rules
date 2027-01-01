@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function role() { return signedIn() ? request.auth.token.role : 'guest'; }
+    function canUpload() { return role() in ['content_admin', 'reviewer', 'super_admin']; }
+    match /question-assets/{allPaths=**} {
+      allow read: if true;
+      allow write: if canUpload() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*|application/pdf');
+    }
+    match /user-exports/{uid}/{allPaths=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid && request.resource.size < 10 * 1024 * 1024;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
