@@ -5,7 +5,7 @@ service firebase.storage {
     function role() { return signedIn() ? request.auth.token.role : 'guest'; }
     function canUpload() { return role() in ['content_admin', 'reviewer', 'super_admin']; }
     match /question-assets/{allPaths=**} {
-      allow read: if true;
+      allow read: if signedIn();
       allow write: if canUpload()
         && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*|application/pdf');
