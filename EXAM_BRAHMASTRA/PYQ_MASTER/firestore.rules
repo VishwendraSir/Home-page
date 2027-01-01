@@ -6,25 +6,38 @@ service cloud.firestore {
     function isAdmin() { return role() == 'super_admin'; }
     function canEdit() { return role() in ['content_admin', 'reviewer', 'super_admin']; }
     function canReview() { return role() in ['reviewer', 'super_admin']; }
+
     match /users/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'student';
       allow update: if signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role;
       allow delete: if isAdmin();
     }
-    match /questions/{id} {
-      allow read: if resource.data.verification.status == 'approved' || canEdit();
-      allow create: if canEdit() && request.resource.data.verification.status == 'draft' && request.resource.data.source.classification != 'official_pyq_verified';
-      allow update: if canEdit() && (request.resource.data.verification.status != 'approved' || canReview());
-      allow delete: if isAdmin();
+    // Full editorial records (including answer keys) are never student-readable.
+    match /questions/{id} { allow read, write: if canEdit(); }
+    // Publish a separate sanitized record for student-facing content.
+    match /publishedQuestions/{id} {
+      allow read: if resource.data.verification.status == 'approved';
+      allow write: if canReview();
     }
+    // Answer keys are server-only; Cloud Functions use Admin SDK.
+    match /questionKeys/{id} { allow read, write: if false; }
+
     match /subjects/{id} { allow read: if true; allow write: if isAdmin(); }
     match /topics/{id} { allow read: if true; allow write: if canEdit(); }
     match /exams/{id} { allow read: if true; allow write: if canEdit(); }
-    match /testBlueprints/{id} { allow read: if resource.data.status == 'published' || canEdit(); allow write: if canEdit(); }
+    match /testBlueprints/{id} {
+      allow read: if signedIn() && resource.data.status == 'published';
+      allow write: if canEdit();
+    }
     match /testAttempts/{id} {
       allow read: if signedIn() && resource.data.uid == request.auth.uid;
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'in_progress' && !('score' in request.resource.data) && !('correctCount' in request.resource.data);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'in_progress'
+        && request.resource.data.keys().hasOnly(['uid','blueprintId','status','startedAt'])
+        && request.resource.data.blueprintId is string;
+      // Finalization is performed by trusted Cloud Functions only.
       allow update, delete: if false;
     }
     match /users/{uid}/bookmarks/{qid} { allow read, write: if signedIn() && request.auth.uid == uid; }
