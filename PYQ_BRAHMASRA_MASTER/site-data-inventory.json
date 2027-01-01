@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "project": "PYQ Brahmastra Master / Science Centre Learning Hub",
+  "branch": "upgrade/pyq-brahmastra-full-site-data-2027-01-01",
+  "auditDate": "2027-01-01",
+  "mode": "non-destructive integration inventory",
+  "verifiedExistingEntryPoints": [
+    {
+      "path": "index.html",
+      "role": "main site homepage",
+      "status": "preserved; added PYQ navigation"
+    },
+    {
+      "path": "EXAM_POWER_HUB.html",
+      "role": "exam hub",
+      "status": "verified present"
+    },
+    {
+      "path": "question-bank.html",
+      "role": "question bank",
+      "status": "verified present; original file preserved"
+    },
+    {
+      "path": "premium-library.html",
+      "role": "premium resource library",
+      "status": "verified present; original file preserved"
+    },
+    {
+      "path": "owner-dashboard.html",
+      "role": "owner dashboard",
+      "status": "verified present; original file preserved"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "role": "PWA manifest",
+      "status": "verified present; unchanged"
+    },
+    {
+      "path": "sw.js",
+      "role": "service worker",
+      "status": "verified present; unchanged"
+    }
+  ],
+  "homepageLinkedResources": [
+    "MP_UP_Police_700_General_Science_MCQ_Interactive.html",
+    "Vowel_Phonics_Interactive_Home.html",
+    "ai-studio/index.html",
+    "shop/index.html",
+    "class-6/Science/Chapter-1-The-Wonderful-World-of-Science/index.html",
+    "Science_Centre_LKG_100Q_English_Worksheet_Hindi_Sound.html",
+    "Science_Centre_Chemistry_100_Interactive_Quiz_V2-1.html",
+    "Science_Centre_Hindi_Vyakaran_Touch_Audio_HTML5.html",
+    "metals_materials_quiz_with_sound-2.html",
+    "Science_Centre_Complete_English_Grammar_30_Parts_900Q_Language_Option-3.html",
+    "Sri_Ganganagar_Master_290_MCQ_Topics_1_to_6.html",
+    "Science_Centre_2000_Vocabulary_MCQ_Interactive_Slides.html",
+    "Vowel_Phonics_Master_Course.html",
+    "daily-current-affairs-slides.html",
+    "Jaipur_Master_500_MCQ_Interactive-4.html",
+    "Sri_Ganganagar_Topic_01_40_MCQs.html",
+    "Rajasthan_District_Dig_Darshan_Interactive.html",
+    "voice-studio.html",
+    "offline.html",
+    "vishwa-tech.html",
+    "student-registration.html"
+  ],
+  "safeguards": [
+    "No changes made to main branch or production deployment.",
+    "A backup branch was created before upgrade work.",
+    "Existing site data files were not overwritten or renamed.",
+    "This inventory records homepage references; each referenced path still requires a full existence/content audit.",
+    "No claim that every resource is an official previous-year question paper without source-paper verification.",
+    "No Firebase migration, authentication, cloud sync or student-record migration has been performed."
+  ],
+  "nextAuditTasks": [
+    "Enumerate all repository files and reconcile every homepage link.",
+    "Deduplicate question banks using stable question IDs and content hashes.",
+    "Classify each item by exam, year, class, subject, chapter, language and source provenance.",
+    "Import only verified content with original answer/explanation preserved.",
+    "Run offline, mobile, import/export, quiz scoring and regression tests.",
+    "Configure and test Firebase only after reviewing existing project configuration and rules."
+  ]
+}
